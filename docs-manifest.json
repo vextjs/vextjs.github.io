@@ -4,7 +4,7 @@
   "verification": {
     "scope": "stage"
   },
-  "documentationRevision": "0e374f53d01540c2e9888f732832d97797c9bb5601ba96dd2d84977b4050629c",
+  "documentationRevision": "c59342e94304bad66586f156476dfcee9836dd602f45897e40a1f485aa20451a",
   "frameworkVersion": "2.1.0",
   "channel": "stable",
   "stableVersion": "2.1.0",
@@ -5039,7 +5039,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/guide/mcp-generation.md",
-      "contentHash": "8667fa7a4406dd0185c4572d8a791a55c6b5016a95fdc72a2aa911784e658429",
+      "contentHash": "25be2e21fbe6c316a753dd4dd2a7896d3973b0b4f0120d475f9d41e5e2f6b802",
       "relatedDocuments": [
         {
           "docId": "guide.cli",
@@ -12220,7 +12220,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/guide/mcp-generation.md",
-      "contentHash": "824b43e12f073ae1075145bd4063f93d32932cfc542120e6f5e48550ba3a72f0",
+      "contentHash": "e1e9c1675e3f93cfedfe07a1e967e7f2721e9f699bbf0cbe9de387017381c46b",
       "relatedDocuments": [
         {
           "docId": "guide.cli",
