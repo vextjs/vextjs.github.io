@@ -4,11 +4,11 @@
   "verification": {
     "scope": "stage"
   },
-  "documentationRevision": "ea7066d8a970b5e20bbff73aa0d4fc0163b829373166289b61482b68fd55402b",
-  "frameworkVersion": "2.1.0",
+  "documentationRevision": "be10b5086c1bb2e3c762727d4177bb2d897129af85a323f3c027eee5f7a72bda",
+  "frameworkVersion": "2.2.0",
   "channel": "stable",
-  "stableVersion": "2.1.0",
-  "nextVersion": "2.1.0",
+  "stableVersion": "2.2.0",
+  "nextVersion": "2.2.0",
   "defaultLocale": "en",
   "siteUrl": "https://vextjs.github.io/",
   "entries": [
@@ -264,7 +264,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/api/config.md",
-      "contentHash": "8f2edf40a5cd0b1fb84a3a69fcd7e94b3eef19ed052e4f01c4b31173b7028473",
+      "contentHash": "604e19b8703da65cc9d6f54d3e42c8bf62cf48de57d12cdc09b4657f3da85861",
       "relatedDocuments": [
         {
           "docId": "api.app",
@@ -3659,7 +3659,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/guide/cli.md",
-      "contentHash": "dcca239f4dc039c5622e5758b8d558e81b1eac4c29267cedf3123ca0c8b1e1cf",
+      "contentHash": "f33a7a8f9a296802660646827f7c2ba72ac8f8857ab56036c40aaf36c78568e0",
       "relatedDocuments": [
         {
           "docId": "frontend.dev-workflow",
@@ -3844,7 +3844,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/guide/configuration.md",
-      "contentHash": "2bfe0d4b266a9a78cc4a9a5889440940d3b85bc952541342deed2ed2245d67d9",
+      "contentHash": "374fbf5dcce32f831f8ddf3801388918db7588fc6b38a5ccfcb957f54981a447",
       "relatedDocuments": [
         {
           "docId": "api.access-log",
@@ -5184,7 +5184,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/guide/openapi.md",
-      "contentHash": "356bc49b512a6253c8631d51755e0e1e6d82e00a6df21c5d558d72c117919d80",
+      "contentHash": "65a1764a112a1f1aabf546266d0e61d7cd8ecb5818506e032ef9c63f15ac5913",
       "relatedDocuments": [
         {
           "docId": "api.config",
@@ -7400,7 +7400,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/api/config.md",
-      "contentHash": "69c93db85384edce66fe6e5e3c5156ec3f48b97a4c697724c64928e2c8619087",
+      "contentHash": "e6c8fa83c84b3d497dc8121e6df8b995cdf404b66978d847c4e0fe09b455b8ba",
       "relatedDocuments": [
         {
           "docId": "api.access-log",
@@ -10830,7 +10830,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/guide/cli.md",
-      "contentHash": "00a4f50cfe96b14196cf9fd29391c8da08ff3a3214f32b6125909c877ec9a70b",
+      "contentHash": "27b4534c8dc55ef6d897274b8398c14cc73780eb4818aee909b58b2ddfa36505",
       "relatedDocuments": [
         {
           "docId": "frontend.dev-workflow",
@@ -11015,7 +11015,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/guide/configuration.md",
-      "contentHash": "2749d17c858de750ad74952c08ed76c282082bf12eb4ec86ebf35583f1c56e66",
+      "contentHash": "7d8e9adb855d24e7f7c79a4ef5768cc697c179c0c81b255bcb6ce6b8abf40aaf",
       "relatedDocuments": [
         {
           "docId": "api.access-log",
@@ -12370,7 +12370,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/guide/openapi.md",
-      "contentHash": "5224f96d6743e4fe169caeed6412fdf06f42579dfd3cea7109156145c4779e2c",
+      "contentHash": "4d777b25138809c094e0463c09cbc66c9b9896060839e101d6db1d8fa20109a3",
       "relatedDocuments": [
         {
           "docId": "api.config",
