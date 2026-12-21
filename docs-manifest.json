@@ -4,11 +4,11 @@
   "verification": {
     "scope": "stage"
   },
-  "documentationRevision": "73e17e3f1effd2bf94e84a53d92852e445e28dfdeab2cee0c3c38084e75ba4d6",
-  "frameworkVersion": "2.2.1",
+  "documentationRevision": "08185766f087f6ace5caa9dda40a437d86f9fdb9887fda60181f8e2530dd9c69",
+  "frameworkVersion": "2.2.0",
   "channel": "stable",
-  "stableVersion": "2.2.1",
-  "nextVersion": "2.2.1",
+  "stableVersion": "2.2.0",
+  "nextVersion": "2.2.0",
   "defaultLocale": "en",
   "siteUrl": "https://vextjs.github.io/",
   "entries": [
@@ -3659,7 +3659,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/guide/cli.md",
-      "contentHash": "3630564f5d71bf9ccf3b02b0613ddc477854c7f4c35f6410aefdf3340b246f70",
+      "contentHash": "f33a7a8f9a296802660646827f7c2ba72ac8f8857ab56036c40aaf36c78568e0",
       "relatedDocuments": [
         {
           "docId": "frontend.dev-workflow",
@@ -3844,7 +3844,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/guide/configuration.md",
-      "contentHash": "67c55ecd6596b79da18b8f4ea0683ecfb614df07bcf5db5b70b3dd9a12f772c2",
+      "contentHash": "be2d46321f923931657c1f647e9b045372aa064c3e3d626d3a279bc8d8b891b6",
       "relatedDocuments": [
         {
           "docId": "api.access-log",
@@ -4089,7 +4089,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/guide/database.md",
-      "contentHash": "b14cd9a34a8ccefdcd8e5185760218a2abf5e98c3e50476f3e14364e45ab2414",
+      "contentHash": "2fc0e4a5eb92f5adee88a2454e08f30a5c9796dcbd687aa0962342d839fe5262",
       "relatedDocuments": [
         {
           "docId": "api.app",
@@ -10830,7 +10830,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/guide/cli.md",
-      "contentHash": "ce92544fbca107399e33be90e2656abb3d49549b0f0a51e49563de5a1a0efc9b",
+      "contentHash": "27b4534c8dc55ef6d897274b8398c14cc73780eb4818aee909b58b2ddfa36505",
       "relatedDocuments": [
         {
           "docId": "frontend.dev-workflow",
@@ -11260,7 +11260,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/guide/database.md",
-      "contentHash": "27029b27600c98395689da1d0e66d58069afb5e86edf38a7605d8a3d46dfe8db",
+      "contentHash": "47f8cfcbc2bac98d10c25173537372b6740840701a94c7ba577742bc67876c2e",
       "relatedDocuments": [
         {
           "docId": "api.app",
