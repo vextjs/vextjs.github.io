@@ -5,12 +5,12 @@
 <title>Error Pages and Document - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-5fa36c49a997.98aef36127.js" as="script">
+<link rel="preload" href="/static/js/async/route-5fa36c49a997.ad3dbb8919.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -84,39 +84,6 @@
 <p>A string in the first argument is an error code. The second argument also accepts raw details, but an object with option keys such as <code>page</code>, <code>message</code>, or <code>props</code> is interpreted as options; prefer <code>{ details: ... }</code>. Status derives from the first argument or current response status. The current implementation does not override that derived status with <code>options.status</code>; pass <code>404</code> directly when you need 404. The page receives normalized <code>props.error</code>, merged with custom <code>options.props</code>. Custom props cannot overwrite the generated error.</p>
 <h2 class="rp-toc-include" id="404-arbitration"><a href="#404-arbitration" class="rp-header-anchor rp-link" aria-hidden="true">#</a>404 Arbitration</h2>
 <p>Vext does not turn every 404 into the same HTML page. The output depends on request type and route ownership.</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Situation</th><th>Result</th></tr></thead><tbody><tr><td>Default-excluded <code>/api</code> path or unknown request that does not accept HTML</td><td>Ordinary 404 handling</td></tr><tr><td>Static asset missing</td><td>Static 404</td></tr><tr><td>Handler calls <code>res.renderError(404)</code></td><td>HTML error page</td></tr><tr><td>HTML page ID missing</td><td>Page registry diagnostic</td></tr><tr><td>HTML navigation matches <code>spaFallback.scopes[]</code></td><td>Configured shell page</td></tr><tr><td>Unmatched GET/HEAD HTML navigation without an extension or exclusion</td><td>Try the HTML 404 page, then ordinary 404 handling if rendering fails</td></tr></tbody></table></div>
 <p>This table concerns unmatched requests and default exclusions. An exception from a matched handler does not automatically call <code>renderError</code> merely because an error-page file exists. SPA fallback exclusions affect arbitration; preserve API and asset paths when overriding the defaults. See <a href="/frontend/csr-and-spa-fallback.html" class="rp-link">CSR and SPA Fallback</a>.</p>
 <h2 class="rp-toc-include" id="html-document"><a href="#html-document" class="rp-header-anchor rp-link" aria-hidden="true">#</a>HTML Document</h2>

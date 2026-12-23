@@ -5,12 +5,12 @@
 <title>Frontend Overview - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-1bb30dd32a7b.d8565a850b.js" as="script">
+<link rel="preload" href="/static/js/async/route-1bb30dd32a7b.40a4d872cd.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -104,144 +104,13 @@
 <span class="line"><span style="color:var(--shiki-foreground)">});</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p>Visit <code>/</code> and expect <code>Hello from Vext</code> in the HTML. If the response is HTML without that text, inspect terminal errors, frontend enablement, and the page ID. See <a href="/frontend/getting-started.html" class="rp-link">Getting Started</a> for a complete walkthrough.</p>
 <p><code>res.render(page, props?, options?)</code> has three arguments:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Argument</th><th>Meaning</th></tr></thead><tbody><tr><td><code>page</code></td><td>Page id under <code>src/frontend/pages/**</code>, without extension. <code>admin/dashboard.tsx</code> becomes <code>&quot;admin/dashboard&quot;</code>.</td></tr><tr><td><code>props</code></td><td>JSON-safe page data, written into the document and reused by the browser in normal hydration mode; do not pass database connections, functions, or private config.</td></tr><tr><td><code>options</code></td><td>Per-render options such as <code>status</code>, <code>head</code>, <code>ssr</code>, <code>layout</code>, <code>layoutData</code>, <code>messages</code>, and <code>nonce</code>; see focused pages for route-level freshness and hydration declarations.</td></tr></tbody></table></div>
 <h2 class="rp-toc-include" id="current-capabilities"><a href="#current-capabilities" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Current Capabilities</h2>
 <p>These features have separate conditions. React 19 or the default starter alone does not imply that every feature is enabled:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Capability</th><th>Main condition or boundary</th></tr></thead><tbody><tr><td>SSR, hydration, layouts, error pages</td><td>Enable frontend and bind an explicit render route; page files do not create URLs.</td></tr><tr><td>Streaming SSR</td><td>Global default is <code>buffered</code>; the full-stack starter explicitly sets <code>streaming: &quot;auto&quot;</code>. No-hydration mode has separate limits.</td></tr><tr><td>Frontend i18n</td><td>Enable frontend i18n and provide dictionaries. The starter has only <code>en-US</code> and does not translate content automatically.</td></tr><tr><td>Fast Refresh and Render Refresh</td><td>Development-only, with separate settings and trigger scopes.</td></tr><tr><td>Splitting, styles, assets, budgets</td><td>The frontend build produces resources and reports; budgets need explicit thresholds.</td></tr><tr><td>CDN upload and hydration validation</td><td>Require a deployment target or an accessible running site; project creation does not perform them.</td></tr><tr><td>Same-route navigation and static generation</td><td>Require the matching page protocol, route declarations, and output; they do not imply RSC or Server Actions.</td></tr></tbody></table></div>
 <p>See <a href="/frontend/boundaries-and-roadmap.html" class="rp-link">Boundaries and Roadmap</a> for details. Browser assets and server output must come from matching builds. Deploying static files does not replace the Vext server process.</p>
 <h2 class="rp-toc-include" id="reading-paths"><a href="#reading-paths" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Reading Paths</h2>
 <p>Use the left navigation as the main map. It is intentionally split into concept, task, and reference layers.</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Need</th><th>Start here</th></tr></thead><tbody><tr><td>First successful page</td><td><a href="/frontend/getting-started.html" class="rp-link">Getting Started</a></td></tr><tr><td>Understand URL and page ownership</td><td><a href="/frontend/routing-and-pages.html" class="rp-link">Routing and Pages</a></td></tr><tr><td>Choose SSR, hydration, or CSR</td><td><a href="/frontend/rendering-modes.html" class="rp-link">Rendering Modes</a></td></tr><tr><td>Pass service data to pages</td><td><a href="/frontend/data-flow.html" class="rp-link">Data Flow</a></td></tr><tr><td>Build nested shells</td><td><a href="/frontend/layouts-and-components.html" class="rp-link">Layouts and Components</a></td></tr><tr><td>Debug SSR output</td><td><a href="/frontend/ssr.html" class="rp-link">SSR</a></td></tr><tr><td>Style a component with variants or CSS variables</td><td><a href="/frontend/jscss.html" class="rp-link">Vext JSCSS</a></td></tr><tr><td>Debug browser attach/mismatch</td><td><a href="/frontend/hydration.html" class="rp-link">Hydration</a></td></tr><tr><td>Build a client-router sub-app</td><td><a href="/frontend/csr-and-spa-fallback.html" class="rp-link">CSR and SPA Fallback</a></td></tr><tr><td>Cache render data</td><td><a href="/frontend/render-data-and-cache.html" class="rp-link">Render Data and Cache</a></td></tr><tr><td>Tune development feedback</td><td><a href="/frontend/fast-refresh.html" class="rp-link">Fast Refresh</a> and <a href="/frontend/render-refresh.html" class="rp-link">Render Refresh</a></td></tr><tr><td>Ship frontend assets</td><td><a href="/frontend/build-and-deploy.html" class="rp-link">Build and Deploy</a> and <a href="/frontend/static-assets-and-cdn.html" class="rp-link">Static Assets and CDN</a></td></tr><tr><td>Keep JS small</td><td><a href="/frontend/code-splitting.html" class="rp-link">Code Splitting</a> and <a href="/frontend/performance-budgets.html" class="rp-link">Performance Budgets</a></td></tr><tr><td>Validate production hydration</td><td><a href="/frontend/hydration-validation.html" class="rp-link">Hydration Validation</a></td></tr><tr><td>Find config fields</td><td><a href="/frontend/configuration.html" class="rp-link">Configuration</a></td></tr><tr><td>Check current boundaries</td><td><a href="/frontend/boundaries-and-roadmap.html" class="rp-link">Boundaries and Roadmap</a></td></tr></tbody></table></div>
 <p>The <a href="/guide/frontend.html" class="rp-link">Frontend integration page</a> connects the backend guide to this section and retains older links.</p><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"><div class="rp-last-updated"><p>Last Updated<!-- -->: <span>9/27/2026, 12:46:28 PM</span></p></div></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><div class="rp-prev-next-page__placeholder"></div><a href="/frontend/getting-started.html" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">Next page</span><span class="rp-prev-next-page__item__title"><span>Getting Started</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">ON THIS PAGE<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#table-of-contents" class="rp-toc-item rp-link" title="Table of Contents" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Table of Contents</span></a><a href="#what-vext-frontend-is" class="rp-toc-item rp-link" title="What Vext Frontend Is" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">What Vext Frontend Is</span></a><a href="#create-a-full-stack-project" class="rp-toc-item rp-link" title="Create a Full-stack Project" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Create a Full-stack Project</span></a><a href="#project-structure" class="rp-toc-item rp-link" title="Project Structure" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Project Structure</span></a><a href="#first-page" class="rp-toc-item rp-link" title="First Page" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">First Page</span></a><a href="#current-capabilities" class="rp-toc-item rp-link" title="Current Capabilities" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Current Capabilities</span></a><a href="#reading-paths" class="rp-toc-item rp-link" title="Reading Paths" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Reading Paths</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
     <div id="__rspress_modal_container"></div>

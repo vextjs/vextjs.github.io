@@ -5,12 +5,12 @@
 <title>Adapter 架构 - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-ef8bb5a5754a.4f9512a5c9.js" as="script">
+<link rel="preload" href="/static/js/async/route-ef8bb5a5754a.809f07c969.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -35,47 +35,6 @@
 <p>VextJS 使用 <strong>Adapter 架构</strong>替换底层 HTTP 处理层。基于 VextJS <code>req</code> / <code>res</code> 编写的路由与服务通常可以保持原有接口；底层框架专属的中间件、插件和能力仍需核对适配边界。本页先完成一次安装、配置、启动和切换验证，再解释实现自定义适配器需要满足的接口。</p>
 <h2 class="rp-toc-include" id="内置-adapter"><a href="#内置-adapter" class="rp-header-anchor rp-link" aria-hidden="true">#</a>内置 Adapter</h2>
 <p>VextJS 内置 5 种 Adapter，覆盖主流 Node.js HTTP 框架：</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Adapter</th><th>底层实现</th><th>当前项目声明的 peer 范围</th><th>需要额外安装</th></tr></thead><tbody><tr><td><strong>Native</strong>（默认）</td><td>Node.js HTTP + <code>route-core</code></td><td>无额外 HTTP 框架 peer</td><td>无；<code>route-core</code> 随 VextJS 安装</td></tr><tr><td><strong>Hono</strong></td><td>Hono 路由与 Node.js 请求桥接</td><td><code>hono ^4.0.0</code></td><td><code>hono</code></td></tr><tr><td><strong>Fastify</strong></td><td>Fastify 路由与 HTTP 服务</td><td><code>fastify ^5.0.0</code></td><td><code>fastify</code></td></tr><tr><td><strong>Express</strong></td><td>Express 路由与 Node.js HTTP</td><td><code>express ^5.0.0</code></td><td><code>express</code></td></tr><tr><td><strong>Koa</strong></td><td>Koa + <code>@koa/router</code></td><td><code>koa ^3.0.0</code>、<code>@koa/router ^15.6.0</code></td><td><code>koa @koa/router</code></td></tr></tbody></table></div>
 <p>以上范围来自当前 VextJS 包的依赖声明；升级时以实际安装版本的 peer 要求为准。选中其他 Adapter 不会自动开放该框架的原生插件注册接口。</p>
 <h3 class="rp-toc-include" id="性能对比"><a href="#性能对比" class="rp-header-anchor rp-link" aria-hidden="true">#</a>性能对比</h3>
@@ -450,46 +409,6 @@
 <p>这里的可选表示未选用该 Adapter 时无需安装；选用后相应 peer 必须存在且兼容。Hono 需要 <code>hono</code>，Koa 同时需要 <code>koa</code> 与 <code>@koa/router</code>。请区分未使用的可选包、实际选中包缺失和版本不兼容，不要统一忽略安装警告。</p>
 <p>当前 Hono Adapter 是 Node.js 运行时能力：它通过 Node.js HTTP server 接收请求，并把请求桥接给 Hono 的 Web <code>Request</code> / <code>Response</code> 处理流程。Edge / Serverless 运行时不应使用这组 Node adapter 安装说明作为支持声明。</p>
 <h3 class="rp-toc-include" id="启动或切换失败如何定位"><a href="#启动或切换失败如何定位" class="rp-header-anchor rp-link" aria-hidden="true">#</a>启动或切换失败如何定位？</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>现象</th><th>检查与修复</th><th>复验</th></tr></thead><tbody><tr><td>提示 unknown adapter</td><td>使用依赖表中的小写名称，或同步工厂/完整对象</td><td>重启后检查成功响应中的 adapter 名称</td></tr><tr><td>提示 requires package</td><td>在应用 package.json 所在目录安装对应 peer；Koa 检查两个包</td><td><code>npm ls</code> 检查相应依赖，再启动</td></tr><tr><td>提示 incompatible / failed while loading</td><td>查看原始 cause、peer 范围及包入口；后者也可能是适配器内部错误</td><td>修复具体原因，不能用重复安装代替诊断</td></tr><tr><td>自定义适配器提示缺少成员</td><td>按 <code>VextAdapter</code> 补齐名称和六个方法</td><td>类型检查、dev 和生产 HTTP 测试</td></tr><tr><td>修改后响应仍显示旧名称</td><td>核对环境配置覆盖、运行目录和旧进程，重新 build/start</td><td>检查四个请求及实际端口</td></tr><tr><td>EADDRINUSE</td><td>停止自己先前启动的实例，或调整端口和请求 URL</td><td>确认新实例成功监听后重试</td></tr></tbody></table></div>
 <h2 class="rp-toc-include" id="cluster-源-ip-亲和性与自定义-adapter"><a href="#cluster-源-ip-亲和性与自定义-adapter" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Cluster 源 IP 亲和性与自定义 Adapter</h2>
 <p>五种内置 Adapter 在 <code>cluster.sticky: &quot;ip&quot;</code> 下共用 Node HTTP 接收层，保留各自的路由、请求处理与关闭生命周期。Fastify 通过其正式 <code>serverFactory</code> 接入，仍执行 ready/listen/close。</p>

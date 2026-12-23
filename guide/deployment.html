@@ -5,12 +5,12 @@
 <title>Deployment and production environment - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-2f3e55a7ea12.2ddaf7ca7f.js" as="script">
+<link rel="preload" href="/static/js/async/route-2f3e55a7ea12.63e9b8dec3.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -61,46 +61,6 @@
 <span class="line"><span>└── middlewares/              └── middlewares/</span></span>
 <span class="line"><span>    └── auth.ts         →         └── auth.js</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <h3 class="rp-toc-include" id="compiler-options"><a href="#compiler-options" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Compiler options</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Option</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td>Source Map</td><td>On (external <code>.js.map</code>)</td><td>Emits separate maps; see automatic stack mapping limits below</td></tr><tr><td>Minify</td><td>On</td><td>Minifies backend output; use <code>--no-minify</code> for local diagnostics</td></tr><tr><td>Target</td><td><code>node20</code></td><td>Matches <code>engines.node ^20.19.0 || &gt;=22.12.0</code></td></tr><tr><td>Format</td><td>CJS</td><td>CommonJS output</td></tr><tr><td>Tree Shaking</td><td>On</td><td>Removes detectable dead code while retaining separate module exports</td></tr><tr><td>Keep Names</td><td>On</td><td>Retains function and class names for readable stacks</td></tr></tbody></table></div>
 <p>This table describes the backend compiler. The frontend has separate production defaults: browser minification on, browser source maps off, and SSR renderer minification off unless configured.</p>
 <h3 class="rp-toc-include" id="compile-exclusions"><a href="#compile-exclusions" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Compile exclusions</h3>
@@ -115,31 +75,6 @@
 <p>The backend build stage uses <a href="https://esbuild.github.io/" target="_blank" rel="noopener noreferrer" class="rp-link">esbuild</a>. Time depends on project size, plugins, source maps, filesystem and hardware. Measure your own CI or release build when setting a deployment budget.</p>
 <p>Compilation injects <code>process.env.NODE_ENV = &quot;production&quot;</code>, so source branches using that expression fold under production semantics. The runtime config profile is still chosen at startup: explicit <code>--config</code>, <code>VEXT_CONFIG</code>, compatible nonstandard <code>NODE_ENV</code>, then the build identity profile or production default. The corresponding compiled file must exist; changing only a profile name on the server is insufficient.</p>
 <h3 class="rp-toc-include" id="complete-delivery-checklist"><a href="#complete-delivery-checklist" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Complete delivery checklist</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Project type</th><th>Deliver</th></tr></thead><tbody><tr><td>TypeScript API-only</td><td>Complete backend output (including output <code>package.json</code>, build identity, JSON and preload), root <code>package.json</code> and lockfile, production dependencies</td></tr><tr><td>TypeScript with frontend</td><td>Backend output plus browser, SSR renderer and all manifests, including when the output directory is customized</td></tr><tr><td>JavaScript API-only</td><td>Sources, config, project preload, root <code>package.json</code> and lockfile, production dependencies; backend build is not required</td></tr><tr><td>JavaScript with frontend</td><td>JavaScript sources and dependencies plus complete frontend build output</td></tr></tbody></table></div>
 <p>Output directory selection is explicit <code>--outdir</code>, then <code>VEXT_BUILD_OUTDIR</code>, then project build record, then <code>dist</code>. Pass <code>--outdir</code> explicitly in a new deployment environment with no local record. Do not copy only route and service JavaScript. Deliver external templates, upload directories, configuration and dynamically read resources at their actual paths. Preserve directory permissions and persistent data so the runtime user can write PID, uploads and app state.</p>
 <p>The backend does not bundle npm dependencies. Put <code>vextjs</code>, adapters and business runtime dependencies in the application&#x27;s <code>dependencies</code>. TypeScript <code>start</code> does not fall back to source; JavaScript projects still need source. See the <a href="/guide/build.html#deployment-manifest" class="rp-link">deployment manifest</a> for more boundaries.</p>
@@ -172,35 +107,6 @@ directory so an ordinary build cannot erase incremental-upload state.</p>
 <span class="line"><span style="color:var(--shiki-token-function)">npx</span><span style="color:var(--shiki-token-string)"> vextjs</span><span style="color:var(--shiki-token-string)"> start</span><span style="color:var(--shiki-token-string)"> --outdir</span><span style="color:var(--shiki-token-string)"> dist</span><span style="color:var(--shiki-token-string)"> --config</span><span style="color:var(--shiki-token-string)"> sg-sit</span><span style="color:var(--shiki-token-string)"> --port</span><span style="color:var(--shiki-token-constant)"> 3000</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p>TypeScript projects require complete, valid build output; use <code>vext dev</code> during development. Do not hide missing production output by uploading source or installing <code>tsx</code>. Keep a fixed working directory when deploying: PID files and relative paths depend on it.</p>
 <h3 class="rp-toc-include" id="environment-variables"><a href="#environment-variables" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Environment variables</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Variable</th><th>Purpose</th></tr></thead><tbody><tr><td><code>NODE_ENV</code></td><td><code>start</code> sets the child process to production runtime mode</td></tr><tr><td><code>VEXT_CONFIG</code></td><td>Config profile, lower priority than explicit <code>--config</code></td></tr><tr><td><code>VEXT_PORT</code> / <code>VEXT_HOST</code></td><td>Listen address; explicit <code>--port</code> / <code>--host</code> take priority</td></tr><tr><td><code>VEXT_BUILD_OUTDIR</code></td><td>Build output directory; explicit <code>--outdir</code> takes priority</td></tr><tr><td><code>PORT</code> / <code>HOST</code> / <code>MONGODB_URL</code></td><td>Application variables, effective only if your config reads them</td></tr></tbody></table></div>
 <h3 class="rp-toc-include" id="shutdown-and-timeout-budget"><a href="#shutdown-and-timeout-budget" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Shutdown and timeout budget</h3>
 <p>On graceful shutdown, stop accepting traffic, then wait for in-flight requests and <code>onClose</code> cleanup. Single-app <code>shutdown.timeout</code> is in <strong>seconds</strong>, default 10. Cluster <code>reload.shutdownTimeout</code> is in <strong>milliseconds</strong>, default 10000. Allow extra time in the external process manager; internal 10 seconds and container or PM2 30 seconds are starting points to adjust against real request and connection behavior.</p>
@@ -634,100 +540,11 @@ Enable VextJS&#x27;s built-in Cluster with <code>cluster.enabled: true</code> or
 <span class="line"><span style="color:var(--shiki-foreground)">  });</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">}</span><span style="color:var(--shiki-token-punctuation)">,</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <h3 class="rp-toc-include" id="notes"><a href="#notes" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Notes</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Project</th><th>Description</th></tr></thead><tbody><tr><td><strong>Timeout Protection</strong></td><td><code>onFatalError</code> is awaited for at most 10 seconds before shutdown; this is not a total exit deadline and does not cancel network requests automatically</td></tr><tr><td><strong>Error Isolation</strong></td><td>Exceptions thrown inside the callback will be caught and recorded, and will not prevent the process from exiting</td></tr><tr><td><strong>Unrecoverable</strong></td><td>After <code>uncaughtException</code>, the process is in an uncertain state, the callback should be as light as possible (just send a notification)</td></tr><tr><td><strong>Test Mode</strong></td><td>Do not register fatal error handlers under <code>_testMode</code> to avoid interfering with testing</td></tr><tr><td><strong>Cooperating with PM2</strong></td><td>PM2 itself also has restart notification capabilities (plug-ins such as <code>pm2-slack</code>), which can be used in conjunction with <code>onFatalError</code></td></tr></tbody></table></div>
 <div class="rp-callout rp-callout--tip"><div class="rp-callout__title">Why can’t it be implemented using middleware?</div><div class="rp-callout__content"><p>
 <code>uncaughtException</code> and <code>unhandledRejection</code> occur outside the HTTP middleware execution chain (such as exceptions in scheduled tasks and event listeners), and middleware cannot catch such errors. Therefore, <code>process</code> level event listeners must be registered in the framework bootstrap layer.</p></div></div>
 <h2 class="rp-toc-include" id="security-hardening"><a href="#security-hardening" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Security hardening</h2>
 <h3 class="rp-toc-include" id="production-environment-list"><a href="#production-environment-list" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Production environment list</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>#</th><th>Check items</th><th>Description</th></tr></thead><tbody><tr><td>1</td><td><strong>HTTPS</strong></td><td>Choose TLS termination at Nginx, CDN or another layer according to the deployment architecture</td></tr><tr><td>2</td><td><strong>CORS</strong></td><td>Configure <code>config.cors</code> to limit allowed source domain names</td></tr><tr><td>3</td><td><strong>Rate Limit</strong></td><td>Configure <code>config.rateLimit</code> to set stricter rate limits for sensitive interfaces such as login</td></tr><tr><td>4</td><td><strong>Security Headers</strong></td><td>Configure <code>config.securityHeaders</code> for low-impact defaults and opt-in strict/custom browser response headers</td></tr><tr><td>5</td><td><strong>Environment variables</strong></td><td>Follow project policy for environment variables, config files or a secret service; verify the real injection source</td></tr><tr><td>6</td><td><strong>config/local.ts</strong></td><td>Make sure <code>.gitignore</code> contains <code>config/local.*</code></td></tr><tr><td>7</td><td><strong>Log</strong></td><td>Do not output sensitive data (password, token, etc.) to the log</td></tr><tr><td>8</td><td><strong>Dependency Audit</strong></td><td>Regular <code>npm audit</code> to fix known vulnerabilities in a timely manner</td></tr><tr><td>9</td><td><strong>Non-root</strong></td><td>Running as a non-root user in a Docker container</td></tr><tr><td>10</td><td><strong>Graceful shutdown</strong></td><td>Ensure <code>SIGTERM</code> signal is handled correctly (VextJS built-in support)</td></tr></tbody></table></div>
 <h3 class="rp-toc-include" id="environment-variable-management"><a href="#environment-variable-management" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Environment variable management</h3>
 <p>VextJS does not automatically parse <code>.env</code> files and does not bundle an implicit
@@ -814,46 +631,6 @@ Git protection does not mean Vext loads those files.</p>
 <h2 class="rp-toc-include" id="monitor-alarms"><a href="#monitor-alarms" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Monitor alarms</h2>
 <h3 class="rp-toc-include" id="key-monitoring-indicators"><a href="#key-monitoring-indicators" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Key monitoring indicators</h3>
 <p>This table is only a starting point for alert design. Adjust it for business SLOs, baselines and resource limits; these values are not framework metrics or performance guarantees.</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Indicators</th><th>Normal range</th><th>Alarm conditions</th></tr></thead><tbody><tr><td>Response time P99</td><td>&lt; 500ms</td><td>&gt; 1s for 5 minutes</td></tr><tr><td>Error rate (5xx)</td><td>&lt; 0.1%</td><td>&gt; 1% for 1 minute</td></tr><tr><td>Memory usage</td><td>&lt; 80% limit</td><td>&gt; 90% for 5 minutes</td></tr><tr><td>CPU usage</td><td>&lt; 70%</td><td>&gt; 90% for 5 minutes</td></tr><tr><td>Number of active connections</td><td>&lt; 1000</td><td>&gt; 5000</td></tr><tr><td>Database connection pool</td><td>No waiting</td><td>Waiting time &gt; 1s</td></tr></tbody></table></div>
 <h3 class="rp-toc-include" id="prometheus-metrics-endpoint"><a href="#prometheus-metrics-endpoint" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Prometheus Metrics Endpoint</h3>
 <p>Initialize a real Prometheus Exporter following the <a href="/examples/opentelemetry.html" class="rp-link">OpenTelemetry example</a>, and configure the collector for its actual port and path. An ordinary <code>res.json()</code> response is not a Prometheus metrics endpoint.</p>
@@ -904,29 +681,6 @@ Git protection does not mean Vext loads those files.</p>
 <p>Clean only exact old keys through your operations process after all old replicas/tasks have stopped. There is no built-in history or cleanup command. Never delete live coordination state. Changing name/namespace/keyPrefix creates a new identity and mixed deployments may run both versions. Deleting state loses deduplication evidence and cannot preserve exactly-once business effects.</p>
 <h2 class="rp-toc-include" id="publish-the-documentation-site"><a href="#publish-the-documentation-site" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Publish the documentation site</h2>
 <p>When maintaining this VextJS repository, documentation sources remain in <code>devcodex-labs/vextjs</code>. The same commit is published to two documentation sites. These are separate from application deployment above.</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Site</th><th>URL</th><th>Base path</th><th>Publishing method</th></tr></thead><tbody><tr><td>Source repository documentation</td><td><a href="https://devcodex-labs.github.io/vextjs/" target="_blank" rel="noopener noreferrer" class="rp-link">https://devcodex-labs.github.io/vextjs/</a></td><td><code>/vextjs/</code></td><td>GitHub Actions Pages deployment in the source repository</td></tr><tr><td>Organization documentation</td><td><a href="https://vextjs.github.io/" target="_blank" rel="noopener noreferrer" class="rp-link">https://vextjs.github.io/</a></td><td><code>/</code></td><td>Push to the separate public repository <code>vextjs/vextjs.github.io</code>, then publish through that repository&#x27;s Pages</td></tr></tbody></table></div>
 <p>Keep <strong>GitHub Actions</strong> selected in the source repository&#x27;s <code>Settings → Pages → Source</code>. Complete this setup once for the additional organization site; subsequent builds publish automatically:</p>
 <ol>

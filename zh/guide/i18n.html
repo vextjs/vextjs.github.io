@@ -5,12 +5,12 @@
 <title>国际化 (i18n) - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-b0dd3dfaed21.1608739bf2.js" as="script">
+<link rel="preload" href="/static/js/async/route-b0dd3dfaed21.42d651b967.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -118,90 +118,12 @@
 <span class="line"><span style="color:var(--shiki-token-function)">curl</span><span style="color:var(--shiki-token-string)"> -i</span><span style="color:var(--shiki-token-string)"> -H</span><span style="color:var(--shiki-token-string-expression)"> &quot;Accept-Language: en-US&quot;</span><span style="color:var(--shiki-token-string)"> http://127.0.0.1:3000/i18n-demo/fallback</span></span>
 <span class="line"><span style="color:var(--shiki-token-function)">curl</span><span style="color:var(--shiki-token-string)"> -i</span><span style="color:var(--shiki-token-string)"> http://127.0.0.1:3000/i18n-demo/missing-key</span></span>
 <span class="line"><span style="color:var(--shiki-token-function)">curl</span><span style="color:var(--shiki-token-string)"> -i</span><span style="color:var(--shiki-token-string)"> -X</span><span style="color:var(--shiki-token-string)"> POST</span><span style="color:var(--shiki-token-string)"> -H</span><span style="color:var(--shiki-token-string-expression)"> &quot;Content-Type: application/json&quot;</span><span style="color:var(--shiki-token-string)"> -H</span><span style="color:var(--shiki-token-string-expression)"> &quot;Accept-Language: en-US&quot;</span><span style="color:var(--shiki-token-string)"> -d</span><span style="color:var(--shiki-token-string-expression)"> &#x27;{}&#x27;</span><span style="color:var(--shiki-token-string)"> http://127.0.0.1:3000/i18n-demo/validated</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>请求</th><th>HTTP 状态与响应内容</th></tr></thead><tbody><tr><td>not-found，zh-CN</td><td>404，code=40001，message=用户不存在</td></tr><tr><td>not-found，en-US</td><td>404，code=40001，message=User not found</td></tr><tr><td>balance，zh-CN</td><td>400，code=20001，message=余额不足，当前余额 50</td></tr><tr><td>fallback，en-US</td><td>400，message=仅默认语言的消息</td></tr><tr><td>missing-key</td><td>400，message=demo.missing</td></tr><tr><td>validated，空 body 对象</td><td>422，校验详情包含 name 的英文必填消息</td></tr></tbody></table></div>
 <p><code>demo.default_only</code> 故意只存在于默认字典，用于验证缺键回退；真实业务通常应补齐翻译。每个错误响应还包含当前 requestId。停止 dev，执行 <code>npm run build</code> 和 <code>npm start</code>，重复请求，结束后 Ctrl+C 停止服务。</p>
 <p>后续语言包片段展示不同组织方式；应合并所需字段或按明确说明替换，不要逐段覆盖前面的完整字典。</p>
 <h2 class="rp-toc-include" id="语言包格式"><a href="#语言包格式" class="rp-header-anchor rp-link" aria-hidden="true">#</a>语言包格式</h2>
 <h3 class="rp-toc-include" id="文件命名"><a href="#文件命名" class="rp-header-anchor rp-link" aria-hidden="true">#</a>文件命名</h3>
 <p>语言文件名使用两到三字母主语言码，可带区域或脚本子标签，并通过 <code>Intl.getCanonicalLocales()</code> 标准化，例如：</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>文件名</th><th>语言</th><th>说明</th></tr></thead><tbody><tr><td><code>zh-CN.ts</code></td><td>简体中文</td><td>✅ 标准格式</td></tr><tr><td><code>en-US.ts</code></td><td>美式英语</td><td>✅ 标准格式</td></tr><tr><td><code>ja-JP.ts</code></td><td>日语</td><td>✅ 标准格式</td></tr><tr><td><code>ko-KR.ts</code></td><td>韩语</td><td>✅ 标准格式</td></tr><tr><td><code>fr.ts</code></td><td>法语</td><td>✅ 省略区域码</td></tr><tr><td><code>de.ts</code></td><td>德语</td><td>✅ 省略区域码</td></tr><tr><td><code>pt-BR.ts</code></td><td>巴西葡萄牙语</td><td>✅ 标准格式</td></tr></tbody></table></div>
 <p>语言数据支持 <code>.ts</code>、<code>.mts</code>、<code>.cts</code>、<code>.js</code>、<code>.mjs</code>、<code>.cjs</code> 和 <code>.json</code>。JS 模块格式遵循所属 package 的 <code>type</code>，CommonJS 可使用 <code>.cjs</code>。同目录同语言的多个文件会报重复源，而不是按扩展名覆盖。</p>
 <p>非语言文件（如 <code>index.ts</code>、<code>README.md</code>、<code>utils.ts</code>）会被自动跳过。</p>
@@ -256,31 +178,6 @@
 <p>显式 HTTP status 优先于字典中的 statusCode。<code>app.throw(&quot;key&quot;, params)</code> 使用字典 statusCode，未指定时默认 400；业务 code 优先使用显式参数，其次使用字典 code，均无则响应 code 回退到 HTTP status。需要同时传 code 和 details 时使用<a href="/zh/guide/error-handling.html" class="rp-link">错误处理</a>中的对象式入口。</p>
 <h3 class="rp-toc-include" id="降级策略"><a href="#降级策略" class="rp-header-anchor rp-link" aria-hidden="true">#</a>降级策略</h3>
 <p>当 i18n 查找失败时，<code>app.throw()</code> 会优雅降级：</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>情况</th><th>行为</th></tr></thead><tbody><tr><td>找到匹配的 i18n key + 语言</td><td>使用翻译后的 message 和 code</td></tr><tr><td>找到 key 但没有当前语言</td><td>先查 config.locale.default 的同名键，再使用原始 message</td></tr><tr><td>没有找到 key</td><td>直接使用原始 message 字符串</td></tr><tr><td>没有加载任何语言包</td><td>直接使用原始 message 字符串</td></tr></tbody></table></div>
 <p>这意味着 i18n 完全是可选的。即使没有配置任何语言包，<code>app.throw()</code> 也能正常工作：</p>
 <div class="rp-codeblock language-typescript"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="typescript"><code><span class="line"><span style="color:var(--shiki-token-comment)">// 没有语言包时，message 字符串直接作为响应消息</span></span>
@@ -359,31 +256,6 @@
 <span class="line"><span style="color:var(--shiki-foreground)">}</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <div class="rp-codeblock language-typescript"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="typescript"><code><span class="line"><span style="color:var(--shiki-token-constant)">app</span><span style="color:var(--shiki-token-function)">.throw</span><span style="color:var(--shiki-foreground)">(</span><span style="color:var(--shiki-token-string-expression)">&quot;order.payment.declined&quot;</span><span style="color:var(--shiki-token-punctuation)">,</span><span style="color:var(--shiki-foreground)"> { balance</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> 5</span><span style="color:var(--shiki-foreground)"> });</span></span>
 <span class="line"><span style="color:var(--shiki-token-comment)">// HTTP 409，业务 code 20001，message 为“余额不足，当前余额 5”</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>来源及键</th><th>最终键</th></tr></thead><tbody><tr><td><code>order/payment/zh-CN.json</code> 的 <code>declined</code></td><td><code>order.payment.declined</code></td></tr><tr><td>同文件的嵌套对象 <code>receipt.title</code></td><td><code>order.payment.receipt.title</code></td></tr><tr><td>任意文件顶层已有点号的键 <code>user.not_found</code></td><td><code>user.not_found</code></td></tr><tr><td>任意文件顶层数字业务码键 <code>20001</code></td><td><code>20001</code></td></tr></tbody></table></div>
 <p>字符串和含 <code>message</code> 的错误对象作为叶子保留；错误对象的 <code>code</code>、<code>statusCode</code> 不丢失。其他对象递归展开。两份文件产生相同 locale 和最终 key 时，启动失败并给出两个来源；扩展名、语言标签大小写或 Unicode 路径别名不能用来绕过冲突。</p>
 <h4 class="rp-toc-include" id="配置方式"><a href="#配置方式" class="rp-header-anchor rp-link" aria-hidden="true">#</a>配置方式</h4>
@@ -486,31 +358,6 @@
 <span class="line"><span>6. routes    → 注册路由</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p>标准启动在插件和服务之前加载语言包；请求内使用协商后的语言，插件初始化等请求外调用使用应用默认语言。字典加载失败会阻止该次初始化。</p>
 <h3 class="rp-toc-include" id="加载行为"><a href="#加载行为" class="rp-header-anchor rp-link" aria-hidden="true">#</a>加载行为</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>情况</th><th>行为</th></tr></thead><tbody><tr><td>目录不存在或为空</td><td>安装空字典；重载时清理已删除的消息</td></tr><tr><td>模块未导出字典对象或导入失败</td><td>启动失败；重载候选失败，保留上一有效字典</td></tr><tr><td>JSON 无效、重复源或最终 key 冲突</td><td>提供来源诊断，拒绝候选</td></tr><tr><td>正常加载</td><td>一次提交完整字典并记录已加载语言</td></tr></tbody></table></div>
 <h3 class="rp-toc-include" id="文件冲突"><a href="#文件冲突" class="rp-header-anchor rp-link" aria-hidden="true">#</a>文件冲突</h3>
 <p>同一目录的 <code>zh-CN.ts</code> 与 <code>zh-CN.json</code> 是重复源，不能靠扩展名优先级覆盖。同一语言在不同功能目录可以共存，最终 key 仍须唯一。应用 A 的字典、默认语言与销毁不影响应用 B；后台调用使用所属 app 的默认语言。</p>
@@ -525,84 +372,9 @@
 <span class="line"><span>file.too_large</span></span>
 <span class="line"><span>validate.required</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <h3 class="rp-toc-include" id="命名建议"><a href="#命名建议" class="rp-header-anchor rp-link" aria-hidden="true">#</a>命名建议</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>规则</th><th>示例</th><th>说明</th></tr></thead><tbody><tr><td>使用小写 + 下划线</td><td><code>user.not_found</code> ✅</td><td>避免大小写混淆</td></tr><tr><td>按模块分组</td><td><code>user.*</code>, <code>order.*</code></td><td>便于管理和查找</td></tr><tr><td>使用描述性名称</td><td><code>user.email_taken</code> ✅</td><td>不要使用 <code>user.error_1</code></td></tr><tr><td>保持 key 简短</td><td><code>auth.forbidden</code> ✅</td><td>不要过于冗长</td></tr><tr><td>code 全局唯一</td><td>40001, 40002, ...</td><td>不同 key 使用不同 code</td></tr></tbody></table></div>
 <h3 class="rp-toc-include" id="业务错误码规划"><a href="#业务错误码规划" class="rp-header-anchor rp-link" aria-hidden="true">#</a>业务错误码规划</h3>
 <p>推荐的 code 段规划：</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>范围</th><th>模块</th><th>说明</th></tr></thead><tbody><tr><td>400xx</td><td>用户相关</td><td>40001 用户不存在，40002 邮箱已注册...</td></tr><tr><td>401xx</td><td>认证相关</td><td>40100 未登录，40101 token 过期...</td></tr><tr><td>403xx</td><td>权限相关</td><td>40300 权限不足，40301 IP 被封禁...</td></tr><tr><td>200xx</td><td>业务逻辑</td><td>20001 余额不足，20002 数量超限...</td></tr><tr><td>422</td><td>请求校验</td><td>query/header/cookie/body 失败；非法路径 param 使用 HTTP 400</td></tr><tr><td>500xx</td><td>系统错误</td><td>50000 内部错误，50001 外部服务超时...</td></tr></tbody></table></div>
 <p><a href="/" class="rp-link" id="完整示例"></a></p>
 <h2 class="rp-toc-include" id="进阶示例订单错误翻译"><a href="#进阶示例订单错误翻译" class="rp-header-anchor rp-link" aria-hidden="true">#</a>进阶示例：订单错误翻译</h2>
@@ -771,41 +543,6 @@
 <span class="line"><span style="color:var(--shiki-foreground)">}</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p>该片段在认证通过且带 <code>productId: &quot;demo&quot;</code> 时：quantity=1 返回201；quantity=6因余额50不足返回400并插值；quantity=11命中限购返回400；其他 productId 返回404。数字数量还应按业务要求限制为整数；此处仅展示与翻译有关的分支。</p>
 <h2 class="rp-toc-include" id="排查翻译未生效"><a href="#排查翻译未生效" class="rp-header-anchor rp-link" aria-hidden="true">#</a>排查翻译未生效</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>现象</th><th>检查与修复</th><th>复验</th></tr></thead><tbody><tr><td>总是默认语言</td><td>检查 supported 是否包含目标语言、请求上下文是否启用、Accept-Language 是否匹配</td><td>用上面的中英文 not-found 请求比较 message</td></tr><tr><td>返回 key 本身</td><td>检查最终键、当前与默认字典、模块命名空间及实际加载目录</td><td>访问 missing-key 与已知键对比</td></tr><tr><td>启动报重复来源/键</td><td>根据诊断中的两个来源消除冲突，不能依靠扩展名覆盖</td><td>重新启动并验证两个语言请求</td></tr><tr><td>插值变量没有替换</td><td>检查业务消息的 <code>{{name}}</code> 与 params，校验消息使用 <code>{{#label}}</code> 等上游键</td><td>请求 balance 和空对象 validated</td></tr><tr><td>开发修改后仍旧消息</td><td>查看重载日志是否失败，修正无效字典后重新触发或重启</td><td>重复请求，不把旧字典仍可用当作重载成功</td></tr></tbody></table></div>
 <h2 class="rp-toc-include" id="最佳实践"><a href="#最佳实践" class="rp-header-anchor rp-link" aria-hidden="true">#</a>最佳实践</h2>
 <h3 class="rp-toc-include" id="1-规划稳定的业务-code"><a href="#1-规划稳定的业务-code" class="rp-header-anchor rp-link" aria-hidden="true">#</a>1. 规划稳定的业务 code</h3>

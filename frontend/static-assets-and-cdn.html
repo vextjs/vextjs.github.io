@@ -5,12 +5,12 @@
 <title>Static Assets and CDN - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-b46cffcf2007.4221086852.js" as="script">
+<link rel="preload" href="/static/js/async/route-b46cffcf2007.2877644e91.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -36,23 +36,6 @@
 <p>This assumes a <a href="/frontend/getting-started.html" class="rp-link">full-stack project</a> with frontend enabled and default directories. Verify assets locally on the same origin before choosing a CDN. Supply real example images and fonts in the application and replace example domains with deployment addresses.</p>
 <h2 class="rp-toc-include" id="asset-locations"><a href="#asset-locations" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Asset Locations</h2>
 <p>HTTP static access and upload use <code>public-manifest.json</code>; the output directory is not a public file tree. Server renderer outputs, their source maps, and internal metadata remain private under custom paths as well. HEAD reads no file content and preserves the GET representation&#x27;s length, ETag, Last-Modified, and Content-Type.</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Location</th><th>Behavior</th></tr></thead><tbody><tr><td><code>src/frontend/assets/**</code></td><td>Imported by TSX/CSS and processed through the frontend asset graph.</td></tr><tr><td><code>public/**</code></td><td>Copied as public files and addressed by URL.</td></tr></tbody></table></div>
 <p>Use imported assets when a component owns the image, font, or media file. Use <code>public/**</code> for files that need fixed URLs such as <code>favicon.svg</code>, <code>robots.txt</code>, or externally referenced files.</p>
 <h2 class="rp-toc-include" id="imported-assets"><a href="#imported-assets" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Imported Assets</h2>

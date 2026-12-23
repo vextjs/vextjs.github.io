@@ -5,12 +5,12 @@
 <title>数据流 - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-a27c32180ed6.2e54304a4e.js" as="script">
+<link rel="preload" href="/static/js/async/route-a27c32180ed6.521a52acbd.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -142,74 +142,8 @@
 <p><code>useRouteData()</code> 在服务端没有已配置的浏览器 runtime，可能返回 <code>undefined</code>，因此示例回退到页面 props，保证首屏内容。<code>Link</code> 支持 <code>prefetch=&quot;none&quot; | &quot;click&quot; | &quot;visible&quot;</code>，默认是 <code>&quot;click&quot;</code>。<code>Form</code> 保留原生 form，本例 GET 在禁用 JavaScript 时仍可提交 document 请求；写入表单需另有对应方法的 handler，并满足其认证、CSRF 与校验要求。<code>useFetcher()</code> 复用相同 route，但不改变浏览器 history。</p>
 <h2 class="rp-toc-include" id="navigation-api"><a href="#navigation-api" class="rp-header-anchor rp-link" aria-hidden="true">#</a>导航 API 参考</h2>
 <p>以下接口从 <code>vextjs/frontend</code> 导入。组件在 SSR 中仍输出原生 HTML；程序式导航只能在已由生成入口启动的浏览器中调用。</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>接口</th><th>参数、默认值与结果</th></tr></thead><tbody><tr><td><code>Link</code></td><td>必填 <code>href</code>；<code>prefetch</code> 为 <code>&quot;click&quot;</code>（默认）、<code>&quot;visible&quot;</code> 或 <code>&quot;none&quot;</code>；支持 <code>replace</code>、<code>preserveScroll</code> 及原生 anchor 属性。修饰键、非左键、其他 target 和跨源链接保留原生导航。</td></tr><tr><td><code>Form</code></td><td><code>action</code> 可省略；<code>method</code> 默认 <code>&quot;post&quot;</code>，<code>navigate</code> 默认 <code>true</code>；支持 <code>replace</code>、<code>preserveScroll</code> 和原生 form 属性。<code>navigate={false}</code> 强制原生提交。普通写请求编码为 URLSearchParams，multipart 使用 FormData；不自动生成或补充 CSRF token。</td></tr><tr><td><code>navigate(url, options?)</code></td><td><code>url: string | URL</code>，返回 <code>Promise&lt;void&gt;</code>；成功时提交页面和 history，失败状态由 <code>useNavigation()</code> 读取。只有 hash 变化时不重新请求页面。</td></tr><tr><td><code>prefetch(url, options?)</code></td><td>返回 page result 或 <code>undefined</code>；只用于同源 GET，不改变页面和 history；不适合预加载写操作。失败、取消、跨源或节省流量等条件下可跳过。返回的 page result 是内部协议，业务无需手工解析。</td></tr><tr><td><code>revalidate(target?)</code></td><td>返回 <code>Promise&lt;void&gt;</code>；失效匹配条目后重新 GET 当前页面，保留 history 和滚动位置；结果提交前保留旧页面。</td></tr><tr><td><code>useNavigation()</code></td><td>返回 <code>{ phase, sequence, url, method, error? }</code>；phase 值见下节。SSR/无 runtime 时返回 idle 快照。</td></tr><tr><td><code>useRouteData&lt;T&gt;()</code></td><td>返回当前页面 props，SSR/无 runtime 时可能为 <code>undefined</code>；泛型不做校验，首屏应回退到组件 props。</td></tr><tr><td><code>useFetcher&lt;T&gt;()</code></td><td>返回 <code>{ phase, data?, error?, load, submit }</code>。<code>load(url)</code> 与 <code>submit(url, options?)</code> 返回 <code>Promise&lt;T | undefined&gt;</code>；T 描述 page result 中的 props，不是任意 JSON API 响应。</td></tr></tbody></table></div>
 <p>可选参数按调用入口区分：</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>参数对象</th><th>字段与作用</th></tr></thead><tbody><tr><td><code>VextNavigateOptions</code></td><td><code>replace?: boolean</code> 替换当前 history（默认添加）；<code>preserveScroll?: boolean</code> 保留位置（默认按目标 hash/页面恢复）；<code>state?: unknown</code> 存入 history 的用户 state；<code>input?: &quot;keyboard&quot; | &quot;pointer&quot; | &quot;programmatic&quot; | &quot;popstate&quot;</code> 表示导航来源，普通应用可省略。</td></tr><tr><td><code>VextPrefetchOptions</code></td><td><code>signal?: AbortSignal</code> 取消本次预加载；<code>intent?: &quot;click&quot; | &quot;visible&quot; | &quot;explicit&quot;</code> 表示意图，当前 fetch 路径不据此改变请求方法或调度。</td></tr><tr><td><code>VextRevalidateTarget</code></td><td><code>routeId?: string</code>、<code>path?: string</code>、<code>tags?: string[]</code>、<code>keys?: string[]</code>；省略 target 时失效当前分区的条目，再重新加载当前页。它不直接执行服务端 <code>app.cache.invalidate()</code>。</td></tr><tr><td><code>VextSubmitOptions</code></td><td><code>method?: string</code>（默认 POST）、<code>body?: RequestInit[&quot;body&quot;]</code>、<code>headers?: HeadersInit</code>。它继承导航选项类型，但 fetcher 提交只转发 method/body/headers，不能用 replace/state 控制局部结果的 history。</td></tr></tbody></table></div>
 <p><code>fetcher.submit</code> 的成功页面结果更新该 fetcher 的 data，不替换整页；非 GET 提交还会 revalidate 当前页，包括结果为 <code>undefined</code> 的失败分支。普通局部加载不改变地址；返回 redirect 时仍会发起页面导航，所以重定向后的地址可能变化。对需要留在原页面的局部提交，处理器应返回 <code>res.render()</code> 的页面结果，而不是 redirect。</p>
 <p>页面错误可通过 <code>useNavigation().error</code> 或 <code>fetcher.error</code> 读取。从 <code>vextjs/frontend</code> 导入 <code>VextPageResultError</code> 可用同一浏览器 runtime 的类做 instanceof 判断，并读取 status、可选 code 和 requestId；网络错误仍可能是普通 Error，需保留普通错误分支。</p>
@@ -277,31 +211,6 @@
 <span class="line"><span style="color:var(--shiki-foreground)">}</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p>GET 取得 token 后先保存 Session，再将 token 放进隐藏字段；全栈模板默认允许流式 SSR，生成 token 会修改 Session，不能等流开始后才保存。浏览器提交时同时携带关联 Session Cookie。Form 默认 POST，本例没有隐藏的 action 注册，也没有自动 token 注入。token 响应必须保持私有且不可共享缓存：这里显式关闭 route cache，<code>req.csrfToken()</code> 也会设置 no-store。Session 存储、生产 Cookie 与跨实例配置见 <a href="/zh/guide/cookies-session.html" class="rp-link">Cookies 与 Sessions</a>。</p>
 <p>先执行 <code>npm run build -- --typecheck</code>，再运行 <code>npm start -- --port 3000</code>，访问 <code>/preferences</code>。依次验证：</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>操作</th><th>预期</th></tr></thead><tbody><tr><td>改为 Grace 并提交</td><td>POST 成功后回到同一路由，显示 <code>Saved: Grace</code>；刷新仍保留该会话的值。</td></tr><tr><td>清空 label 并提交</td><td>服务端返回 422，显示错误，已保存值不变。为了演示此分支，本例没有 HTML required；实际应用可加客户端校验，但不能替代服务端校验。</td></tr><tr><td>用错误或缺失 token 发送 POST</td><td>HTTP 403，分别为 CSRF_TOKEN_INVALID/CSRF_TOKEN_MISSING，状态不变；在 Network 或 HTTP 客户端中检查，增强导航可能回到 document GET。</td></tr><tr><td>禁用 JavaScript 后重新打开并提交</td><td>原生 POST 带隐藏 token，返回 303，再 GET 页面，显示新的值。</td></tr></tbody></table></div>
 <p>使用 HTTP 客户端验证拒绝时，先 GET 页面保存同一份 Cookie，再对 <code>/preferences</code> 发送 form-urlencoded 的 label 与 <code>_csrf</code>；只发送 token 而不保留会话也会失败。不要在生产关闭 CSRF 来复现成功。验证结束后停止服务；默认内存 Session 不跨重启或多个 Worker 共享。</p>
 <h2 class="rp-toc-include" id="导航生命周期"><a href="#导航生命周期" class="rp-header-anchor rp-link" aria-hidden="true">#</a>导航生命周期</h2>

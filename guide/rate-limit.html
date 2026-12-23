@@ -5,12 +5,12 @@
 <title>Rate Limiting - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-ddbdd823aad4.f7f7a8db20.js" as="script">
+<link rel="preload" href="/static/js/async/route-ddbdd823aad4.2aa9fe0d76.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -77,107 +77,13 @@
 <span class="line"><span style="color:var(--shiki-token-function)">curl</span><span style="color:var(--shiki-token-string)"> -i</span><span style="color:var(--shiki-token-string)"> http://127.0.0.1:3000/limits/once</span></span>
 <span class="line"><span style="color:var(--shiki-token-function)">curl</span><span style="color:var(--shiki-token-string)"> -i</span><span style="color:var(--shiki-token-string)"> http://127.0.0.1:3000/limits/once</span></span>
 <span class="line"><span style="color:var(--shiki-token-function)">curl</span><span style="color:var(--shiki-token-string)"> -i</span><span style="color:var(--shiki-token-string)"> http://127.0.0.1:3000/limits/free</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Order</th><th>Expected result</th></tr></thead><tbody><tr><td><code>/limits</code> calls 1 and 2</td><td>HTTP 200</td></tr><tr><td><code>/limits</code> call 3</td><td>HTTP 429, <code>code: 429</code>, default <code>message: &quot;Too Many Requests&quot;</code></td></tr><tr><td><code>/limits/once</code> call 1</td><td>HTTP 200</td></tr><tr><td><code>/limits/once</code> call 2</td><td>HTTP 429</td></tr><tr><td><code>/limits/free</code></td><td>HTTP 200, no rate-limit response headers; may be called repeatedly</td></tr></tbody></table></div>
 <p>The 429 is a direct JSON response with <code>code</code>, <code>message</code>, and <code>requestId</code>; do not parse it as a successful response&#x27;s <code>data</code> wrapper. Stop the development service, run <code>npm run build -- --typecheck</code> and <code>npm start</code>, then repeat the sequence. Wait for window recovery or restart this demonstration&#x27;s in-memory process before another run. Restarting the application does not clear counts stored in Redis.</p>
 <h2 class="rp-toc-include" id="configuration-units-and-overrides"><a href="#configuration-units-and-overrides" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Configuration, units, and overrides</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Field</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td><code>enabled</code></td><td><code>false</code></td><td>Whether framework startup registers global rate limiting</td></tr><tr><td><code>max</code></td><td><code>100</code></td><td>Allowed requests in the current window</td></tr><tr><td><code>window</code></td><td><code>60</code></td><td>Window length in <strong>seconds</strong></td></tr><tr><td><code>message</code></td><td><code>Too Many Requests</code></td><td>Over-limit response text</td></tr><tr><td><code>keyBy</code></td><td><code>&quot;ip&quot;</code></td><td>Built-in dimension or a function synchronously returning a string</td></tr><tr><td><code>store</code></td><td><code>&quot;memory&quot;</code></td><td>Built-in Store; Redis configuration is also supported</td></tr></tbody></table></div>
 <p><code>RouteOptions.override.rateLimit</code> may set <code>max</code>, <code>window</code>, or string <code>keyBy</code>, or be <code>false</code> to bypass limiting. The public route type does not accept a custom key function or route-specific Store. Without global enablement, writing a route override alone does not register rate-limit middleware.</p>
 <p>The built-in limiter uses a sliding window. The default IP key does not include the route path. In the memory Store, requests using the same max/window enter the same limiter and share quota when keys match. To separate quotas, design and verify keys for same-key, different-key, and different-route cases. Redis limiters with different max/window values also share a Store; changing quota parameters alone does not isolate Redis counts.</p>
 <p>Counting occurs before later business work. A later success or failure does not roll back the count, and an over-limit attempt also enters the sliding window. Continuous retries can postpone recovery; clients should back off. Do not interpret a reset header as a promise that the entire quota returns in that second.</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Response header</th><th>Meaning</th></tr></thead><tbody><tr><td><code>RateLimit-Limit</code></td><td>Current effective max</td></tr><tr><td><code>RateLimit-Remaining</code></td><td>Remaining requests</td></tr><tr><td><code>RateLimit-Reset</code></td><td>Seconds until the earliest record in the current window expires; not a Unix timestamp or promise of full bucket recovery</td></tr><tr><td><code>Retry-After</code></td><td>Suggested retry delay on 429, at least one second</td></tr></tbody></table></div>
 <h2 class="rp-toc-include" id="ip-user-and-authentication-order"><a href="#ip-user-and-authentication-order" class="rp-header-anchor rp-link" aria-hidden="true">#</a>IP, user, and authentication order</h2>
 <ul>
@@ -199,46 +105,6 @@
 <p>A plugin can supply <code>check(key)</code> through <code>app.setRateLimiter()</code>, returning <code>allowed</code>, <code>remaining</code>, and <code>resetAt</code>. Global <code>rateLimit.enabled: true</code> is still required. Here <code>resetAt</code> is an <strong>absolute Unix timestamp in seconds</strong>, which the framework converts into seconds remaining in the response header.</p>
 <p>The custom interface receives only a key. The framework still handles key generation, enablement/bypass, headers, and 429 responses, but route <code>max/window</code> is not passed automatically to the custom algorithm. State your own quota policy and verify that headers match it. This is an application extension point; the built-in limiter&#x27;s full parameter semantics do not automatically apply to a replacement.</p>
 <h2 class="rp-toc-include" id="troubleshooting-and-verification"><a href="#troubleshooting-and-verification" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Troubleshooting and verification</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Symptom</th><th>Check and response</th><th>Recheck</th></tr></thead><tbody><tr><td>Route quota has no effect</td><td>Is global <code>enabled</code> true?</td><td>Repeat requests with a low quota and confirm 429</td></tr><tr><td>Different users share quota</td><td>Does <code>keyBy</code> read the right field at the right authentication stage, or fall back to IP?</td><td>Check the actual key policy for different identities sharing an IP</td></tr><tr><td>Total quota grows after scaling</td><td>Is each process still using <code>memory</code>?</td><td>Send requests to different workers and inspect shared Store counts</td></tr><tr><td>Instances do not share Redis quota</td><td>Do target address, profile/mode, and prefix match?</td><td>Use the same key across instances</td></tr><tr><td>Redis failure still returns 200 or waits</td><td>Check Store errors, connection retries, and built-in allow-on-error behavior</td><td>Trigger a controlled failure, check whether business code runs, then verify counts after recovery</td></tr><tr><td>Custom limiter exception returns 500</td><td>Check exceptions from <code>check</code> and application error handling</td><td>Distinguish explicit denial (<code>allowed: false</code>, 429) from infrastructure exceptions</td></tr></tbody></table></div>
 <p>Application test helpers disable rate limiting by default. Pass <code>rateLimit.enabled: true</code> when testing this feature; do not mistake test defaults for effective production configuration.</p><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"><div class="rp-last-updated"><p>Last Updated<!-- -->: <span>9/27/2026, 12:46:28 PM</span></p></div></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><a href="/guide/security.html" class="rp-prev-next-page__item rp-prev-next-page__prev rp-link"><span class="rp-prev-next-page__item__desc">Previous page</span><span class="rp-prev-next-page__item__title"><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon rp-prev-next-page__rotate_180"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg><span>Authentication and Security</span></span></a><a href="/guide/uploads.html" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">Next page</span><span class="rp-prev-next-page__item__title"><span>File Uploads</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">ON THIS PAGE<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#run-a-minimal-example" class="rp-toc-item rp-link" title="Run a minimal example" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Run a minimal example</span></a><a href="#configuration-units-and-overrides" class="rp-toc-item rp-link" title="Configuration, units, and overrides" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Configuration, units, and overrides</span></a><a href="#ip-user-and-authentication-order" class="rp-toc-item rp-link" title="IP, user, and authentication order" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">IP, user, and authentication order</span></a><a href="#multiple-workers-and-redis" class="rp-toc-item rp-link" title="Multiple workers and Redis" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Multiple workers and Redis</span></a><a href="#storage-failures-and-allow-policy" class="rp-toc-item rp-link" title="Storage failures and allow policy" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Storage failures and allow policy</span></a><a href="#custom-limiter" class="rp-toc-item rp-link" title="Custom limiter" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Custom limiter</span></a><a href="#troubleshooting-and-verification" class="rp-toc-item rp-link" title="Troubleshooting and verification" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Troubleshooting and verification</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
     <div id="__rspress_modal_container"></div>

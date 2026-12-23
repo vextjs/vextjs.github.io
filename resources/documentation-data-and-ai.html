@@ -5,12 +5,12 @@
 <title>Documentation Data and AI - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-d0633c5e6232.db5dff1d25.js" as="script">
+<link rel="preload" href="/static/js/async/route-d0633c5e6232.3aa5ef477f.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -36,51 +36,6 @@
 <p>This page is for developers of search, AI answers, and a future knowledge graph. Choose an asset, read it by identity and snapshot, then verify answer boundaries. The current deliverable is a documentation-side contract, not an implemented Capability Graph or project compliance check.</p>
 <h2 class="rp-toc-include" id="public-machine-readable-assets"><a href="#public-machine-readable-assets" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Public machine-readable assets</h2>
 <p>These links point to the formal site. For a local preview of the Chinese stage, read the corresponding files from that local build; do not assume the current changes have been deployed. Inspect the actual <code>schemaVersion</code>, <code>rollout</code>, and <code>verification</code> before integration.</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Asset</th><th>Purpose</th></tr></thead><tbody><tr><td><a href="https://devcodex-labs.github.io/vextjs/docs-manifest.json" target="_blank" rel="noopener noreferrer" class="rp-link"><code>docs-manifest.json</code></a></td><td><code>vext.docs-manifest/v2</code>: document identity, role, locale, URL, source hash, and relationship index.</td></tr><tr><td><a href="https://devcodex-labs.github.io/vextjs/capabilities.json" target="_blank" rel="noopener noreferrer" class="rp-link"><code>capabilities.json</code></a></td><td>Existing v1 capability summary and non-goals, not complete capability definitions or a graph; read details and limitations.</td></tr><tr><td><a href="https://devcodex-labs.github.io/vextjs/ai-gold-questions.json" target="_blank" rel="noopener noreferrer" class="rp-link"><code>ai-gold-questions.json</code></a></td><td>Questions, required documents/routes, and forbidden claims for answer regression. Structural checks do not prove semantics.</td></tr><tr><td><a href="https://devcodex-labs.github.io/vextjs/llms.txt" target="_blank" rel="noopener noreferrer" class="rp-link"><code>llms.txt</code></a></td><td>Concise English entry points for language models and documentation tools. It is an index, not a crawler-control file.</td></tr><tr><td><a href="https://devcodex-labs.github.io/vextjs/llms-full.txt" target="_blank" rel="noopener noreferrer" class="rp-link"><code>llms-full.txt</code></a></td><td>Complete English URL-and-summary index: every public English documentation page appears exactly once.</td></tr><tr><td><a href="https://devcodex-labs.github.io/vextjs/zh/llms.txt" target="_blank" rel="noopener noreferrer" class="rp-link"><code>zh/llms.txt</code></a></td><td>Concise Simplified Chinese entry points, isolated from the default English index.</td></tr><tr><td><a href="https://devcodex-labs.github.io/vextjs/zh/llms-full.txt" target="_blank" rel="noopener noreferrer" class="rp-link"><code>zh/llms-full.txt</code></a></td><td>Complete Simplified Chinese URL-and-summary index: every public Chinese documentation page appears exactly once.</td></tr><tr><td><a href="https://devcodex-labs.github.io/vextjs/docs-events.schema.json" target="_blank" rel="noopener noreferrer" class="rp-link"><code>docs-events.schema.json</code></a></td><td>Optional privacy-preserving event contract. No collector is enabled by VextJS.</td></tr><tr><td><a href="https://devcodex-labs.github.io/vextjs/docs-dashboard-definition.json" target="_blank" rel="noopener noreferrer" class="rp-link"><code>docs-dashboard-definition.json</code></a></td><td>Metric definitions and collection boundary for a site owner who later chooses a compliant collector.</td></tr></tbody></table></div>
 <p>The build also generates <a href="https://devcodex-labs.github.io/vextjs/spec-rules.json" target="_blank" rel="noopener noreferrer" class="rp-link"><code>spec-rules.json</code></a>, with <code>schemaVersion: vext.spec-rules/v1</code>, projecting rule identities, levels, and links from Specification pages.</p>
 <p>The manifest, rules, and llms indexes are generated after the site build without build timestamps. Their output is repeatable when document sources, build contracts, navigation, question set, lockfile, and site configuration are fixed. Capabilities, questions, and metrics contracts are public source assets; do not mistake them for data wholly extracted from page prose.</p>
@@ -100,43 +55,6 @@ needs. This keeps the machine entry small enough to parse while preserving
 1:1, build-verified coverage.</p>
 <h2 class="rp-toc-include" id="document-identity-and-roles"><a href="#document-identity-and-roles" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Document Identity and Roles</h2>
 <p>Core <code>manifest.entries</code> fields:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Field</th><th>Meaning for consumers</th></tr></thead><tbody><tr><td><code>docId</code> + <code>locale</code></td><td>Exact unique key, such as <code>guide.routing</code> + <code>en</code>; do not guess from a title</td></tr><tr><td><code>role</code></td><td><code>specification</code>, <code>guide</code>, <code>reference</code>, <code>example</code>, <code>troubleshooting</code>, or <code>resource</code></td></tr><tr><td><code>route</code> / <code>canonicalUrl</code></td><td>Route and authoritative public URL for this build</td></tr><tr><td><code>sourcePath</code> / <code>contentHash</code></td><td>Source path and SHA-256 of the raw document content, identifying the version read</td></tr><tr><td><code>title</code> / <code>summary</code></td><td>Retrieval display data; a summary is not a complete operating requirement</td></tr><tr><td><code>relatedDocuments</code></td><td>Array of <code>{ docId, locale, canonicalUrl }</code>, the union of internal incoming and outgoing document links</td></tr><tr><td><code>audience</code> / <code>appliesTo</code> / <code>stability</code></td><td>Metadata currently inferred from path/version channel; does not prove a feature was tested or a project complies</td></tr></tbody></table></div>
 <p>By default, a docId comes from the relative <code>.md</code>/<code>.mdx</code> path after removing the locale, for example <code>api/config.md</code> → <code>api.config</code>. A nested index retains its identity; the home page is <code>index</code>. When moving a page, Frontmatter <code>docId</code> can retain its identity, but an old ID must not be reused for unrelated content. Roles default by directory; home and Benchmark are resources. The frontend boundary page explicitly has the specification role, and a troubleshooting page can override its directory default.</p>
 <p>Both locale records for the same logical page share docId and role; consumers still select the desired locale record. Relative links inherit the source document location. An absolute <code>/guide/...</code> points to English; Chinese should use <code>/zh/guide/...</code>. <code>relatedDocuments</code> is a union of document relationships, not a directed dependency model. Do not derive capability relations such as <code>requires</code>, <code>conflicts</code>, or <code>implements</code> from it.</p>
@@ -151,72 +69,10 @@ needs. This keeps the machine entry small enough to parse while preserving
 <p>For example, to inspect the validation/business boundary in English, select <code>docId=specification.validation-and-contracts</code> in the <code>en</code> locale and find <code>id=VEXT-CONTRACT-001</code> in rules from the same snapshot. Confirm the docId matches, then use <code>ruleUrl</code>. Read the <a href="/specification/validation-and-contracts.html#vext-contract-001" class="rp-link">Validation and Data Contracts rule</a> in context.</p>
 <h2 class="rp-toc-include" id="one-snapshot-and-rollout-stage"><a href="#one-snapshot-and-rollout-stage" class="rp-header-anchor rp-link" aria-hidden="true">#</a>One Snapshot and Rollout Stage</h2>
 <p>The manifest and rules share top-level <code>documentationRevision</code>, <code>rollout</code>, <code>verification</code>, and <code>frameworkVersion</code>. <code>documentationRevision</code> is a SHA-256 over source paths/content hashes and relevant build-contract inputs. A framework version cannot substitute for a documentation revision. Never join the two artifacts when their revisions differ, even if a docId coincides. <code>frameworkVersion</code> comes from this source tree&#x27;s package manifest; neither it nor the site channel proves that a published package contains every behavior described by a work-in-progress documentation snapshot. Match an installed release to its release notes or source identity before using these pages as version-specific evidence.</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Item</th><th>Integration requirement</th></tr></thead><tbody><tr><td><code>rollout=zh-routing-pilot</code></td><td>Chinese routing pilot, for local/development review only</td></tr><tr><td><code>rollout=zh-complete</code></td><td>Complete Chinese stage; English may remain untranslated, so no bilingual mirror claim</td></tr><tr><td><code>rollout=final</code></td><td>Bilingual closure stage; still check full verification results</td></tr><tr><td><code>verification.scope=page</code></td><td>Page check with <code>sourcePath</code>, not whole-site acceptance</td></tr><tr><td><code>verification.scope=stage</code></td><td>Whole-stage check; formal publishing requires <code>final</code> + <code>stage</code> and the release gate</td></tr></tbody></table></div>
 <p>Neither Chinese stage nor any page-scoped artifact is publishable. Graph consumers may explicitly use a Chinese-stage snapshot during development but must retain that limitation. The presence of an English manifest entry does not mean that English content passed the current review.</p>
 <p>Recommended lookup sequence: validate schema and stage/scope → confirm both revisions match → select the unique <code>(docId, locale)</code> → when citing a rule, validate <code>(id, locale)</code> and docId → read that version of the page and rule URL. Missing pages, wrong locale, stale rules, or mixed snapshots should fail explicitly; do not switch language or guess a similar page silently.</p>
 <h2 class="rp-toc-include" id="how-a-future-knowledge-graph-integrates"><a href="#how-a-future-knowledge-graph-integrates" class="rp-header-anchor rp-link" aria-hidden="true">#</a>How a Future Knowledge Graph Integrates</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Information</th><th>Responsible source</th></tr></thead><tbody><tr><td>Explanations, procedures, examples, known limitations</td><td><code>website/docs</code> page content</td></tr><tr><td>Stable document references</td><td>Manifest v2 <code>docId</code>/<code>locale</code> and URLs</td></tr><tr><td>Framework rule identities</td><td>Specification Rule IDs / <code>spec-rules.json</code></td></tr><tr><td>Capability definitions, relations, machine <code>whenToUse</code></td><td>Future Capability Definition, not implemented yet</td></tr><tr><td>What a project actually uses</td><td>Evidence from a future/relevant Project Inspector, not inferred from site prose</td></tr><tr><td>Whether project code complies</td><td>Compliance / Diagnostics, not proven by document links</td></tr></tbody></table></div>
 <p>Documentation-side readiness requires resolvable identity, an answer supported by the page, explicit defaults and failure boundaries, valid rule/links, and artifacts from one snapshot. It is not certification that all runtime defects are fixed or that a project already has a capability. For example, configuration that is declared but not connected, external plugin peer compatibility conditions, and historical Benchmark data must be cited with their limitations.</p>
 <p>Do not add capability IDs or a second machine <code>whenToUse</code> to Markdown, expand the existing <code>capabilities.json</code> into a graph, or copy/migrate Knowledge for integration. Future consumers should reference this site&#x27;s prose and stable identifiers while owning their own capability contract.</p>

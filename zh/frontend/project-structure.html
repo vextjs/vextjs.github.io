@@ -5,12 +5,12 @@
 <title>项目结构 - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-38e74c33090e.8d6ee5368e.js" as="script">
+<link rel="preload" href="/static/js/async/route-38e74c33090e.c4f42696c3.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -77,141 +77,17 @@
 <span class="line"><span>  favicon.svg</span></span>
 <span class="line"><span>  vext-mark.svg</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p>业务文件按需要增加，模板没有预先生成下面所有目录：</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>任务</th><th>放置位置与配套工作</th></tr></thead><tbody><tr><td>新增 dashboard 页面</td><td><code>src/frontend/pages/admin/dashboard.tsx</code>，并在 <code>src/routes/admin/dashboard.ts</code> 注册 <code>/</code>；页面文件不会自动创建 URL</td></tr><tr><td>新增可复用 UI</td><td><code>src/frontend/components/UserMenu.tsx</code>，由页面或 layout 导入</td></tr><tr><td>给 admin 页面增加公共布局</td><td><code>src/frontend/pages/admin/layout.tsx</code>；继承和数据规则见<a href="/zh/frontend/layouts-and-components.html" class="rp-link">Layout 与组件</a></td></tr><tr><td>添加页面样式</td><td>普通 CSS、CSS Modules 或 <code>src/frontend/styles/card.style.ts</code>（JSCSS）；由 UI 导入并使用，见<a href="/zh/frontend/styles-and-assets.html" class="rp-link">样式与资源</a></td></tr><tr><td>添加第二种语言</td><td><code>src/frontend/locales/zh-CN.ts</code>，同时核对语言配置与文案覆盖</td></tr><tr><td>添加 404 页面</td><td><code>src/frontend/pages/error/404.tsx</code>，根据<a href="/zh/frontend/errors-and-document.html" class="rp-link">错误页与 Document</a>配置状态映射</td></tr></tbody></table></div>
 <p>需要通过固定 URL 访问的文件放 <code>public/**</code>。<code>src/frontend/assets/**</code> 中支持的图片与字体可以直接 import 到页面或组件；SSR 与浏览器共用产物 URL。资源是否内联或带 hash 取决于实际构建配置。</p>
 <h2 class="rp-toc-include" id="前端源码边界"><a href="#前端源码边界" class="rp-header-anchor rp-link" aria-hidden="true">#</a>前端源码边界</h2>
 <p>服务端和浏览器文件必须分开。</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>位置</th><th>运行位置</th><th>用途</th></tr></thead><tbody><tr><td><code>src/routes/**</code></td><td>服务端</td><td>URL 定义、<code>res.render()</code>、API 响应、鉴权、service 调用</td></tr><tr><td><code>src/services/**</code></td><td>服务端</td><td>数据库访问、上游调用、业务逻辑</td></tr><tr><td><code>src/frontend/pages/**</code></td><td>服务端 SSR + 浏览器 hydration</td><td>React 页面、layout、错误页、document 模板</td></tr><tr><td><code>src/frontend/components/**</code></td><td>服务端 SSR + 浏览器 hydration</td><td>可复用 UI 组件</td></tr><tr><td><code>src/frontend/styles/**</code></td><td>构建/浏览器</td><td>CSS、CSS Modules、JSCSS</td></tr><tr><td><code>src/frontend/assets/**</code></td><td>构建/浏览器</td><td>import 型图片、字体、媒体文件</td></tr><tr><td><code>src/frontend/locales/**</code></td><td>服务端 SSR + 浏览器 hydration</td><td>前端页面文案</td></tr></tbody></table></div>
 <p>不要从 <code>src/frontend/**</code> import <code>src/services/**</code>、数据库客户端、密钥、<code>node:*</code> 或 route handler。默认开启的 <code>frontend.build.diagnostics.leakScan</code> 会检查已知服务端路径和 Node 模块边界，但它不等于识别所有私有数据或第三方包副作用。即使文件放在共享目录，也要检查实际依赖；关闭扫描不会使服务端代码变得适合浏览器。</p>
 <p>表中页面和组件的运行位置以开启 SSR 与 hydration 为前提；关闭某一侧渲染时，对应执行阶段也会变化。页面和组件在 SSR 阶段可能执行，渲染期间不能无条件访问 <code>window</code>、<code>document</code> 等浏览器对象。<code>pages/_document.html</code> 是文档模板，不能按 React 页面组件使用。</p>
 <h2 class="rp-toc-include" id="类型目录边界"><a href="#类型目录边界" class="rp-header-anchor rp-link" aria-hidden="true">#</a>类型目录边界</h2>
 <p>TypeScript 全栈 starter 通过三层类型目录表达所有权，而不会再预设一套后端类型树：</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>位置</th><th>所有者</th><th>用途</th></tr></thead><tbody><tr><td><code>src/types/generated/**</code></td><td>Vext 工具链</td><td>连接隐藏类型输出的生成声明入口；不要手动修改。</td></tr><tr><td><code>src/types/shared/**</code></td><td>应用代码</td><td>服务端与 UI 共用、可序列化的数据契约；starter 中的 <code>GreetingDto</code> 是一个例子。</td></tr><tr><td><code>src/types/frontend/**</code></td><td>应用代码</td><td>由渲染页面的 route 与 <code>src/frontend/**</code> 共同使用的页面/渲染契约；starter 中的 <code>HomePageProps</code> 是一个例子。不要把服务端私有实现细节放进这里。</td></tr></tbody></table></div>
 <p><code>vext typegen</code> 的声明主体在 <code>.vext/types/services.generated.d.ts</code> 和 <code>.vext/types/app-extensions.generated.d.ts</code>；TypeScript 项目的 <code>src/types/generated/index.d.ts</code> 引用它们。选择哪些声明由命令选项决定，<code>--write-manifest</code> 还会写 <code>.vext/manifest/services.json</code>。工具不会重写应用维护的 <code>shared/**</code> 或 <code>frontend/**</code>，也不会因为放进这两个目录就自动保证类型可序列化。</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>脚手架模式</th><th>初始类型目录</th></tr></thead><tbody><tr><td>TypeScript 全栈（默认）</td><td><code>generated/**</code>、<code>shared/**</code> 与 <code>frontend/**</code></td></tr><tr><td>TypeScript API-only（<code>--template api --frontend none</code>）</td><td>仅 <code>generated/**</code></td></tr><tr><td>JavaScript 脚手架</td><td>不生成 <code>src/types</code> 目录</td></tr></tbody></table></div>
 <p>脚手架不会预留 <code>src/types/server/**</code>。只被单个 route 或 service 使用的服务端类型，应放在该 owner 附近；只有应用形成真实的服务端共享边界时，再自行建立应用自定义的服务端目录。</p>
 <h2 class="rp-toc-include" id="自动生成文件"><a href="#自动生成文件" class="rp-header-anchor rp-link" aria-hidden="true">#</a>自动生成文件</h2>
@@ -247,35 +123,6 @@
 <p>前端开发输出默认在 <code>.vext/client/</code>，生产输出默认在 <code>dist/client/</code>；<code>frontend.outDir</code> 可显式覆盖，CLI <code>--outdir</code> 的联动规则见<a href="/zh/guide/build.html" class="rp-link">构建指南</a>。SSR renderer 与浏览器资源必须成套交付，不能只上传 <code>assets/</code> 就认为服务端页面已发布。</p>
 <h2 class="rp-toc-include" id="alias"><a href="#alias" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Alias</h2>
 <p>前端 resolver 提供默认 alias，下面是默认配置下的映射：</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Alias</th><th>指向</th></tr></thead><tbody><tr><td><code>@frontend</code></td><td><code>src/frontend</code></td></tr><tr><td><code>@pages</code></td><td><code>src/frontend/pages</code></td></tr><tr><td><code>@components</code></td><td><code>src/frontend/components</code></td></tr><tr><td><code>@styles</code></td><td><code>src/frontend/styles</code></td></tr><tr><td><code>@assets</code></td><td><code>src/frontend/assets</code></td></tr></tbody></table></div>
 <p>在完成快速开始的组件示例后，可以这样导入已有组件：</p>
 <div class="rp-codeblock language-tsx"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="tsx"><code><span class="line"><span style="color:var(--shiki-token-keyword)">import</span><span style="color:var(--shiki-foreground)"> { Stat } </span><span style="color:var(--shiki-token-keyword)">from</span><span style="color:var(--shiki-token-string-expression)"> &quot;@components/Stat&quot;</span><span style="color:var(--shiki-foreground)">;</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>

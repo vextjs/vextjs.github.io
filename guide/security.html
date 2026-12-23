@@ -5,12 +5,12 @@
 <title>Authentication and Security - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-62cf1d1b9e4b.dece2dbf8a.js" as="script">
+<link rel="preload" href="/static/js/async/route-62cf1d1b9e4b.b78e752202.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -123,112 +123,13 @@
 <span class="line"><span style="color:var(--shiki-token-function)">curl</span><span style="color:var(--shiki-token-string)"> -i</span><span style="color:var(--shiki-token-string)"> -H</span><span style="color:var(--shiki-token-string-expression)"> &quot;Authorization: Bearer invalid&quot;</span><span style="color:var(--shiki-token-string)"> http://127.0.0.1:3000/account/public</span></span>
 <span class="line"><span style="color:var(--shiki-token-function)">curl</span><span style="color:var(--shiki-token-string)"> -i</span><span style="color:var(--shiki-token-string)"> -H</span><span style="color:var(--shiki-token-string-expression)"> &quot;Authorization: Bearer demo-provider-error&quot;</span><span style="color:var(--shiki-token-string)"> http://127.0.0.1:3000/account</span></span>
 <span class="line"><span style="color:var(--shiki-token-function)">curl</span><span style="color:var(--shiki-token-string)"> -i</span><span style="color:var(--shiki-token-string)"> http://127.0.0.1:3000/missing</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Request</th><th>Expected result</th></tr></thead><tbody><tr><td><code>/account</code>, no credential</td><td>401, <code>AUTH_REQUIRED</code></td></tr><tr><td><code>/account</code>, invalid credential</td><td>401, <code>AUTH_INVALID</code></td></tr><tr><td><code>/account</code>, member</td><td>200, default response wrapper&#x27;s <code>data.subject</code> is <code>member-1</code></td></tr><tr><td><code>/account/admin</code>, member</td><td>403, <code>AUTH_FORBIDDEN</code></td></tr><tr><td><code>/account/admin</code>, admin</td><td>200, <code>data.area</code> is <code>admin</code></td></tr><tr><td><code>/account/public</code>, anonymous</td><td>200, <code>data.authenticated</code> is <code>false</code></td></tr><tr><td><code>/account/public</code>, invalid credential</td><td>200, <code>data.authenticated</code> is <code>false</code></td></tr><tr><td><code>/account</code>, provider error</td><td>500, <code>AUTH_PROVIDER_ERROR</code></td></tr><tr><td><code>/missing</code></td><td>404, still has the configured basic security headers</td></tr></tbody></table></div>
 <p>Configuration may change the response wrapper. The table assumes the framework default, with error identifiers in the JSON <code>code</code> field. The example enables basic security headers; check <code>X-Content-Type-Options: nosniff</code> on success, error, and 404 responses. Stop the development service, run <code>npm run build -- --typecheck</code> and <code>npm start</code>, then repeat the requests.</p>
 <h2 class="rp-toc-include" id="choose-a-credential-source"><a href="#choose-a-credential-source" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Choose a credential source</h2>
 <p><code>createAuthMiddleware()</code> defaults to <code>bearer</code>. All sources below only extract credentials; application code still validates them through <code>verify(credential, req)</code>:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th><code>source</code></th><th>Extraction and prerequisites</th></tr></thead><tbody><tr><td><code>bearer</code></td><td>Reads Authorization by default and requires Bearer format; <code>header</code> selects another header</td></tr><tr><td><code>apiKey</code></td><td>Reads x-api-key by default; <code>header</code> changes its name. If <code>cookie</code> is configured, that Cookie is used only when the header is empty</td></tr><tr><td><code>session</code></td><td>Session middleware must run first. Reads <code>sessionKey</code> (default <code>userId</code>), accepts nonempty strings or finite numbers, and converts numbers to strings</td></tr><tr><td><code>custom</code></td><td>Extracts nothing automatically and calls <code>verify</code> with <code>undefined</code> on each request, leaving extraction and verification to the application</td></tr></tbody></table></div>
 <p>For non-custom sources, missing credentials leave the caller anonymous without invoking <code>verify</code>. Malformed or supplied-but-rejected credentials become invalid. <code>optional: true</code> only affects anonymous handling for a custom source when there are no automatic credentials and <code>verify</code> returns no identity. It does not replace route access rules.</p>
 <h2 class="rp-toc-include" id="connect-real-permissions"><a href="#connect-real-permissions" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Connect real permissions</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Need</th><th>Integration point</th></tr></thead><tbody><tr><td>Validate JWTs, API Keys, or other credentials</td><td><code>verify()</code>, returning trusted <code>subject/userId/roles/scopes/claims</code></td></tr><tr><td>Match roles and scopes</td><td>Route <code>auth.roles</code> / <code>auth.scopes</code></td></tr><tr><td>Check actions against resources</td><td>Return <code>can</code> / <code>assert</code> and use <code>auth.permissions</code></td></tr><tr><td>Check object permissions against business data</td><td><code>auth.check(req, auth)</code> or explicit authorization in a handler/service</td></tr><tr><td>Use an identity in Session</td><td>Enable Session; use <code>source: &quot;session&quot;</code> and the right <code>sessionKey</code></td></tr></tbody></table></div>
 <p><code>mode: &quot;any&quot;</code> (default) or <code>&quot;all&quot;</code> matches requirements within one category; multiple nonempty categories must each pass. <code>required: false</code> allows anonymous bypass only when there are no additional authorization rules. Nonempty roles/scopes/permissions or a <code>check</code> still require identity. This setting retains a Guard, so credentials already marked invalid receive 401 first. <code>auth: false</code> skips the Guard entirely.</p>
 <p>If both <code>can</code> and <code>assert</code> exist, <code>can</code> takes precedence. <code>can</code> returning false gives 403; throwing gives 500. A normal <code>assert</code> return permits access, while any throw counts as denial and gives 403. Use the distinction between boolean return and exception in <code>can</code> when an identity-service failure must differ from business denial. Do not assume all <code>assert</code> exceptions propagate as 500. <code>check</code> returning false gives 403 and throwing gives 500. Nonempty <code>permissions</code> without <code>can</code> or <code>assert</code> gives 500, <code>AUTH_CONFIG_ERROR</code>.</p>
@@ -247,41 +148,6 @@
 <p>Automatic registration needs <code>securityHeaders.enabled: true</code>. The basic preset adds nosniff, Referrer-Policy, and X-Frame-Options. The strict preset adds some permission and cross-origin policies but does not generate CSP automatically. Configure <code>contentSecurityPolicy</code> for application assets. HSTS is emitted by default only when <code>req.protocol === &quot;https&quot;</code>; setting <code>hsts.force</code> explicitly overrides that condition. Behind a reverse proxy, first check <code>trustProxy</code> and actual protocol detection.</p>
 <p>Route <code>securityHeaders: false</code> or configured <code>skipPaths</code> may skip these headers. Global configuration also applies headers to error/404 handling. If you only register an ordinary middleware manually, do not infer that responses bypassing it are covered. See the <a href="/api/config.html" class="rp-link">Configuration Reference</a> for fields.</p>
 <h2 class="rp-toc-include" id="common-problems"><a href="#common-problems" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Common problems</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Symptom</th><th>Check and response</th><th>Recheck</th></tr></thead><tbody><tr><td>Token supplied but still 401</td><td>Is middleware declared and referenced by the route? Are Bearer format and <code>verify</code> result correct?</td><td>Use the member request above and inspect its <code>req.auth</code> result</td></tr><tr><td>Ordinary user can access admin route</td><td>Was only <code>docs.security</code> set? Does Route actually have roles/permissions/check?</td><td>Member must get 403; admin must get 200</td></tr><tr><td>Provider exception returns 500</td><td>Keep diagnostic logs inside verify/provider; framework maps to <code>AUTH_PROVIDER_ERROR</code> without exposing the original message</td><td>Restore the dependency and retry; do not turn 500 into false success</td></tr><tr><td>Authorization cannot read validated data</td><td>Guard runs before Schema validation</td><td>After moving the check, test both invalid input and unauthorized access</td></tr><tr><td>Sessions differ across instances</td><td>Are instances still using in-process Stores? Do prefixes match?</td><td>Call across instances and check one Session&#x27;s result</td></tr></tbody></table></div>
 <p>Maintenance checks should cover anonymous, invalid credential, unauthorized, authorized, and identity-provider failure paths; an admin success request alone is insufficient.</p><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"><div class="rp-last-updated"><p>Last Updated<!-- -->: <span>9/27/2026, 12:46:28 PM</span></p></div></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><a href="/guide/validation.html" class="rp-prev-next-page__item rp-prev-next-page__prev rp-link"><span class="rp-prev-next-page__item__desc">Previous page</span><span class="rp-prev-next-page__item__title"><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon rp-prev-next-page__rotate_180"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg><span>Validation</span></span></a><a href="/guide/rate-limit.html" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">Next page</span><span class="rp-prev-next-page__item__title"><span>Rate Limiting</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">ON THIS PAGE<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#understand-the-two-steps" class="rp-toc-item rp-link" title="Understand the two steps" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Understand the two steps</span></a><a href="#minimal-runnable-example" class="rp-toc-item rp-link" title="Minimal runnable example" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Minimal runnable example</span></a><a href="#1-declare-middleware" class="rp-toc-item rp-link" title="1. Declare middleware" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">1. Declare middleware</span></a><a href="#2-identify-bearer-credentials" class="rp-toc-item rp-link" title="2. Identify Bearer credentials" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">2. Identify Bearer credentials</span></a><a href="#3-define-protected-routes" class="rp-toc-item rp-link" title="3. Define protected routes" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">3. Define protected routes</span></a><a href="#4-verify-requests" class="rp-toc-item rp-link" title="4. Verify requests" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">4. Verify requests</span></a><a href="#choose-a-credential-source" class="rp-toc-item rp-link" title="Choose a credential source" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Choose a credential source</span></a><a href="#connect-real-permissions" class="rp-toc-item rp-link" title="Connect real permissions" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Connect real permissions</span></a><a href="#combine-other-security-mechanisms" class="rp-toc-item rp-link" title="Combine other security mechanisms" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Combine other security mechanisms</span></a><a href="#when-security-headers-actually-apply" class="rp-toc-item rp-link" title="When security headers actually apply" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">When security headers actually apply</span></a><a href="#common-problems" class="rp-toc-item rp-link" title="Common problems" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Common problems</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
     <div id="__rspress_modal_container"></div>

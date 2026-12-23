@@ -5,12 +5,12 @@
 <title>File Uploads - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-fc924189e6d0.39485678f3.js" as="script">
+<link rel="preload" href="/static/js/async/route-fc924189e6d0.10ee4c31a3.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -85,86 +85,9 @@
 <span class="line"><span style="color:var(--shiki-token-function)">curl</span><span style="color:var(--shiki-token-string)"> -i</span><span style="color:var(--shiki-token-string)"> -F</span><span style="color:var(--shiki-token-string-expression)"> &quot;document=@oversized.txt;type=text/plain&quot;</span><span style="color:var(--shiki-token-string)"> http://127.0.0.1:3000/uploads</span></span>
 <span class="line"><span style="color:var(--shiki-token-function)">curl</span><span style="color:var(--shiki-token-string)"> -i</span><span style="color:var(--shiki-token-string)"> -F</span><span style="color:var(--shiki-token-string-expression)"> &quot;document=@sample.txt;type=text/plain&quot;</span><span style="color:var(--shiki-token-string)"> -F</span><span style="color:var(--shiki-token-string-expression)"> &quot;document=@sample.txt;type=text/plain&quot;</span><span style="color:var(--shiki-token-string)"> http://127.0.0.1:3000/uploads</span></span>
 <span class="line"><span style="color:var(--shiki-token-function)">curl</span><span style="color:var(--shiki-token-string)"> -i</span><span style="color:var(--shiki-token-string)"> -F</span><span style="color:var(--shiki-token-string-expression)"> &quot;document=@large.txt;type=text/plain&quot;</span><span style="color:var(--shiki-token-string)"> http://127.0.0.1:3000/uploads</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Request</th><th>Expected result</th></tr></thead><tbody><tr><td>First request, file at most 1,024 bytes</td><td>HTTP 200; <code>data</code> contains filename, size, and mimetype, with size in bytes</td></tr><tr><td>Field named <code>other</code></td><td>HTTP 400: required <code>document</code> file field is missing</td></tr><tr><td>MIME <code>application/octet-stream</code></td><td>HTTP 415</td></tr><tr><td>JSON request</td><td>HTTP 400, rejected by this example&#x27;s handler</td></tr><tr><td><code>document</code> over 1,024 bytes, whole request below 16 KB</td><td>HTTP 413, per-file limit</td></tr><tr><td>Two files in one request</td><td>HTTP 413, file-count limit</td></tr><tr><td>Whole request over 16 KB</td><td>HTTP 413, body-size limit</td></tr></tbody></table></div>
 <p>Stop the development service, run <code>npm run build -- --typecheck</code> and <code>npm start</code>, then repeat these requests. A successful receive proves only parsing and validation. This example does not persist files. If files must be saved, explicitly design the storage destination, naming policy, failure handling, and deletion policy in an application service.</p>
 <h2 class="rp-toc-include" id="body-and-file-limits"><a href="#body-and-file-limits" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Body and file limits</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Setting</th><th>Default</th><th>Purpose</th></tr></thead><tbody><tr><td><code>bodyParser.enabled</code></td><td><code>true</code></td><td>Global body parsing switch</td></tr><tr><td><code>bodyParser.maxBodySize</code></td><td><code>&quot;1mb&quot;</code></td><td>Whole-request read limit; accepts a byte number or a b/kb/mb/gb string</td></tr><tr><td><code>multipart.enabled</code></td><td><code>false</code></td><td>Global built-in multipart switch</td></tr><tr><td><code>multipart.maxFileSize</code></td><td><code>10485760</code></td><td>Per-file byte limit; numeric</td></tr><tr><td><code>multipart.maxFiles</code></td><td><code>10</code></td><td>Maximum number of files in one request</td></tr><tr><td><code>multipart.allowedMimeTypes</code></td><td>Unset</td><td>No MIME restriction when unset</td></tr></tbody></table></div>
 <p>A multipart request also includes boundaries, form headers, and other overhead. Set <code>maxBodySize</code> above the planned aggregate file size plus required overhead. Increasing <code>maxFileSize</code> does not increase the request read limit. If an adapter imposes another limit, the stricter one applies; multipart settings alone cannot guarantee a large request reaches the application.</p>
 <h2 class="rp-toc-include" id="actual-semantics-of-route-overrides"><a href="#actual-semantics-of-route-overrides" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Actual semantics of route overrides</h2>
@@ -189,46 +112,6 @@
 <p>For large files, stream-as-you-read, resumable uploads, or custom form semantics, choose a custom upload solution that fits the actual adapter and storage capabilities, and first disable built-in parsing that would consume the request body. <code>_getRawBodyBuffer()</code> still reads all content into memory and is not a streaming substitute. See <a href="/guide/plugins.html" class="rp-link">Plugins</a> for integration and <a href="/specification/security-and-resources.html" class="rp-link">Security and Resources</a> for ownership.</p>
 <h2 class="rp-toc-include" id="errors-and-rechecks"><a href="#errors-and-rechecks" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Errors and rechecks</h2>
 <p>Built-in parser failures return direct JSON with <code>code</code>, <code>message</code>, and <code>requestId</code>, without the successful response&#x27;s <code>data</code> wrapper.</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Symptom</th><th>Diagnosis and action</th><th>Recheck</th></tr></thead><tbody><tr><td><code>req.files</code> is undefined</td><td>Check Content-Type boundary, global/route switches, and whether parsing was skipped</td><td>Send real multipart as in the example</td></tr><tr><td>Required-file check did not fire</td><td>Non-multipart skips it; was route <code>enabled: true</code> explicit?</td><td>Send missing-file multipart and JSON separately</td></tr><tr><td>413</td><td>Distinguish whole-body, per-file, and file-count limits; check reverse proxy and adapter too</td><td>Exceed exactly one limit at a time</td></tr><tr><td>415</td><td>Check whether the actual form MIME is on the allowlist</td><td>Try allowed and disallowed MIME values</td></tr><tr><td>400</td><td>Boundary/message format or missing required file</td><td>Retry with a boundary generated by <code>curl -F</code></td></tr><tr><td>Uploaded file cannot be found</td><td>Built-in parsing never wrote it to disk</td><td>Inspect application save logic and verify storage output</td></tr></tbody></table></div>
 <p>See the <a href="/api/config.html" class="rp-link">Configuration API</a>, <a href="/api/context.html" class="rp-link">Request Context API</a>, and <a href="/api/route-definition.html" class="rp-link">Route Definition API</a> for all field definitions.</p><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"><div class="rp-last-updated"><p>Last Updated<!-- -->: <span>9/27/2026, 12:46:28 PM</span></p></div></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><a href="/guide/rate-limit.html" class="rp-prev-next-page__item rp-prev-next-page__prev rp-link"><span class="rp-prev-next-page__item__desc">Previous page</span><span class="rp-prev-next-page__item__title"><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon rp-prev-next-page__rotate_180"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg><span>Rate Limiting</span></span></a><a href="/guide/cookies-session.html" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">Next page</span><span class="rp-prev-next-page__item__title"><span>Cookies &amp; Sessions</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">ON THIS PAGE<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#run-a-minimal-example" class="rp-toc-item rp-link" title="Run a minimal example" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Run a minimal example</span></a><a href="#body-and-file-limits" class="rp-toc-item rp-link" title="Body and file limits" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Body and file limits</span></a><a href="#actual-semantics-of-route-overrides" class="rp-toc-item rp-link" title="Actual semantics of route overrides" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Actual semantics of route overrides</span></a><a href="#reqfiles-and-form-fields" class="rp-toc-item rp-link" title="req.files and form fields" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">req.files and form fields</span></a><a href="#memory-adapters-and-custom-uploads" class="rp-toc-item rp-link" title="Memory, adapters, and custom uploads" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Memory, adapters, and custom uploads</span></a><a href="#errors-and-rechecks" class="rp-toc-item rp-link" title="Errors and rechecks" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Errors and rechecks</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
     <div id="__rspress_modal_container"></div>

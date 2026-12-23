@@ -5,12 +5,12 @@
 <title>Security and Resource Specifications - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-b90fbf96d2d1.3759db7cda.js" as="script">
+<link rel="preload" href="/static/js/async/route-b90fbf96d2d1.a4f2cc385e.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -48,31 +48,6 @@
 <h2 class="rp-toc-include" id="sessions-csrf-and-response-headers"><a href="#sessions-csrf-and-response-headers" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Sessions, CSRF, and response headers</h2>
 <p><a href="/" class="rp-link" id="vext-sec-003"></a></p>
 <h3 class="rp-toc-include" id="vext-sec-003-must-configure-each-protection-according-to-its-enablement-conditions"><a href="#vext-sec-003-must-configure-each-protection-according-to-its-enablement-conditions" class="rp-header-anchor rp-link" aria-hidden="true">#</a>VEXT-SEC-003 [MUST] Configure each protection according to its enablement conditions</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Mechanism</th><th>Enablement and boundary in ordinary framework startup</th></tr></thead><tbody><tr><td>Session</td><td>Global <code>session.enabled: true</code>, a supported route <code>session</code> override, or explicitly registered Session middleware</td></tr><tr><td>CSRF</td><td>Global <code>csrf.enabled: true</code> or explicitly registered middleware; route <code>csrf: false</code> can bypass a registered CSRF check</td></tr><tr><td>Security Headers</td><td><code>securityHeaders.enabled: true</code> enables global processing; check a manual factory&#x27;s default behavior against its own API</td></tr><tr><td>Rate Limit</td><td>The built-in limiter registers after global <code>rateLimit.enabled: true</code>; a route override alone does not enable global limiting</td></tr></tbody></table></div>
 <p>These mechanisms differ in defaults, route overrides, and manual middleware behavior. One <code>enabled</code> field does not determine all of them. Do not register the same Session feature unintentionally a second time when global configuration already registers it.</p>
 <p>Session, CSRF, Security Headers, and Rate Limit are all disabled by default in current ordinary startup. Enabling one does not enable the others. Defaults of manual factories or test helpers are not the final configuration of ordinary startup.</p>

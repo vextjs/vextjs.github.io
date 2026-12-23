@@ -5,12 +5,12 @@
 <title>Testing - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-39bea76504d6.44ba6132ab.js" as="script">
+<link rel="preload" href="/static/js/async/route-39bea76504d6.bb105f7523.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -254,41 +254,6 @@ arrays still have to be supplied as complete values.</p>
 <p>Read multiple Set-Cookie values with <code>cookies</code> or <code>headerValues()</code>; do not split on commas. Set the <code>Cookie</code> header manually for the next request. HEAD has an empty <code>text</code>, so it cannot be asserted to have the same body as GET.</p>
 <h2 class="rp-toc-include" id="test-mode-features"><a href="#test-mode-features" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Test mode features</h2>
 <p>The application created by <code>createTestApp()</code> is in test mode (<code>_testMode: true</code>), which has the following differences from production mode:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Features</th><th>Test Mode</th><th>Production Mode</th></tr></thead><tbody><tr><td>HTTP Listening</td><td>❌ Not Starting</td><td>✅ Listening Port</td></tr><tr><td><code>process.exit()</code></td><td>❌ Not called</td><td>✅ Called on shutdown</td></tr><tr><td>Log level</td><td>Default <code>silent</code></td><td>Determined by configuration</td></tr><tr><td>Rate limiting</td><td>Disabled by default</td><td>Determined by configuration</td></tr><tr><td>Shutdown timeout</td><td>Default 1 second</td><td>Determined by configuration</td></tr></tbody></table></div>
 <p>The helper forces <code>_testMode: true</code> and does not register production signal or fatal-error handlers. Test defaults disable access logs, and rate limiting must be enabled explicitly to exercise a 429 path. Its config merge differs from CLI file loading, provider, validation, and preload, so passing a helper test does not prove production config works.</p>
 <h2 class="rp-toc-include" id="practical-example"><a href="#practical-example" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Practical example</h2>
@@ -554,36 +519,6 @@ arrays still have to be supplied as complete values.</p>
 <span class="line"><span style="color:var(--shiki-foreground)">}</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <h2 class="rp-toc-include" id="best-practices"><a href="#best-practices" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Best Practices</h2>
 <h3 class="rp-toc-include" id="1-choose-a-level-for-the-subject-under-test"><a href="#1-choose-a-level-for-the-subject-under-test" class="rp-header-anchor rp-link" aria-hidden="true">#</a>1. Choose a level for the subject under test</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Goal</th><th>Approach</th><th>Does not prove</th></tr></thead><tbody><tr><td>Pure Service algorithms and state</td><td>Instantiate directly with isolated data</td><td>HTTP and config loading work</td></tr><tr><td>Routes, validation, errors, middleware</td><td>createTestApp with explicit fixture/mocks</td><td>Production startup, external dependencies, and network path work</td></tr><tr><td>Real Services with plugins</td><td>Explicitly load them in the helper with real dependencies</td><td>CLI config provider, preload, and built-in DB ran</td></tr><tr><td>dev/build/start, database, uploads/streams, SSR</td><td>Real CLI plus TCP/browser or deployment environment</td><td>Every business scenario is covered</td></tr></tbody></table></div>
 <h3 class="rp-toc-include" id="2-close-resources-and-isolate-state"><a href="#2-close-resources-and-isolate-state" class="rp-header-anchor rp-link" aria-hidden="true">#</a>2. Close resources and isolate state</h3>
 <p>Test logs are silent by default. A read-only suite can create an app in <code>beforeAll</code> and close it in <code>afterAll</code>. For mutable state, prefer <code>beforeEach</code>/<code>afterEach</code> or a fresh mock per test so results do not depend on order. Each TestApp&#x27;s <code>onClose</code> hooks release its resources; the default timeout is one second, so explicitly adjust it for longer cleanup.</p>

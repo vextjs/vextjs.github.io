@@ -5,12 +5,12 @@
 <title>Service layer - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-302ee29f9844.b38f01ff41.js" as="script">
+<link rel="preload" href="/static/js/async/route-302ee29f9844.e05e7f8bac.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -159,46 +159,6 @@
 <h2 class="rp-toc-include" id="file-naming-and-mapping"><a href="#file-naming-and-mapping" class="rp-header-anchor rp-link" aria-hidden="true">#</a>File naming and mapping</h2>
 <p><code>service-loader</code> automatically mounts the service instance to the corresponding property of <code>app.services</code> according to the file path.</p>
 <h3 class="rp-toc-include" id="mapping-rules"><a href="#mapping-rules" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Mapping rules</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>File path</th><th>Access method</th><th>Description</th></tr></thead><tbody><tr><td><code>services/user.ts</code></td><td><code>app.services.user</code></td><td>Flat naming</td></tr><tr><td><code>services/order.ts</code></td><td><code>app.services.order</code></td><td>Flat naming</td></tr><tr><td><code>services/user-profile.ts</code></td><td><code>app.services.userProfile</code></td><td>kebab-case → camelCase</td></tr><tr><td><code>services/payment/stripe.ts</code></td><td><code>app.services.payment.stripe</code></td><td>Nested namespaces</td></tr><tr><td><code>services/payment/alipay.ts</code></td><td><code>app.services.payment.alipay</code></td><td>Nested namespaces</td></tr><tr><td><code>services/admin/user-manage.ts</code></td><td><code>app.services.admin.userManage</code></td><td>Nesting + CamelCase</td></tr></tbody></table></div>
 <p><strong>Conversion Rules:</strong></p>
 <ol>
@@ -614,41 +574,6 @@ Use <code>declare module</code> to extend the <code>VextApp</code> interface to 
 <p>The framework does not automatically call a service method merely because it is named <code>close()</code> or <code>init()</code>. Resource owners must register cleanup needed at application shutdown through <code>app.onClose()</code>. Prefer plugins to own long-lived connections; a service borrowing a connection should avoid closing it twice.</p>
 <p>Targeted service reload in development has a separate, optional <code>dispose()</code> convention. The old instance being replaced or removed has that method called and awaited; a thrown error is logged as a warning and reload continues. This does not mean application shutdown automatically calls <code>dispose()</code>. If a later load fails, restoring the old instance reference does not reverse resource cleanup that has already happened. Make cleanup repeatable and do not assume a restored reference restores connection state. See <a href="/guide/hot-reload.html" class="rp-link">Hot Reload</a>.</p>
 <h3 class="rp-toc-include" id="troubleshooting-and-verification"><a href="#troubleshooting-and-verification" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Troubleshooting and verification</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Symptom</th><th>Check</th><th>Verify again</th></tr></thead><tbody><tr><td>Service is <code>undefined</code></td><td>Path key, default export, exclusion rules, and whether loading succeeded</td><td>Run the complete example on this page after startup</td></tr><tr><td><code>Failed to instantiate service</code></td><td>Whether the default export supports <code>new</code> and whether the constructor accesses an unmounted dependency</td><td>Fix initialization and restart</td></tr><tr><td>Circular dependency or incomplete analysis</td><td>Dependency direction and dynamic access; do not hide a cycle with deferred calls</td><td>Rerun typegen/doctor and relevant business tests</td></tr><tr><td>Stale IDE types</td><td>Whether <code>tsconfig</code> includes the generated entry and whether source changed</td><td>Run <code>vext typegen</code>, then independent type checking</td></tr><tr><td>Data mixed across requests</td><td>Whether instance fields store request state</td><td>Call concurrently under different identities</td></tr></tbody></table></div>
 <h2 class="rp-toc-include" id="next-step"><a href="#next-step" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Next step</h2>
 <ul>

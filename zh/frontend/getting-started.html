@@ -5,12 +5,12 @@
 <title>快速开始 - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-2244524cf1c4.d718866d24.js" as="script">
+<link rel="preload" href="/static/js/async/route-2244524cf1c4.ad1291f551.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -46,39 +46,6 @@
 <p><code>src/frontend/pages/index.tsx</code> 是页面组件。它不会自动创建 URL；URL 由 route handler 决定。</p>
 <h2 class="rp-toc-include" id="默认-launchpad"><a href="#默认-launchpad" class="rp-header-anchor rp-link" aria-hidden="true">#</a>默认 Launchpad</h2>
 <p>默认首页通过 route 调用 <code>example</code> service，把 greeting 和服务端生成的时间传给页面。主要文件分工如下：</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>文件</th><th>修改内容</th></tr></thead><tbody><tr><td><code>src/routes/index.ts</code></td><td>首页 URL、数据和模板的示例 API</td></tr><tr><td><code>src/frontend/pages/index.tsx</code></td><td>首页显示</td></tr><tr><td><code>src/frontend/pages/layout.tsx</code>、<code>components/AppShell.tsx</code></td><td>公共布局和导航</td></tr><tr><td><code>src/frontend/styles/index.css</code></td><td>模板样式</td></tr><tr><td><code>src/frontend/locales/en-US.ts</code></td><td>前端文案</td></tr><tr><td><code>public/vext-mark.svg</code>、<code>public/favicon.svg</code></td><td>标识和站点图标</td></tr></tbody></table></div>
 <p>这里的“Launchpad”只是默认应用首页的名称，不是额外的运行模式。</p>
 <h2 class="rp-toc-include" id="修改首页"><a href="#修改首页" class="rp-header-anchor rp-link" aria-hidden="true">#</a>修改首页</h2>
@@ -164,39 +131,6 @@
 </ol>
 <p>这组静态示例不验证交互状态更新。需要交互时，继续按<a href="/zh/frontend/hydration.html" class="rp-link">Hydration</a>验证浏览器行为。完整发布和资源交付见<a href="/zh/frontend/build-and-deploy.html" class="rp-link">构建与发布</a>。验证后按 Ctrl+C 停止服务。</p>
 <h2 class="rp-toc-include" id="失败时先检查"><a href="#失败时先检查" class="rp-header-anchor rp-link" aria-hidden="true">#</a>失败时先检查</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>现象</th><th>检查</th></tr></thead><tbody><tr><td>page not found</td><td>page id 是否和 <code>src/frontend/pages/**</code> 下的路径一致且不带扩展名。</td></tr><tr><td>浏览器 bundle 引入服务端文件</td><td>service / database 调用应放回 <code>src/routes/**</code> 或 <code>src/services/**</code>。</td></tr><tr><td>新页面 404</td><td>检查 route 文件与文件前缀，确认新增文件后服务已经重新加载。</td></tr><tr><td>样式没有更新</td><td>检查样式 import 和 className 是否实际使用，再检查开发日志、hot/Fast Refresh 配置。</td></tr><tr><td>API 请求拿到 HTML</td><td>先确认 API handler 仍存在且返回 JSON；如果使用 SPA fallback，再检查 scopes 和请求的 Accept。Accept 本身不会把显式 render 路由变成 API。</td></tr><tr><td>提示模块或类型不存在</td><td>确认在项目目录完成依赖安装；不要删掉模板的 tsconfig alias 配置。</td></tr></tbody></table></div>
 <p>下一步阅读 <a href="/zh/frontend/project-structure.html" class="rp-link">项目结构</a> 与 <a href="/zh/frontend/routing-and-pages.html" class="rp-link">路由与页面</a>。</p><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"><div class="rp-last-updated"><p>最后更新于<!-- -->: <span>2026/10/9 09:24:02</span></p></div></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><a href="/zh/frontend/overview.html" class="rp-prev-next-page__item rp-prev-next-page__prev rp-link"><span class="rp-prev-next-page__item__desc">上一页</span><span class="rp-prev-next-page__item__title"><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon rp-prev-next-page__rotate_180"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg><span>总览</span></span></a><a href="/zh/frontend/project-structure.html" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">下一页</span><span class="rp-prev-next-page__item__title"><span>项目结构</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#创建应用" class="rp-toc-item rp-link" title="创建应用" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">创建应用</span></a><a href="#打开第一个页面" class="rp-toc-item rp-link" title="打开第一个页面" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">打开第一个页面</span></a><a href="#默认-launchpad" class="rp-toc-item rp-link" title="默认 Launchpad" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">默认 Launchpad</span></a><a href="#修改首页" class="rp-toc-item rp-link" title="修改首页" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">修改首页</span></a><a href="#添加页面" class="rp-toc-item rp-link" title="添加页面" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">添加页面</span></a><a href="#添加组件" class="rp-toc-item rp-link" title="添加组件" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">添加组件</span></a><a href="#添加样式" class="rp-toc-item rp-link" title="添加样式" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">添加样式</span></a><a href="#验证构建" class="rp-toc-item rp-link" title="验证构建" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">验证构建</span></a><a href="#失败时先检查" class="rp-toc-item rp-link" title="失败时先检查" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">失败时先检查</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
     <div id="__rspress_modal_container"></div>

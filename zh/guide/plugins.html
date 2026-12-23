@@ -5,12 +5,12 @@
 <title>插件 - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-5cadc06ac835.32c613ffee.js" as="script">
+<link rel="preload" href="/static/js/async/route-5cadc06ac835.a88f8b6761.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -549,21 +549,6 @@
 <span class="line"><span style="color:var(--shiki-foreground)">});</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <h2 class="rp-toc-include" id="内置插件"><a href="#内置插件" class="rp-header-anchor rp-link" aria-hidden="true">#</a>内置插件</h2>
 <p>VextJS 内置了以下插件：</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>插件名</th><th>说明</th><th>条件加载</th></tr></thead><tbody><tr><td><strong>monsqlize</strong></td><td>MonSQLize 数据库 ORM 集成</td><td>config.database为非空对象时进入初始化；未配置、null或空对象跳过</td></tr></tbody></table></div>
 <p>内置插件通过 <code>shouldLoadMonSQLize()</code> 检查数据库配置，无需手动注册。没有数据库配置时跳过；已经启用却缺少运行依赖或配置错误时应修复启动错误，不能依赖静默跳过。详见<a href="/zh/guide/database.html" class="rp-link">数据库</a>。</p>
 <p>当前没有<code>database.enabled</code>关闭开关；<code>database: { enabled: false }</code>仍为非空对象，会进入初始化并因缺少database.config报错。</p>
@@ -625,41 +610,6 @@
 <p>全局解析关闭时，使用 <code>multipart.enabled: true</code> 可让单个路由启用内置解析。全局解析开启时，路由也可以设置 <code>multipart.enabled: false</code> 跳过内置解析。<code>files</code> 字段还会用于生成 OpenAPI <code>multipart/form-data</code> 文档，并在运行时校验 required 文件字段。</p>
 <p>文件名前缀使请求地址为<code>/upload</code>；本片段要求multipart中同时提供avatar和resume。MIME是客户端声明，不是内容检测。全局解析已拒绝的请求不会被路由覆盖恢复；非multipart请求不会触发files.required，所以handler仍检查文件。完整配置、curl和413/415复验见<a href="/zh/guide/uploads.html" class="rp-link">文件上传</a>。</p>
 <h3 class="rp-toc-include" id="parsedfile-结构"><a href="#parsedfile-结构" class="rp-header-anchor rp-link" aria-hidden="true">#</a>ParsedFile 结构</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>fieldname</code></td><td><code>string</code></td><td>表单字段名（<code>&lt;input name=&quot;avatar&quot;&gt;</code> 的 <code>avatar</code>）</td></tr><tr><td><code>filename</code></td><td><code>string</code></td><td>客户端原始文件名</td></tr><tr><td><code>mimetype</code></td><td><code>string</code></td><td>MIME 类型（如 <code>image/jpeg</code>）</td></tr><tr><td><code>buffer</code></td><td><code>Buffer</code></td><td>文件完整二进制内容</td></tr><tr><td><code>size</code></td><td><code>number</code></td><td>文件大小（字节）</td></tr></tbody></table></div>
 <div class="rp-callout rp-callout--tip"><div class="rp-callout__title">Fastify 用户</div><div class="rp-callout__content"><p>
 <code>multipart.maxFileSize</code> 只限制单个文件大小；总请求体读取上限由 <code>bodyParser.maxBodySize</code> 控制。使用 Fastify 时，如额外配置 adapter <code>bodyLimit</code>，实际读取边界会取 adapter <code>bodyLimit</code> 与 body-parser 总体上限中的较小值。</p></div></div>
@@ -727,53 +677,6 @@
 <div class="rp-callout rp-callout--tip"><div class="rp-callout__title">文件大小限制</div><div class="rp-callout__content"><p>
 <code>app.config.multipart.maxFileSize</code>只由内置解析器执行，自定义解析器必须自行实现limits、truncated检查和错误清理；上述接线片段没有实现这些限制。总请求体仍受bodyParser/adapter读取边界约束，maxFileSize不会扩大该上限。</p></div></div>
 <h2 class="rp-toc-include" id="插件-vs-中间件-vs-服务"><a href="#插件-vs-中间件-vs-服务" class="rp-header-anchor rp-link" aria-hidden="true">#</a>插件 vs 中间件 vs 服务</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>方面</th><th>插件</th><th>中间件</th><th>服务</th></tr></thead><tbody><tr><td>放置目录</td><td><code>src/plugins/</code></td><td><code>src/middlewares/</code></td><td><code>src/services/</code></td></tr><tr><td>定义方式</td><td><code>definePlugin()</code></td><td><code>defineMiddleware()</code></td><td><code>export default class</code></td></tr><tr><td>执行时机</td><td>启动时（一次性）</td><td>每个请求</td><td>每次方法调用</td></tr><tr><td>访问 <code>app</code></td><td><code>setup(app)</code></td><td><code>req.app</code></td><td><code>constructor(app)</code></td></tr><tr><td>主要职责</td><td>扩展框架能力</td><td>请求拦截/处理</td><td>业务逻辑</td></tr><tr><td>典型用例</td><td>数据库连接、缓存、监控</td><td>认证、日志、限流</td><td>CRUD、计算、外部 API</td></tr></tbody></table></div>
 <p><strong>选择指南：</strong></p>
 <ul>
@@ -857,46 +760,6 @@
 <span class="line"><span style="color:var(--shiki-foreground)">  }</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">});</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <h2 class="rp-toc-include" id="排查与复验"><a href="#排查与复验" class="rp-header-anchor rp-link" aria-hidden="true">#</a>排查与复验</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>症状</th><th>处理</th><th>复验</th></tr></thead><tbody><tr><td>插件没加载</td><td>核对实际src根、扩展名、排除规则及default export</td><td>启动日志与plugin-info响应</td></tr><tr><td>already registered / 缺失依赖</td><td>name唯一，dependencies使用用户插件name</td><td>恢复后重启</td></tr><tr><td>setup context is closed</td><td>把框架mutation留在setup内，外部client单独捕获</td><td>等待异步任务结束并检查日志</td></tr><tr><td>超时仍占用连接</td><td>signal需传递，catch/finally关闭未完成client</td><td>取消后确认连接被释放</td></tr><tr><td>服务在setup不存在</td><td>后置操作放onReady，资源初始化仍在setup</td><td>ready后执行操作</td></tr><tr><td>extend报冲突</td><td>使用独立扩展名；内置能力用setter</td><td>启动与调用均成功</td></tr></tbody></table></div>
 <h2 class="rp-toc-include" id="下一步"><a href="#下一步" class="rp-header-anchor rp-link" aria-hidden="true">#</a>下一步</h2>
 <ul>

@@ -5,12 +5,12 @@
 <title>路由与页面 - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-e40ef9444866.2c8f21d5c3.js" as="script">
+<link rel="preload" href="/static/js/async/route-e40ef9444866.15d20b9d4a.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -44,31 +44,6 @@
 <p>业务服务、数据库与权限检查留在路由处理器中；传给页面的数据需要单独筛选，不能把服务端对象或敏感字段直接放进 props。</p>
 <h2 class="rp-toc-include" id="page-id"><a href="#page-id" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Page ID</h2>
 <p>普通页面的 Page ID 相对于 <code>frontend.pages.dir</code>，去掉扩展名。默认目录下的例子：</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>文件</th><th>Page id</th></tr></thead><tbody><tr><td><code>src/frontend/pages/index.tsx</code></td><td><code>index</code></td></tr><tr><td><code>src/frontend/pages/about.tsx</code></td><td><code>about</code></td></tr><tr><td><code>src/frontend/pages/admin/dashboard.tsx</code></td><td><code>admin/dashboard</code></td></tr><tr><td><code>src/frontend/pages/error/default.tsx</code></td><td><code>error/default</code></td></tr></tbody></table></div>
 <p>布局与 <code>_document</code> 不作为普通页面注册。错误页单独扫描，并使用 <code>error/</code> 前缀；自定义错误页目录时也保留该前缀。错误响应的选择规则见<a href="/zh/frontend/errors-and-document.html" class="rp-link">错误页与 Document</a>。</p>
 <h2 class="rp-toc-include" id="在-route-中渲染"><a href="#在-route-中渲染" class="rp-header-anchor rp-link" aria-hidden="true">#</a>在 Route 中渲染</h2>
@@ -104,27 +79,6 @@
 <span class="line"><span style="color:var(--shiki-foreground)">});</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p>示例使用内存数据，不需要额外的 service。实际项目可在处理器中查询服务并检查访问权限，再显式传入页面需要的 props。路由参数不会自动成为页面 props。</p>
 <p><code>res.render(page, props?, options?)</code> 三个参数含义：</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>参数</th><th>含义</th></tr></thead><tbody><tr><td><code>page</code></td><td>注册页面的 Page ID，不含扩展名。</td></tr><tr><td><code>props</code></td><td>服务端准备的 JSON-safe 数据，会在 hydration 中复用。</td></tr><tr><td><code>options</code></td><td>status、head、layoutData、locale/messages、nonce 与渲染行为。</td></tr></tbody></table></div>
 <p>props 应使用 JSON 可序列化的数据；函数、循环引用与服务实例不适合传给浏览器。完整选项与逐次渲染边界见<a href="/zh/api/context.html" class="rp-link">Context 与 Response API</a>。</p>
 <h2 class="rp-toc-include" id="route-文件保持服务端属性"><a href="#route-文件保持服务端属性" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Route 文件保持服务端属性</h2>

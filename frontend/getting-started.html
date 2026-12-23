@@ -5,12 +5,12 @@
 <title>Getting Started - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-6eb4977de037.82c4641866.js" as="script">
+<link rel="preload" href="/static/js/async/route-6eb4977de037.408dee1570.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -46,39 +46,6 @@
 <p><code>src/frontend/pages/index.tsx</code> is the page component. It does not create a URL; the route handler determines the URL.</p>
 <h2 class="rp-toc-include" id="the-generated-launchpad"><a href="#the-generated-launchpad" class="rp-header-anchor rp-link" aria-hidden="true">#</a>The Generated Launchpad</h2>
 <p>The default home page calls the <code>example</code> service from its route and passes a greeting and server-generated time to the page. The main files are:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>File</th><th>What to change</th></tr></thead><tbody><tr><td><code>src/routes/index.ts</code></td><td>Home URL, data, and template example API</td></tr><tr><td><code>src/frontend/pages/index.tsx</code></td><td>Home display</td></tr><tr><td><code>src/frontend/pages/layout.tsx</code>, <code>components/AppShell.tsx</code></td><td>Shared layout and navigation</td></tr><tr><td><code>src/frontend/styles/index.css</code></td><td>Template styling</td></tr><tr><td><code>src/frontend/locales/en-US.ts</code></td><td>Frontend copy</td></tr><tr><td><code>public/vext-mark.svg</code>, <code>public/favicon.svg</code></td><td>Brand mark and site icon</td></tr></tbody></table></div>
 <p>“Launchpad” is just the default app home page&#x27;s name, not another runtime mode.</p>
 <h2 class="rp-toc-include" id="change-the-home-page"><a href="#change-the-home-page" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Change the Home Page</h2>
@@ -165,39 +132,6 @@
 </ol>
 <p>These static examples do not verify interactive state updates. For interaction, continue with <a href="/frontend/hydration.html" class="rp-link">Hydration</a> and verify browser behavior. See <a href="/frontend/build-and-deploy.html" class="rp-link">Build and Deploy</a> for full delivery. Stop the service with Ctrl+C after verification.</p>
 <h2 class="rp-toc-include" id="if-something-fails"><a href="#if-something-fails" class="rp-header-anchor rp-link" aria-hidden="true">#</a>If Something Fails</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Symptom</th><th>Check</th></tr></thead><tbody><tr><td>Page not found</td><td>Confirm the page id matches <code>src/frontend/pages/**</code> without extension.</td></tr><tr><td>Browser bundle imports a server file</td><td>Move service/database work back into <code>src/routes/**</code> or <code>src/services/**</code>.</td></tr><tr><td>New page returns 404</td><td>Check the route file and its prefix; confirm the server reloaded after adding it.</td></tr><tr><td>Styles do not update</td><td>Check that the style is imported and its className is used; then inspect dev logs and hot/Fast Refresh settings.</td></tr><tr><td>API request receives HTML</td><td>Confirm the API handler still exists and returns JSON. If SPA fallback is used, check scopes and Accept. Accept cannot turn an explicit render route into an API.</td></tr><tr><td>Module or type is missing</td><td>Confirm dependency installation succeeded in the project directory; retain the template&#x27;s tsconfig aliases.</td></tr></tbody></table></div>
 <p>Next, read <a href="/frontend/project-structure.html" class="rp-link">Project Structure</a> and <a href="/frontend/routing-and-pages.html" class="rp-link">Routing and Pages</a>.</p><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"><div class="rp-last-updated"><p>Last Updated<!-- -->: <span>10/9/2026, 9:24:02 AM</span></p></div></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><a href="/frontend/overview.html" class="rp-prev-next-page__item rp-prev-next-page__prev rp-link"><span class="rp-prev-next-page__item__desc">Previous page</span><span class="rp-prev-next-page__item__title"><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon rp-prev-next-page__rotate_180"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg><span>Overview</span></span></a><a href="/frontend/project-structure.html" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">Next page</span><span class="rp-prev-next-page__item__title"><span>Project Structure</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">ON THIS PAGE<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#create-the-app" class="rp-toc-item rp-link" title="Create the App" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Create the App</span></a><a href="#open-the-first-page" class="rp-toc-item rp-link" title="Open the First Page" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Open the First Page</span></a><a href="#the-generated-launchpad" class="rp-toc-item rp-link" title="The Generated Launchpad" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">The Generated Launchpad</span></a><a href="#change-the-home-page" class="rp-toc-item rp-link" title="Change the Home Page" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Change the Home Page</span></a><a href="#add-another-page" class="rp-toc-item rp-link" title="Add Another Page" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Add Another Page</span></a><a href="#add-a-component" class="rp-toc-item rp-link" title="Add a Component" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Add a Component</span></a><a href="#add-styles" class="rp-toc-item rp-link" title="Add Styles" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Add Styles</span></a><a href="#verify-the-build" class="rp-toc-item rp-link" title="Verify the Build" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Verify the Build</span></a><a href="#if-something-fails" class="rp-toc-item rp-link" title="If Something Fails" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">If Something Fails</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
     <div id="__rspress_modal_container"></div>

@@ -5,12 +5,12 @@
 <title>Render Data and Cache - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-bbaec1811733.663fb46081.js" as="script">
+<link rel="preload" href="/static/js/async/route-bbaec1811733.e8940de23b.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -103,35 +103,6 @@
 <p>If HTML varies by locale, response and CDN caches must isolate the actual language. Frontend i18n merges Vary for detection sources. Cookie, custom req.locale, and explicit overrides absent from URL/detection configuration bypass frontend freshness with private/no-store. See <a href="/frontend/i18n.html" class="rp-link">I18n</a>.</p>
 <p>The default route response cache includes method, normalized URL, and declared vary. It does not automatically include the business user, feature flag, or data version. Use <code>vary</code>, a trusted <code>partitionKey</code>, or a custom key. A custom key replaces the default URL composition, so include every input that actually affects the result. See the <a href="/guide/cache.html" class="rp-link">Response Cache guide</a> for default internal key format and concurrency limits; do not infer a deletable cache key from the render payload.</p>
 <h2 class="rp-toc-include" id="distinguish-three-caches"><a href="#distinguish-three-caches" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Distinguish Three Caches</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Mechanism</th><th>Enablement</th><th>Unit and scope</th><th>Invalidation</th></tr></thead><tbody><tr><td>Route response cache</td><td><code>RouteOptions.cache</code></td><td><code>ttl</code> is milliseconds; key, vary, partition, and condition control reuse</td><td><code>app.cache</code> API by tag or exact key</td></tr><tr><td>Server frontend freshness</td><td><code>RouteOptions.frontend.mode</code> is <code>static</code>/<code>revalidate</code></td><td><code>revalidate</code> is seconds; public GET/HEAD, bypassed for authenticated or session requests; key includes route, path/query, locale, buildId, and policy</td><td>Server-side <code>invalidateFrontendFreshness</code></td></tr><tr><td>Browser navigation cache</td><td>Generated browser navigation runtime</td><td>Isolated by the current page contract, URL, locale/identity, and related inputs; private/no-store results do not enter a shared cache</td><td>Browser <code>revalidate()</code>; see <a href="/frontend/data-flow.html" class="rp-link">Data Flow</a></td></tr></tbody></table></div>
 <p>Do not stack two server caches on one page without assessing them: invalidating one does not invalidate the other. Build-time output for <code>mode: &quot;static&quot;</code> is also separate from runtime storage. The build passes <code>{ params }</code> directly to the page and does not execute the handler; see <a href="/frontend/rendering-modes.html" class="rp-link">Rendering Modes</a>.</p>
 <p>For server-side tag invalidation after a successful business write, <code>projectRoot</code> must be the actual Vext project root:</p>

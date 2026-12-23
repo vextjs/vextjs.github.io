@@ -5,12 +5,12 @@
 <title>Hydration - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-86f3b3ee341e.257c1d2c6b.js" as="script">
+<link rel="preload" href="/static/js/async/route-86f3b3ee341e.72fba0157a.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -48,81 +48,6 @@
 <li>build id and route assets</li>
 </ul>
 <h2 class="rp-toc-include" id="default-mode-compared-with-hydration-none"><a href="#default-mode-compared-with-hydration-none" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Default mode compared with <code>hydration: &quot;none&quot;</code></h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Item</th><th>Default hydration</th><th><code>hydration: &quot;none&quot;</code></th></tr></thead><tbody><tr><td>Initial page load</td><td>The SSR document displays, then the browser runtime loads and hydrates it.</td><td>The complete SSR document displays normally; no Vext/React browser runtime loads.</td></tr><tr><td>SSR HTML</td><td>Returned.</td><td>The complete page HTML is still returned.</td></tr><tr><td>CSS</td><td>Returned and loaded.</td><td>Still returned and loaded.</td></tr><tr><td>SEO</td><td>SSR metadata is available.</td><td>SSR metadata remains available.</td></tr><tr><td>React events</td><td>Available after hydration.</td><td>Unavailable; handlers such as <code>onClick</code> do not run.</td></tr><tr><td>Vext Form enhancement</td><td>Available.</td><td>Does not take over events; the rendered native form still submits by action/method.</td></tr><tr><td>Vext fetcher</td><td>Available.</td><td>Unavailable.</td></tr><tr><td>Vext client navigation</td><td>Available.</td><td>Unavailable; navigation requires a full document navigation.</td></tr><tr><td>Normal links</td><td>Available.</td><td>Still available; the browser performs a normal document navigation.</td></tr><tr><td>Normal HTML forms</td><td>Available.</td><td>Still available; the browser performs a normal form submission.</td></tr><tr><td>Vext browser entry</td><td>Emitted and loaded.</td><td>Not emitted.</td></tr><tr><td><code>__VEXT_DATA__</code></td><td>Emitted for the client entry to reuse.</td><td>Not emitted.</td></tr><tr><td>route JS preload</td><td>Route JS preload is emitted.</td><td>Route JS preload is not emitted.</td></tr></tbody></table></div>
 <h2 class="rp-toc-include" id="good-and-bad-fits"><a href="#good-and-bad-fits" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Good and bad fits</h2>
 <h3 class="rp-toc-include" id="good-fits"><a href="#good-fits" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Good fits</h3>
@@ -232,31 +157,6 @@ route context rather than being silently omitted. Keep
 request-dependent page metadata in <code>res.render(..., { seo })</code>.</p>
 <h2 class="rp-toc-include" id="avoid-mismatch"><a href="#avoid-mismatch" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Avoid Mismatch</h2>
 <p>Keep SSR and browser output deterministic. SSR-disabled, clientOnly, and client-fallback shells use createRoot; completed SSR uses hydrateRoot even when a component returns null. See <a href="/frontend/csr-and-spa-fallback.html#empty-shell-mounting-behavior" class="rp-link">CSR mounting</a>.</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Risk</th><th>Better approach</th></tr></thead><tbody><tr><td><code>Date.now()</code> in render output</td><td>Pass a timestamp from the route handler.</td></tr><tr><td>random ids in component render</td><td>Generate stable ids before render or in effects.</td></tr><tr><td>browser-only APIs during SSR</td><td>Guard with effects or client-only branches.</td></tr><tr><td>locale objects with different shape</td><td>Keep every locale file aligned with the default locale.</td></tr></tbody></table></div>
 <h2 class="rp-toc-include" id="hydration-markers"><a href="#hydration-markers" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Hydration markers</h2>
 <p>Vext exposes low-noise runtime markers for tests and diagnostics:</p>

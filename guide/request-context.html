@@ -5,12 +5,12 @@
 <title>Request Context - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-1dc9e20a2ec5.2333faad32.js" as="script">
+<link rel="preload" href="/static/js/async/route-1dc9e20a2ec5.6707951cc4.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -143,41 +143,6 @@ This example uses <code>pretty: false</code> to inspect full JSON. Default prett
 <span class="line"><span style="color:var(--shiki-foreground)">  traceId</span><span style="color:var(--shiki-token-keyword)">?:</span><span style="color:var(--shiki-token-constant)"> string</span><span style="color:var(--shiki-foreground)">;</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">  spanId</span><span style="color:var(--shiki-token-keyword)">?:</span><span style="color:var(--shiki-token-constant)"> string</span><span style="color:var(--shiki-foreground)">;</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">}</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Field</th><th>Writer</th><th>Purpose and boundary</th></tr></thead><tbody><tr><td><code>requestId</code></td><td>Adapter initialization, requestId middleware</td><td>Logging and outbound correlation; usually empty when IDs are disabled</td></tr><tr><td><code>locale</code></td><td>Request metadata middleware</td><td>Current request language, which application code can update within the chain</td></tr><tr><td><code>propagatedHeaders</code></td><td>Request metadata middleware</td><td>Captured via <code>config.fetch.propagateHeaders</code>; lowercase keys, first value for array headers</td></tr><tr><td><code>auth</code></td><td>Adapter initialization, auth-context synchronization</td><td>Snapshot of <code>req.auth</code> with isAuthenticated, subject, userId, roles, scopes, scheme, provider; no claims or credentials</td></tr><tr><td><code>traceId</code> / <code>spanId</code></td><td>User tracing integration</td><td>Default logger maps them to <code>trace_id</code> / <code>span_id</code>; Vext does not create spans</td></tr></tbody></table></div>
 <p><code>getStore()</code> returns the same mutable store in this call chain; it does not copy or freeze it. Mutating <code>store.auth</code> is not authenticating a request or replacing route guards. Use <code>req.auth</code> for full authentication state; see <a href="/guide/security.html" class="rp-link">Security</a>.</p>
 <h2 class="rp-toc-include" id="advanced-usage"><a href="#advanced-usage" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Advanced usage</h2>
@@ -288,36 +253,6 @@ This example uses <code>pretty: false</code> to inspect full JSON. Default prett
 <span class="line"><span style="color:var(--shiki-foreground)">}</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p><code>run()</code> returns the callback result, so await its Promise for an async callback. Manual run creates a store scope only; it does not run HTTP middleware, add auth, capture inbound headers, or schedule a task. <a href="/guide/jobs.html" class="rp-link">Jobs</a> covers discovery and scheduled execution.</p>
 <h2 class="rp-toc-include" id="relationship-with-the-built-in-functions-of-the-framework"><a href="#relationship-with-the-built-in-functions-of-the-framework" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Relationship with the built-in functions of the framework</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Feature</th><th>Data used</th><th>Current behavior</th></tr></thead><tbody><tr><td>Default <code>app.logger</code></td><td>requestId, traceId, spanId</td><td>Correlates logs; disabling framework requestContext also disables default logger ALS reads; a custom logger needs its own integration</td></tr><tr><td><code>app.fetch</code></td><td>requestId, propagatedHeaders</td><td>Uses the header named by <code>config.requestId.header</code>; explicit outbound headers take precedence</td></tr><tr><td>Default <code>app.throw()</code></td><td>locale and app language catalog</td><td>Selects a locale available to this app; custom throw implementations own their behavior</td></tr><tr><td>Authentication middleware</td><td><code>req.auth</code></td><td>Synchronizes a reduced snapshot to <code>store.auth</code>; authorization still uses auth workflow and route rules</td></tr></tbody></table></div>
 <p>The default access log also gets request ID through logger context. If only one service loses the ID, inspect the async chain that calls it.</p>
 <h2 class="rp-toc-include" id="requestcontext-api"><a href="#requestcontext-api" class="rp-header-anchor rp-link" aria-hidden="true">#</a>requestContext API</h2>
@@ -408,39 +343,6 @@ This example uses <code>pretty: false</code> to inspect full JSON. Default prett
 <h3 class="rp-toc-include" id="5-avoid-mutable-shared-objects-in-the-store"><a href="#5-avoid-mutable-shared-objects-in-the-store" class="rp-header-anchor rp-link" aria-hidden="true">#</a>5. Avoid mutable shared objects in the store</h3>
 <p>Separate stores can still reference the same object. <code>{ ...shared }</code> copies only one level; nested objects remain shared. Create independent values or use immutable data as needed. Do not cache a store or request data on a singleton service instance.</p>
 <h2 class="rp-toc-include" id="troubleshooting"><a href="#troubleshooting" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Troubleshooting</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Symptom</th><th>Check</th></tr></thead><tbody><tr><td><code>getStore()</code> is undefined in a service</td><td>Was it called from this request chain? Is requestContext disabled, was it read in a constructor, or did a custom async boundary lose scope?</td></tr><tr><td>Logs do not display requestId</td><td>Check <code>prettyIgnore</code>, requestId enablement, the default logger context switch, and custom logger behavior</td></tr><tr><td>Locale always uses default</td><td>Check <code>Accept-Language</code>, supported locales, and any write after metadata middleware</td></tr><tr><td>Headers propagate even with requestId disabled</td><td>Metadata capture is independent and <code>app.fetch</code> reads <code>propagatedHeaders</code></td></tr><tr><td>Concurrent request values overwrite each other</td><td>Inspect module/service field caches, nested shared objects, and manual reuse of a store</td></tr><tr><td>APM spans are absent after forwarding headers</td><td>Propagation does not initialize an SDK, create spans, or export them</td></tr></tbody></table></div>
 <h2 class="rp-toc-include" id="next-step"><a href="#next-step" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Next step</h2>
 <ul>

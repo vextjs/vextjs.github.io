@@ -5,12 +5,12 @@
 <title>OpenTelemetry Observability - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-9e3b6140f62a.b46ee19c41.js" as="script">
+<link rel="preload" href="/static/js/async/route-9e3b6140f62a.872c04ab0a.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -115,27 +115,6 @@ Collector received data. Use the local file workflow below to verify output.</p>
 <h2 class="rp-toc-include" id="understand-vextjs-configuration-and-initialization-order"><a href="#understand-vextjs-configuration-and-initialization-order" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Understand VextJS configuration and initialization order</h2>
 <p>There are three configuration locations. Keep SDK lifecycle and request
 observation responsibilities separate:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Entry</th><th>Current responsibility</th></tr></thead><tbody><tr><td><code>package.json</code> <code>vext.otel</code></td><td>Preload config: <code>enabled</code>, <code>preloadSdk</code>, <code>serviceName</code>, <code>endpoint</code>, <code>protocol</code>, <code>headers</code>, <code>sampling.ratio</code>, <code>metricIntervalMs</code>.</td></tr><tr><td><code>app.config.otel</code></td><td>Plugin fallback for <code>enabled</code>, <code>serviceName</code>, <code>endpoint</code>, <code>protocol</code>, <code>headers</code>, <code>insecure</code>.</td></tr><tr><td><code>opentelemetryPlugin(options)</code></td><td>Explicit plugin options take priority for tracing, metrics, capture, lifecycle, log bridging, and exporters not yet configured.</td></tr></tbody></table></div>
 <h3 class="rp-toc-include" id="recommended-order"><a href="#recommended-order" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Recommended order</h3>
 <ol>
@@ -155,41 +134,6 @@ environment variable. If relying only on environment variables, enable
 early SDK initialization explicitly and verify actual output.</li>
 </ol>
 <h3 class="rp-toc-include" id="endpoint-and-protocol-quick-reference"><a href="#endpoint-and-protocol-quick-reference" class="rp-header-anchor rp-link" aria-hidden="true">#</a><code>endpoint</code> and <code>protocol</code> quick reference</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Target</th><th>Recommended configuration</th><th><code>protocol</code></th><th>Result</th></tr></thead><tbody><tr><td>Export nothing</td><td>Omit endpoint or set <code>none</code></td><td>—</td><td>SDK stays off by default; explicit <code>preloadSdk: true</code> may start it without export.</td></tr><tr><td>Local file debug</td><td><code>&quot;./otel-data&quot;</code></td><td>—</td><td>Write per-PID <code>*.jsonl</code> files.</td></tr><tr><td>OTLP HTTP Collector</td><td><code>&quot;http://otel-collector.internal:4318&quot;</code></td><td><code>&quot;http&quot;</code> (default)</td><td>Export via OTLP/HTTP.</td></tr><tr><td>OTLP gRPC Collector</td><td><code>&quot;otel-collector.internal:4317&quot;</code></td><td><code>&quot;grpc&quot;</code></td><td>Exporter details depend on initialization path; see below.</td></tr></tbody></table></div>
 <p>The current package has two gRPC paths. Early SDK Trace/Metrics use a gRPC
 exporter, while Logs still construct an HTTP exporter. When the plugin
@@ -198,35 +142,6 @@ h2c branch does not forward configured headers. For all three signals or
 authenticated delivery, verify the OTLP/HTTP path on this page. Do not
 infer successful delivery from <code>protocol: &quot;grpc&quot;</code> or status alone.</p>
 <h2 class="rp-toc-include" id="what-happens-without-an-export-address"><a href="#what-happens-without-an-export-address" class="rp-header-anchor rp-link" aria-hidden="true">#</a>What happens without an export address?</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Scenario</th><th>Current behavior</th></tr></thead><tbody><tr><td>No endpoint, default CLI preload</td><td>Delay or skip SDK initialization. Plugin extensions can work without telemetry output.</td></tr><tr><td><code>endpoint: none</code> and <code>preloadSdk: true</code></td><td>SDK may initialize but exporters remain none.</td></tr><tr><td>Address set but Collector unreachable</td><td>Requests and delivery are separate; export may fail or drop. Inspect backend and exporter diagnostics.</td></tr><tr><td>Package <code>vext.otel.enabled: false</code> or <code>OTEL_SDK_DISABLED=true</code></td><td>SDK and plugin integration are disabled; no status route is registered, and business routes must not assume <code>app.otel</code>.</td></tr><tr><td>Only plugin <code>options.enabled: false</code></td><td>Skip plugin; any SDK initialized elsewhere is not retroactively undone.</td></tr></tbody></table></div>
 <p>By default, nothing is sent to a Collector or local file. Setting <code>none</code>
 is not a reliable runtime off switch if another entry already initialized
@@ -340,43 +255,6 @@ receiving backend.</p>
 <span class="line"><span style="color:var(--shiki-token-keyword)">  &quot;autoInstrumentation&quot;</span><span style="color:var(--shiki-token-punctuation)">:</span><span style="color:var(--shiki-token-constant)"> true</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
 <span class="line"><span style="color:var(--shiki-token-keyword)">  &quot;samplingRatio&quot;</span><span style="color:var(--shiki-token-punctuation)">:</span><span style="color:var(--shiki-token-constant)"> 1</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">}</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Field</th><th>Description</th></tr></thead><tbody><tr><td><code>sdk</code></td><td><code>&quot;initialized&quot;</code> means initialization was marked; <code>&quot;noop&quot;</code> means SDK not initialized.</td></tr><tr><td><code>serviceName</code></td><td>The currently effective service name</td></tr><tr><td><code>exportMode</code></td><td><code>&quot;otlp-grpc&quot;</code>, <code>&quot;otlp-http&quot;</code>, <code>&quot;file&quot;</code>, or <code>&quot;none&quot;</code> describe mode; verify actual signal delivery separately.</td></tr><tr><td><code>exportTarget</code></td><td>Displayed target; verify actual output separately.</td></tr><tr><td><code>protocol</code></td><td>Current export protocol (<code>&quot;http&quot;</code> / <code>&quot;grpc&quot;</code>)</td></tr><tr><td><code>autoInstrumentation</code></td><td>Whether automatic detection is enabled (MongoDB/Redis/MySQL, etc.)</td></tr><tr><td><code>samplingRatio</code></td><td>Current sampling rate</td></tr></tbody></table></div>
 <p>When the plugin is enabled, the adapter registers GET <code>/_otel/status</code>
 directly before ordinary global middleware. Do not rely on ordinary route
@@ -392,98 +270,12 @@ the value is zero, so this field alone cannot prove zero sampling.</p>
 <p>HTTP auto-instrumentation creates request spans and the plugin adds
 attributes when the SDK is enabled, the library is supported, and sampling
 allows recording. Attributes may include:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Properties</th><th>Example values</th><th>Description</th></tr></thead><tbody><tr><td><code>http.method</code></td><td><code>&quot;GET&quot;</code></td><td>HTTP method</td></tr><tr><td><code>http.route</code></td><td><code>&quot;/users/:id&quot;</code></td><td>Route template (low cardinality, safe for metric aggregation)</td></tr><tr><td><code>http.status_code</code></td><td><code>200</code></td><td>Response status code</td></tr><tr><td><code>http.request_id</code></td><td><code>&quot;my-app-a1b2c3d4&quot;</code></td><td>vext request ID</td></tr><tr><td><code>vext.service</code></td><td><code>&quot;my-app&quot;</code></td><td>Service name</td></tr><tr><td><code>http.url</code></td><td><code>&quot;http://localhost:3000/users/42&quot;</code></td><td>Full request URL</td></tr><tr><td><code>net.peer.ip</code></td><td><code>&quot;127.0.0.1&quot;</code></td><td>Client IP</td></tr></tbody></table></div>
 <p>The package already depends on <code>auto-instrumentations-node</code>; do not install
 it again solely for the default integration. Early initialization, module
 load order, specific library versions, and sampling determine whether child
 spans appear. Installation alone does not prove them.</p>
 <h3 class="rp-toc-include" id="metrics-metric-monitoring"><a href="#metrics-metric-monitoring" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Metrics (metric monitoring)</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Indicator name</th><th>Type</th><th>Label</th><th>Description</th></tr></thead><tbody><tr><td><code>http.server.duration</code></td><td>Histogram (ms)</td><td>method, route, status_code</td><td>Request time-consuming distribution</td></tr><tr><td><code>http.server.request.total</code></td><td>Counter</td><td>method, route, status_code</td><td>Total number of requests</td></tr><tr><td><code>http.server.active_requests</code></td><td>UpDownCounter</td><td>method</td><td>Current number of concurrent requests</td></tr><tr><td><code>http.server.request.size</code></td><td>Histogram (bytes)</td><td>method, route</td><td>Request body size distribution (recorded when Content-Length exists)</td></tr><tr><td><code>http.server.response.size</code></td><td>Histogram (bytes)</td><td>method, status_code</td><td>Response body size distribution (recorded when Content-Length exists)</td></tr></tbody></table></div>
 <blockquote>
 <p><code>ignorePaths</code> suppresses this plugin&#x27;s span attribute handling and HTTP
@@ -730,47 +522,6 @@ The <code>raw</code> parameter of the VextJS adapter is <code>req</code>; other 
 <h3 class="rp-toc-include" id="environment-variables"><a href="#environment-variables" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Environment variables</h3>
 <p>These variables have different readers in the package and SDK. For VextJS,
 prefer <code>package.json vext.otel</code> for a stable export configuration.</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Variable</th><th>Current reading boundary</th></tr></thead><tbody><tr><td><code>OTEL_SERVICE_NAME</code> / <code>OTEL_EXPORTER_OTLP_ENDPOINT</code> / <code>OTEL_EXPORTER_OTLP_PROTOCOL</code> / <code>OTEL_EXPORTER_OTLP_HEADERS</code></td><td>Supported by the early config reader; corresponding package fields take priority.</td></tr><tr><td><code>OTEL_TRACES_SAMPLER_ARG</code></td><td>Used for a 0–1 ratio when package config omits it; default 1. Delayed plugin startup does not fully reuse that reading chain.</td></tr><tr><td><code>OTEL_TRACES_SAMPLER</code></td><td>NodeSDK strategy input; it is not guaranteed to override a sampler explicitly set by the package.</td></tr><tr><td><code>OTEL_METRIC_EXPORT_INTERVAL</code></td><td>Early default is 15000 ms; <code>package.metricIntervalMs</code> wins. A plugin cannot change an already created reader&#x27;s period.</td></tr><tr><td><code>OTEL_SDK_DISABLED</code></td><td>String <code>true</code> disables SDK and plugin.</td></tr><tr><td><code>VEXT_OTEL_FORCE_SDK</code></td><td>Truthy value forces early SDK startup; <code>package.preloadSdk: true</code> is the explicit counterpart.</td></tr><tr><td><code>OTEL_NODE_ENABLED_INSTRUMENTATIONS</code> / <code>OTEL_NODE_DISABLED_INSTRUMENTATIONS</code></td><td>Select auto-instrumentations and trigger early SDK startup.</td></tr><tr><td><code>OTEL_LOG_LEVEL</code></td><td>SDK diagnostics input; output also depends on the diagnostic logger. The plugin does not promise a default console level.</td></tr></tbody></table></div>
 <p>Additional plugin options: <code>enabled</code> defaults on. <code>insecure</code> only applies
 when the plugin configures a gRPC exporter. <code>resourceAttributes</code> is currently
@@ -786,64 +537,9 @@ later business error conversion. <code>metrics.labels</code> applies only to
 duration/total; capture only adds span attributes.</p>
 <h2 class="rp-toc-include" id="connect-to-a-backend"><a href="#connect-to-a-backend" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Connect to a backend</h2>
 <h3 class="rp-toc-include" id="local-development"><a href="#local-development" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Local development</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Backend</th><th>Startup method</th><th><code>endpoint</code> configuration</th></tr></thead><tbody><tr><td><strong>None (file export)</strong></td><td>No Docker required</td><td><code>package.json vext.otel.endpoint: &quot;./otel-data&quot;</code></td></tr><tr><td><strong>Jaeger</strong></td><td>Enable OTLP/HTTP according to the official deployment instructions for your Jaeger version; primarily inspect traces</td><td><code>package.json vext.otel.endpoint: &quot;http://localhost:4318&quot;</code></td></tr><tr><td><strong>Grafana LGTM</strong></td><td><code>docker run -d -p 3001:3000 -p 4318:4318 grafana/otel-lgtm</code></td><td><code>package.json vext.otel.endpoint: &quot;http://localhost:4318&quot;</code></td></tr></tbody></table></div>
 <h3 class="rp-toc-include" id="cloud-vendors"><a href="#cloud-vendors" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Cloud vendors</h3>
 <p>These are example address shapes. Confirm the actual region, tenant endpoint, receiver protocol, and authentication fields in the vendor console and official integration documentation. This table does not imply that these remote services have been verified here.</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Vendor</th><th><code>endpoint</code></th><th><code>headers</code></th></tr></thead><tbody><tr><td><strong>New Relic</strong></td><td><code>https://otlp.nr-data.net:4318</code></td><td><code>{ &quot;api-key&quot;: &quot;LICENSE_KEY&quot; }</code></td></tr><tr><td><strong>Grafana Cloud</strong></td><td><code>https://otlp-gateway-....grafana.net/otlp</code></td><td><code>{ &quot;Authorization&quot;: &quot;Basic TOKEN&quot; }</code></td></tr><tr><td><strong>Datadog</strong></td><td><code>http://dd-agent-host:4318</code></td><td>—</td></tr><tr><td><strong>Alibaba Cloud ARMS</strong></td><td>See Alibaba Cloud&#x27;s OTLP integration documentation</td><td>See that documentation</td></tr></tbody></table></div>
 <blockquote>
 <p>Supply cloud vendor tokens through environment variables, such as Kubernetes Secrets, rather than embedding them in application code.</p>
@@ -855,71 +551,6 @@ duration/total; capture only adds span attributes.</p>
 <p>For automatic instrumentation, set <code>vext.otel.preloadSdk: true</code> in <code>package.json</code> and start with <code>vext dev</code> or <code>vext start</code>. Confirm that the SDK initializes before the business libraries you want to instrument are loaded. Starting it only in the plugin phase cannot reliably patch libraries that are already loaded.</p>
 <p>If <strong>application code</strong> directly imports <code>getNodeAutoInstrumentations</code> from <code>@opentelemetry/auto-instrumentations-node</code> for deeper customization, declare that package as an application direct dependency.</p>
 <h3 class="rp-toc-include" id="supported-libraries"><a href="#supported-libraries" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Supported libraries</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Category</th><th>Library</th><th>Potentially captured operations</th></tr></thead><tbody><tr><td><strong>Database</strong></td><td>MongoDB (<code>mongodb</code> / <code>mongoose</code>)</td><td>Queries, collections, duration</td></tr><tr><td></td><td>PostgreSQL (<code>pg</code>)</td><td>SQL, tables, duration</td></tr><tr><td></td><td>MySQL (<code>mysql</code> / <code>mysql2</code>)</td><td>SQL, tables, duration</td></tr><tr><td></td><td>Redis (<code>ioredis</code> / <code>redis</code>)</td><td>Commands, keys, duration</td></tr><tr><td><strong>HTTP</strong></td><td>Node.js <code>http</code> / <code>https</code></td><td>Outgoing calls, URLs, status</td></tr><tr><td></td><td><code>undici</code> / <code>fetch</code></td><td>Outgoing calls, including built-in fetch on Node.js 20+</td></tr><tr><td><strong>Messaging</strong></td><td><code>amqplib</code> (RabbitMQ)</td><td>Queue names and message operations</td></tr><tr><td></td><td><code>kafkajs</code></td><td>Topics and message operations</td></tr><tr><td><strong>Cache</strong></td><td><code>memcached</code></td><td>Operations and keys</td></tr><tr><td><strong>RPC</strong></td><td><code>@grpc/grpc-js</code></td><td>Methods and status</td></tr><tr><td><strong>Other</strong></td><td><code>dns</code>, <code>net</code></td><td>DNS lookups and TCP connections</td></tr></tbody></table></div>
 <p>See <a href="https://www.npmjs.com/package/@opentelemetry/auto-instrumentations-node" target="_blank" rel="noopener noreferrer" class="rp-link">@opentelemetry/auto-instrumentations-node</a> for the full list.</p>
 <h3 class="rp-toc-include" id="example-result"><a href="#example-result" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Example result</h3>
@@ -978,27 +609,6 @@ duration/total; capture only adds span attributes.</p>
 <span class="line"><span style="color:var(--shiki-foreground)">  );</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">});</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p><strong>Behavioral Description</strong>:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Scenario</th><th>Automatic behavior</th></tr></thead><tbody><tr><td>The callback returns normally</td><td><code>span.end()</code> is automatically called</td></tr><tr><td>The callback throws an exception</td><td><code>span.recordException(err)</code> + <code>span.setStatus(ERROR)</code> + <code>span.end()</code> + re-throw</td></tr><tr><td>SDK not initialized</td><td>Noop span; no telemetry is exported</td></tr></tbody></table></div>
 <h3 class="rp-toc-include" id="underlying-api-custom-spankind-processor-and-other-advanced-scenarios"><a href="#underlying-api-custom-spankind-processor-and-other-advanced-scenarios" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Underlying API (custom SpanKind, Processor, and other advanced scenarios)</h3>
 <p>This advanced fragment also belongs in <code>src/routes/index.ts</code>. First implement <code>findById(id)</code> in <code>src/services/user.ts</code> and run typegen. Install <code>@opentelemetry/api</code> as a direct dependency when importing it. <code>startSpan</code> does not make the new span the active context for child calls; prefer <code>withSpan</code> when context propagation matters.</p>
@@ -1114,91 +724,6 @@ duration/total; capture only adds span attributes.</p>
 <p>The framework&#x27;s built-in provider automatically injects <code>requestId</code>, and <code>traceId</code> / <code>spanId</code> written to <code>requestContext</code>, as <code>requestId</code>, <code>trace_id</code>, and <code>span_id</code>. Do not duplicate them in the user mixin.</p>
 </blockquote>
 <h4 class="rp-toc-include" id="field-reference"><a href="#field-reference" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Field reference</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Field</th><th>Source</th><th>Configuration</th></tr></thead><tbody><tr><td><code>time</code></td><td>Vext logger; ISO time string by default</td><td>Public logger config has no timestamp switch</td></tr><tr><td><code>level</code></td><td>Vext logger</td><td>Automatic</td></tr><tr><td><code>msg</code></td><td><code>logger.info(&quot;...&quot;)</code></td><td>Automatic</td></tr><tr><td><code>requestId</code></td><td>Framework ALS and built-in mixin</td><td>Automatic</td></tr><tr><td><code>trace_id</code></td><td>OTel middleware → ALS → built-in mixin</td><td>Automatic when context exists</td></tr><tr><td><code>span_id</code></td><td>OTel middleware → ALS → built-in mixin</td><td>Automatic when context exists</td></tr><tr><td><code>service_name</code></td><td><code>config.logger.mixin</code></td><td>User mixin</td></tr><tr><td><code>env</code></td><td><code>config.logger.mixin</code></td><td>User mixin</td></tr><tr><td><code>host</code></td><td><code>config.logger.mixin</code></td><td>User mixin</td></tr><tr><td><code>span</code></td><td>Explicit business field</td><td>This example&#x27;s mixin does not inject it</td></tr><tr><td><code>endpoint</code></td><td>Business code explicitly reads <code>req.route</code></td><td>Default access log msg uses the actual <code>req.path</code>; no endpoint field is generated automatically</td></tr><tr><td><code>latency_ms</code></td><td>Explicit business field or parsed access log</td><td>Default duration is <code>Nms</code> text within msg, rather than a separate latency_ms field</td></tr><tr><td><code>user_id</code></td><td>Business code</td><td><code>logger.info({ user_id: &quot;...&quot; }, msg)</code></td></tr><tr><td><code>feature.flag</code></td><td>Business code</td><td><code>logger.info({ &quot;feature.flag&quot;: &quot;...&quot; }, msg)</code></td></tr><tr><td><code>err</code></td><td><code>logger.error(err)</code></td><td>Framework serialization; not automatically an OTel <code>exception.*</code> attribute</td></tr></tbody></table></div>
 <p>The default request message looks like <code>GET /users/123 200 8ms | IP</code>. Aggregate metrics by route template so each user ID does not become a separate label. Record explicit fields in your own route middleware. This file does not replace the OTel initialization above:</p>
 <div class="rp-codeblock language-typescript"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="typescript"><code><span class="line"><span style="color:var(--shiki-token-comment)">// src/middlewares/route-metrics.ts</span></span>
@@ -1237,36 +762,6 @@ Avoid copying every application log field into LogRecord attributes. Use <code>t
 <span class="line"><span>├── mongodb.find users              (db, 12ms)    ← db.statement, if captured</span></span>
 <span class="line"><span>├── redis.GET user:cache:42         (cache, 2ms)  ← cache.system, if captured</span></span>
 <span class="line"><span>└── HTTP GET https://api.xxx/verify (http, 28ms)  ← outgoing call</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Field</th><th>Source</th><th>Location</th></tr></thead><tbody><tr><td><code>db.statement</code></td><td>Database instrumentation</td><td>Database child span attributes</td></tr><tr><td><code>db.system</code></td><td>Database instrumentation</td><td>Database child span attributes</td></tr><tr><td><code>cache.system</code></td><td>Redis/Memcached instrumentation</td><td>Cache child span attributes</td></tr><tr><td><code>http.url</code></td><td>HTTP instrumentation</td><td>Outgoing call child span attributes</td></tr></tbody></table></div>
 <p>Follow <code>trace_id</code> in Jaeger or Grafana Tempo to inspect the complete call chain.</p>
 <hr/>

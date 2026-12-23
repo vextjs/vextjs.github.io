@@ -5,12 +5,12 @@
 <title>Error handling - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-ba434d6d1024.d20ad16f82.js" as="script">
+<link rel="preload" href="/static/js/async/route-ba434d6d1024.f87c77e98f.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -35,51 +35,6 @@
 <p>Use this page to diagnose failures in routes and middleware. First inspect the HTTP status, response body, request Accept header, and requestId. Then distinguish input validation, business rejection, authentication, and unknown exceptions. Errors thrown or awaited along the request call chain are handed to the framework; a detached background Promise or timer failure should not be assumed to become the current request&#x27;s response.</p>
 <p>See <a href="/specification/http-and-routing.html" class="rp-link">HTTP and Routing Specifications</a> for route and validation responsibilities.</p>
 <h2 class="rp-toc-include" id="diagnose-by-symptom"><a href="#diagnose-by-symptom" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Diagnose by Symptom</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Symptom</th><th>Check first</th><th>Verify after the fix</th></tr></thead><tbody><tr><td>Startup reports a route definition, prefix conflict, or missing middleware</td><td>Default export, synchronous factory, entry prefix, configuration allowlist</td><td>Restart successfully, then request the exact method and full path</td></tr><tr><td>Route returns 404</td><td>Duplicate file prefix, HTTP method, excluded entry, or an intentional business 404</td><td>Verify loading with the Routing guide&#x27;s minimal example; distinguish framework Not Found from business message/code</td></tr><tr><td>400 / 422 with <code>errors</code></td><td>Position and fields of <code>validate</code>, request body format, Content-Type</td><td>Invalid input still fails; schema-compliant input enters the handler</td></tr><tr><td>401 / 403 with <code>AUTH_*</code></td><td>Whether auth middleware establishes <code>req.auth</code>; role and permission requirements</td><td>Missing credentials still fail; valid credentials with permission succeed</td></tr><tr><td>500 / Internal Server Error</td><td>Correlate server logs by requestId and inspect the exception propagation chain</td><td>The request succeeds after fixing the cause; unexpected errors remain logged</td></tr><tr><td>Browser displays HTML while an API tool displays JSON</td><td>Accept, development overlay, page error rendering</td><td>Request JSON explicitly with <code>Accept: application/json</code> and check its contract</td></tr><tr><td>Body <code>code</code> differs from HTTP status</td><td>Explicit business code or code from an i18n configuration</td><td>Assert HTTP status and business code separately</td></tr></tbody></table></div>
 <p>See the <a href="/guide/routing.html" class="rp-link">Routing guide</a> for route declarations, <a href="/guide/middleware.html" class="rp-link">Middleware guide</a> for allowlists, and <a href="/api/route-definition.html#auth" class="rp-link">Route Definition</a> for <code>AUTH_*</code>.</p>
 <h2 class="rp-toc-include" id="minimal-reproduction-and-verification"><a href="#minimal-reproduction-and-verification" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Minimal Reproduction and Verification</h2>
@@ -120,39 +75,6 @@
 <span class="line"><span style="color:var(--shiki-token-function)">curl</span><span style="color:var(--shiki-token-string)"> -i</span><span style="color:var(--shiki-token-string)"> -H</span><span style="color:var(--shiki-token-string-expression)"> &quot;Accept: application/json&quot;</span><span style="color:var(--shiki-token-string)"> -H</span><span style="color:var(--shiki-token-string-expression)"> &quot;Content-Type: application/json&quot;</span><span style="color:var(--shiki-token-string)"> --data-binary</span><span style="color:var(--shiki-token-string)"> @error-valid.json</span><span style="color:var(--shiki-token-string)"> http://127.0.0.1:3000/error-demo</span></span>
 <span class="line"><span style="color:var(--shiki-token-function)">curl</span><span style="color:var(--shiki-token-string)"> -i</span><span style="color:var(--shiki-token-string)"> -H</span><span style="color:var(--shiki-token-string-expression)"> &quot;Accept: application/json&quot;</span><span style="color:var(--shiki-token-string)"> http://127.0.0.1:3000/error-demo/unknown</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p>Check each result:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Request</th><th>Expected observation</th></tr></thead><tbody><tr><td>GET <code>/error-demo/missing</code></td><td>HTTP 404, <code>code</code> ITEM_NOT_FOUND, <code>details.itemId</code> example</td></tr><tr><td>GET <code>/error-demo/item/abc</code></td><td>HTTP 400, <code>errors</code> contains the <code>id</code> field</td></tr><tr><td>GET <code>/error-demo/item/1</code></td><td>HTTP 200, default wrapped <code>data.id</code> is numeric 1</td></tr><tr><td>POST <code>/error-demo</code> with <code>{}</code></td><td>HTTP 422, <code>errors</code> contains the <code>email</code> field</td></tr><tr><td>POST <code>/error-demo</code> with <code>{&quot;email&quot;:&quot;a@example.com&quot;}</code></td><td>HTTP 200</td></tr><tr><td>GET <code>/error-demo/unknown</code></td><td>Default HTTP 500, message Internal Server Error, no stack</td></tr></tbody></table></div>
 <p>Set <code>Content-Type: application/json</code> on POST requests as shown. If results differ, compare the project&#x27;s response configuration, validator, error hooks, and middleware before changing business logic. Do not disable validation or swallow exceptions merely to make the example pass.</p>
 <h2 class="rp-toc-include" id="appthrow"><a href="#appthrow" class="rp-header-anchor rp-link" aria-hidden="true">#</a><code>app.throw</code></h2>

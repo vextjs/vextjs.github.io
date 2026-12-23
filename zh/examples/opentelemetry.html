@@ -5,12 +5,12 @@
 <title>OpenTelemetry 可观测性 - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-697335afa2a8.2bdfc88c16.js" as="script">
+<link rel="preload" href="/static/js/async/route-697335afa2a8.f2fbef8893.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -100,27 +100,6 @@
 <p><a href="/" class="rp-link" id="先理解vextjs-双入口优先级"></a></p>
 <h2 class="rp-toc-include" id="先理解vextjs-配置入口与初始化顺序"><a href="#先理解vextjs-配置入口与初始化顺序" class="rp-header-anchor rp-link" aria-hidden="true">#</a>先理解：VextJS 配置入口与初始化顺序</h2>
 <p>配置有三个读取位置，SDK 生命周期和请求观测职责要分别理解：</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>入口</th><th>当前作用</th></tr></thead><tbody><tr><td>package.json 的 vext.otel</td><td>预加载配置；支持 enabled、preloadSdk、serviceName、endpoint、protocol、headers、sampling.ratio、metricIntervalMs</td></tr><tr><td>app.config.otel</td><td>插件的 enabled、serviceName、endpoint、protocol、headers、insecure 回退配置</td></tr><tr><td>opentelemetryPlugin(options)</td><td>插件显式参数优先；配置 tracing、metrics、capture、lifecycle、日志桥接和尚未配置的导出器</td></tr></tbody></table></div>
 <h3 class="rp-toc-include" id="推荐顺序"><a href="#推荐顺序" class="rp-header-anchor rp-link" aria-hidden="true">#</a>推荐顺序</h3>
 <ol>
@@ -130,74 +109,10 @@
 <li>默认延迟模式下，插件 exporter 参数依次读取 options → app.config.otel → package；它不会完整重读所有 OTel 环境变量。仅依赖环境变量时，要显式启用早期 SDK，并核对实际输出。</li>
 </ol>
 <h3 class="rp-toc-include" id="endpoint--protocol-速查"><a href="#endpoint--protocol-速查" class="rp-header-anchor rp-link" aria-hidden="true">#</a><code>endpoint</code> / <code>protocol</code> 速查</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>目标</th><th>推荐配置</th><th><code>protocol</code></th><th>结果</th></tr></thead><tbody><tr><td>不导出任何数据</td><td>不写 endpoint，或显式 none</td><td>—</td><td>默认不启动 SDK；显式 preloadSdk:true 时可启动但不导出</td></tr><tr><td>本地文件调试</td><td><code>&quot;./otel-data&quot;</code></td><td>—</td><td>按 <code>pid</code> 写入 <code>*.jsonl</code> 文件</td></tr><tr><td>OTLP HTTP Collector</td><td><code>&quot;http://otel-collector.internal:4318&quot;</code></td><td><code>&quot;http&quot;</code>（默认）</td><td>通过 OTLP/HTTP 上报</td></tr><tr><td>OTLP gRPC Collector</td><td><code>&quot;otel-collector.internal:4317&quot;</code></td><td><code>&quot;grpc&quot;</code></td><td>初始化路径影响具体 exporter，见下方限制</td></tr></tbody></table></div>
 <p>当前包的 gRPC 有两条实现路径：早期 SDK 的 Trace/Metrics 使用 gRPC exporter，而 Logs 仍构造 HTTP exporter；插件补充导出器时默认 insecure:true 使用 h2c，false 使用 TLS。h2c 分支没有转发配置 headers。需要三个信号统一接入或鉴权时，优先验证本页 OTLP/HTTP 路径；不能只根据 protocol:grpc 或状态字段推断各信号都成功。</p>
 <hr/>
 <h2 class="rp-toc-include" id="不配置上报地址会怎样"><a href="#不配置上报地址会怎样" class="rp-header-anchor rp-link" aria-hidden="true">#</a>不配置上报地址会怎样？</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>场景</th><th>当前行为</th></tr></thead><tbody><tr><td>没有 endpoint，默认 CLI 自动预加载</td><td>延后/跳过 SDK 初始化，插件扩展可用，但没有遥测输出</td></tr><tr><td>endpoint:none + preloadSdk:true</td><td>SDK 可以初始化，导出器仍为 none</td></tr><tr><td>有地址，Collector 不可达</td><td>请求服务与投递是两回事；导出可能失败或丢弃，需检查实际后端和 exporter 诊断</td></tr><tr><td>package vext.otel.enabled:false 或 OTEL_SDK_DISABLED=true</td><td>关闭 SDK 与插件接入；不会注册状态接口，业务路由不得假定 app.otel 存在</td></tr><tr><td>仅插件 options.enabled:false</td><td>跳过插件；若别处已启动 SDK，不会倒退撤销那次初始化</td></tr></tbody></table></div>
 <p>默认不发送到任何 Collector，也不写本地文件。设置 none 不是可靠的运行期关闭开关：若导出器已由其他入口初始化，必须统一配置并重启。</p>
 <h2 class="rp-toc-include" id="本地测试无需-docker"><a href="#本地测试无需-docker" class="rp-header-anchor rp-link" aria-hidden="true">#</a>本地测试（无需 Docker）</h2>
@@ -289,43 +204,6 @@
 <span class="line"><span style="color:var(--shiki-token-keyword)">  &quot;autoInstrumentation&quot;</span><span style="color:var(--shiki-token-punctuation)">:</span><span style="color:var(--shiki-token-constant)"> true</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
 <span class="line"><span style="color:var(--shiki-token-keyword)">  &quot;samplingRatio&quot;</span><span style="color:var(--shiki-token-punctuation)">:</span><span style="color:var(--shiki-token-constant)"> 1</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">}</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>字段</th><th>说明</th></tr></thead><tbody><tr><td><code>sdk</code></td><td><code>&quot;initialized&quot;</code> = SDK 初始化标志 / <code>&quot;noop&quot;</code> = SDK 未初始化</td></tr><tr><td><code>serviceName</code></td><td>当前生效的服务名</td></tr><tr><td><code>exportMode</code></td><td><code>&quot;otlp-grpc&quot;</code> / <code>&quot;otlp-http&quot;</code> / <code>&quot;file&quot;</code> / <code>&quot;none&quot;</code> 是导出模式展示，实际信号链路需另验</td></tr><tr><td><code>exportTarget</code></td><td>状态展示的上报目标（实际输出需另验）</td></tr><tr><td><code>protocol</code></td><td>当前导出协议（<code>&quot;http&quot;</code> / <code>&quot;grpc&quot;</code>）</td></tr><tr><td><code>autoInstrumentation</code></td><td>是否启用了自动检测（MongoDB/Redis/MySQL 等）</td></tr><tr><td><code>samplingRatio</code></td><td>当前采样率</td></tr></tbody></table></div>
 <p>插件启用后通过 adapter 直接注册 GET /_otel/status，早于普通全局中间件；不要依赖普通 Route auth 或后续中间件保护它，本页 native 默认响应包装下，上述字段位于响应的 data 中，路径仅作示意。关闭或自定义包装时按实际配置读取。字段来自状态变量，不能证明后端已经接收数据；samplingRatio 在当前包中遇到0会回退显示1，不能只用这个字段判断零采样。</p>
 <p><strong>生产环境</strong>建议在网关层限制内网访问。</p>
@@ -333,95 +211,9 @@
 <h2 class="rp-toc-include" id="上报的数据内容"><a href="#上报的数据内容" class="rp-header-anchor rp-link" aria-hidden="true">#</a>上报的数据内容</h2>
 <h3 class="rp-toc-include" id="traces链路追踪"><a href="#traces链路追踪" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Traces（链路追踪）</h3>
 <p>HTTP 自动检测负责创建请求 span，插件负责补属性；需 SDK 已启用、目标库受支持且采样允许。以下是可能出现的属性：</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>属性</th><th>示例值</th><th>说明</th></tr></thead><tbody><tr><td><code>http.method</code></td><td><code>&quot;GET&quot;</code></td><td>HTTP 方法</td></tr><tr><td><code>http.route</code></td><td><code>&quot;/users/:id&quot;</code></td><td>路由模板（低基数，安全用于指标聚合）</td></tr><tr><td><code>http.status_code</code></td><td><code>200</code></td><td>响应状态码</td></tr><tr><td><code>http.request_id</code></td><td><code>&quot;my-app-a1b2c3d4&quot;</code></td><td>vext 请求 ID</td></tr><tr><td><code>vext.service</code></td><td><code>&quot;my-app&quot;</code></td><td>服务名称</td></tr><tr><td><code>http.url</code></td><td><code>&quot;http://localhost:3000/users/42&quot;</code></td><td>完整请求 URL</td></tr><tr><td><code>net.peer.ip</code></td><td><code>&quot;127.0.0.1&quot;</code></td><td>客户端 IP</td></tr></tbody></table></div>
 <p>默认包已依赖 auto-instrumentations-node，无需重复安装。早期初始化、模块加载顺序、具体库版本和采样共同决定是否产生子 span，不能仅凭已安装判断成功。</p>
 <h3 class="rp-toc-include" id="metrics指标监控"><a href="#metrics指标监控" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Metrics（指标监控）</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>指标名</th><th>类型</th><th>标签</th><th>说明</th></tr></thead><tbody><tr><td><code>http.server.duration</code></td><td>Histogram（ms）</td><td>method, route, status_code</td><td>请求耗时分布</td></tr><tr><td><code>http.server.request.total</code></td><td>Counter</td><td>method, route, status_code</td><td>请求总数</td></tr><tr><td><code>http.server.active_requests</code></td><td>UpDownCounter</td><td>method</td><td>当前并发请求数</td></tr><tr><td><code>http.server.request.size</code></td><td>Histogram（bytes）</td><td>method, route</td><td>请求体大小分布（Content-Length 存在时记录）</td></tr><tr><td><code>http.server.response.size</code></td><td>Histogram（bytes）</td><td>method, status_code</td><td>响应体大小分布（Content-Length 存在时记录）</td></tr></tbody></table></div>
 <blockquote>
 <p>ignorePaths 抑制本插件对匹配路径的 span 属性处理与 HTTP 指标记录；不会删除 HTTP 自动检测已创建的 span，也不会跳过 lifecycle 回调。需完全过滤底层 span 时配置对应 instrumentation/exporter。request.size 当前使用原始 req.path 标签，其他指标优先使用匹配路由；高基数路径需要额外评估。</p>
@@ -647,111 +439,15 @@ VextJS 适配器的 <code>raw</code> 参数就是 <code>req</code>；其他框�
 <blockquote>
 <p>下表区分插件包和 SDK 读取的环境变量；VextJS 场景推荐优先通过 <code>package.json vext.otel</code> 固化导出配置。</p>
 </blockquote>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>变量</th><th>当前读取边界</th></tr></thead><tbody><tr><td>OTEL_SERVICE_NAME / OTEL_EXPORTER_OTLP_ENDPOINT / OTEL_EXPORTER_OTLP_PROTOCOL / OTEL_EXPORTER_OTLP_HEADERS</td><td>早期 config reader 支持；对应 package 字段优先</td></tr><tr><td>OTEL_TRACES_SAMPLER_ARG</td><td>package 未指定 ratio 时可读取0—1；默认1；插件延迟启动不完整复用该读取链</td></tr><tr><td>OTEL_TRACES_SAMPLER</td><td>NodeSDK 的策略输入；包显式传 sampler 时不能承诺此变量覆盖</td></tr><tr><td>OTEL_METRIC_EXPORT_INTERVAL</td><td>早期配置默认15000ms；package.metricIntervalMs 优先；已创建的 reader 不能由插件改周期</td></tr><tr><td>OTEL_SDK_DISABLED</td><td>字符串 true 关闭 SDK 与插件</td></tr><tr><td>VEXT_OTEL_FORCE_SDK</td><td>真值强制早期 SDK；package.preloadSdk:true 是对应显式入口</td></tr><tr><td>OTEL_NODE_ENABLED_INSTRUMENTATIONS / OTEL_NODE_DISABLED_INSTRUMENTATIONS</td><td>选择自动检测项；同时触发早期 SDK</td></tr><tr><td>OTEL_LOG_LEVEL</td><td>SDK 诊断配置，是否输出还取决于诊断 logger；本插件不保证默认控制台级别</td></tr></tbody></table></div>
 <p>插件额外选项：enabled 默认为启用；insecure 仅在插件配置 gRPC exporter 时使用；resourceAttributes 当前是兼容占位，package reader 也没有读取同名字段，需 SDK Resource 属性时使用已支持的 OTEL_RESOURCE_ATTRIBUTES 并在实际产物核实。statusEndpoint 不支持自定义路径。tracing/metrics 默认开启，ignorePaths 默认空，logs.bridgeAppLogger 在 endpoint 非 none 时默认开启。</p>
 <p>lifecycle 回调应同步完成，异常会警告并继续，不会作为业务授权/事务钩子；抛错路径的观测状态按500记录，可能与后续业务错误转换出的 HTTP 状态不同。metrics.labels 只附加到 duration/total；capture 只补 span 属性。</p>
 <hr/>
 <h2 class="rp-toc-include" id="接入后端"><a href="#接入后端" class="rp-header-anchor rp-link" aria-hidden="true">#</a>接入后端</h2>
 <h3 class="rp-toc-include" id="本地开发"><a href="#本地开发" class="rp-header-anchor rp-link" aria-hidden="true">#</a>本地开发</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>后端</th><th>启动方式</th><th>endpoint 配置</th></tr></thead><tbody><tr><td><strong>无（文件导出）</strong></td><td>不需要 Docker</td><td><code>package.json vext.otel.endpoint: &quot;./otel-data&quot;</code></td></tr><tr><td><strong>Jaeger</strong></td><td>按对应版本官方部署文档启用 OTLP/HTTP，主要查看 Trace</td><td><code>package.json vext.otel.endpoint: &quot;http://localhost:4318&quot;</code></td></tr><tr><td><strong>Grafana LGTM</strong></td><td><code>docker run -d -p 3001:3000 -p 4318:4318 grafana/otel-lgtm</code></td><td><code>package.json vext.otel.endpoint: &quot;http://localhost:4318&quot;</code></td></tr></tbody></table></div>
 <h3 class="rp-toc-include" id="云厂商"><a href="#云厂商" class="rp-header-anchor rp-link" aria-hidden="true">#</a>云厂商</h3>
 <p>以下是地址形态示例；实际区域、租户地址、接收协议和鉴权字段以厂商控制台及官方接入文档为准。表格不表示本页已验证这些远端服务。</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>厂商</th><th>endpoint</th><th>headers</th></tr></thead><tbody><tr><td><strong>New Relic</strong></td><td><code>https://otlp.nr-data.net:4318</code></td><td><code>{ &quot;api-key&quot;: &quot;LICENSE_KEY&quot; }</code></td></tr><tr><td><strong>Grafana Cloud</strong></td><td><code>https://otlp-gateway-....grafana.net/otlp</code></td><td><code>{ &quot;Authorization&quot;: &quot;Basic TOKEN&quot; }</code></td></tr><tr><td><strong>Datadog</strong></td><td><code>http://dd-agent-host:4318</code></td><td>—</td></tr><tr><td><strong>阿里云 ARMS</strong></td><td>参考阿里云 OTLP 接入文档</td><td>参考文档</td></tr></tbody></table></div>
 <blockquote>
 <p>云厂商 token 建议通过环境变量注入（K8s Secret），不要硬编码到代码中。</p>
@@ -763,76 +459,6 @@ VextJS 适配器的 <code>raw</code> 参数就是 <code>req</code>；其他框�
 <p>需要自动检测时设置 package.json 的 vext.otel.preloadSdk:true，再使用 vext dev/start；确认 SDK 在目标业务库加载前初始化。仅插件阶段才启动时，已经加载的库不保证被补充检测。</p>
 <p>如果你的<strong>应用代码</strong>需要直接 <code>import { getNodeAutoInstrumentations } from &quot;@opentelemetry/auto-instrumentations-node&quot;</code> 做深度定制，再把它声明为应用自己的直接依赖即可。</p>
 <h3 class="rp-toc-include" id="支持的库"><a href="#支持的库" class="rp-header-anchor rp-link" aria-hidden="true">#</a>支持的库</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>类别</th><th>库</th><th>自动追踪内容</th></tr></thead><tbody><tr><td><strong>数据库</strong></td><td>MongoDB（<code>mongodb</code> / <code>mongoose</code>）</td><td>查询操作、集合名、耗时</td></tr><tr><td></td><td>PostgreSQL（<code>pg</code>）</td><td>SQL 语句、表名、耗时</td></tr><tr><td></td><td>MySQL（<code>mysql</code> / <code>mysql2</code>）</td><td>SQL 语句、表名、耗时</td></tr><tr><td></td><td>Redis（<code>ioredis</code> / <code>redis</code>）</td><td>命令、key、耗时</td></tr><tr><td><strong>HTTP</strong></td><td>Node.js <code>http</code> / <code>https</code></td><td>外部 HTTP 调用、URL、状态码</td></tr><tr><td></td><td><code>undici</code> / <code>fetch</code></td><td>同上，Node.js 20+ 内置 fetch</td></tr><tr><td><strong>消息队列</strong></td><td><code>amqplib</code>（RabbitMQ）</td><td>队列名、消息发送/消费</td></tr><tr><td></td><td><code>kafkajs</code></td><td>Topic、消息发送/消费</td></tr><tr><td><strong>缓存</strong></td><td><code>memcached</code></td><td>操作命令、key</td></tr><tr><td><strong>RPC</strong></td><td><code>@grpc/grpc-js</code></td><td>方法名、状态码</td></tr><tr><td><strong>其他</strong></td><td><code>dns</code></td><td>DNS 解析</td></tr><tr><td></td><td><code>net</code></td><td>TCP 连接</td></tr></tbody></table></div>
 <blockquote>
 <p>完整列表见 <a href="https://www.npmjs.com/package/@opentelemetry/auto-instrumentations-node" target="_blank" rel="noopener noreferrer" class="rp-link">@opentelemetry/auto-instrumentations-node</a>。</p>
@@ -893,27 +519,6 @@ VextJS 适配器的 <code>raw</code> 参数就是 <code>req</code>；其他框�
 <span class="line"><span style="color:var(--shiki-foreground)">  );</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">});</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p><strong>行为说明</strong>：</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>场景</th><th>自动行为</th></tr></thead><tbody><tr><td>回调正常返回</td><td><code>span.end()</code> 自动调用</td></tr><tr><td>回调抛出异常</td><td><code>span.recordException(err)</code> + <code>span.setStatus(ERROR)</code> + <code>span.end()</code> + re-throw</td></tr><tr><td>SDK 未初始化</td><td>Noop span；不会导出遥测数据</td></tr></tbody></table></div>
 <h3 class="rp-toc-include" id="底层-api自定义-spankind--processor-等高级场景"><a href="#底层-api自定义-spankind--processor-等高级场景" class="rp-header-anchor rp-link" aria-hidden="true">#</a>底层 API（自定义 SpanKind / Processor 等高级场景）</h3>
 <p>以下进阶片段同样放在 src/routes/index.ts，需先实现 src/services/user.ts 的 findById(id) 并运行 typegen；直接导入 OTel API 时执行 <code>npm install @opentelemetry/api</code>。startSpan 不会自动把新 span 设为子调用的 active context，需传播上下文时优先使用 withSpan。</p>
@@ -1030,91 +635,6 @@ VextJS 适配器的 <code>raw</code> 参数就是 <code>req</code>；其他框�
 <p><code>requestId</code>、以及写入 <code>requestContext</code> 的 <code>traceId</code> / <code>spanId</code> 会由框架内置 provider 自动注入为 <code>requestId</code>、<code>trace_id</code>、<code>span_id</code>；不需要在用户 mixin 中重复配置。</p>
 </blockquote>
 <h4 class="rp-toc-include" id="字段对照表"><a href="#字段对照表" class="rp-header-anchor rp-link" aria-hidden="true">#</a>字段对照表</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>字段</th><th>来源</th><th>配置方式</th></tr></thead><tbody><tr><td><code>time</code></td><td>Vext logger，默认 ISO 时间字符串</td><td>公共 logger 配置不提供 timestamp 开关</td></tr><tr><td><code>level</code></td><td>Vext logger 自动</td><td>无需配置</td></tr><tr><td><code>msg</code></td><td><code>logger.info(&quot;...&quot;)</code></td><td>无需配置</td></tr><tr><td><code>requestId</code></td><td>框架 ALS → mixin 自动</td><td>无需配置</td></tr><tr><td><code>trace_id</code></td><td>otel 中间件 → ALS → mixin 自动</td><td>无需配置</td></tr><tr><td><code>span_id</code></td><td>otel 中间件 → ALS → mixin 自动</td><td>无需配置</td></tr><tr><td><code>service_name</code></td><td><code>config.logger.mixin</code></td><td>用户 mixin 注入</td></tr><tr><td><code>env</code></td><td><code>config.logger.mixin</code></td><td>用户 mixin 注入</td></tr><tr><td><code>host</code></td><td><code>config.logger.mixin</code></td><td>用户 mixin 注入</td></tr><tr><td><code>span</code></td><td>业务显式字段</td><td>不依赖非公开 Span.name；上面的 mixin 不注入该字段</td></tr><tr><td><code>endpoint</code></td><td>业务显式读取 <code>req.route</code></td><td>默认 access log 的 msg 使用实际 <code>req.path</code>，不会自动生成 endpoint 字段</td></tr><tr><td><code>latency_ms</code></td><td>业务显式字段或解析 access log</td><td>默认耗时为 msg 中的 <code>Nms</code> 文本，不是独立 latency_ms 字段</td></tr><tr><td><code>user_id</code></td><td>业务代码</td><td><code>logger.info({ user_id: &quot;...&quot; }, msg)</code></td></tr><tr><td><code>feature.flag</code></td><td>业务代码</td><td><code>logger.info({ &quot;feature.flag&quot;: &quot;...&quot; }, msg)</code></td></tr><tr><td><code>err</code></td><td>logger.error(err)</td><td>框架落地序列化；不自动等于 OTel exception.*</td></tr></tbody></table></div>
 <p>默认请求日志消息形如 <code>GET /users/123 200 8ms | IP</code>。指标应按路由模板聚合，避免把每个用户 ID 变成独立标签；在应用自己的路由中间件中显式记录即可。以下文件不替代前面的 OTel 初始化：</p>
 <div class="rp-codeblock language-typescript"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="typescript"><code><span class="line"><span style="color:var(--shiki-token-comment)">// src/middlewares/route-metrics.ts</span></span>
@@ -1153,36 +673,6 @@ VextJS 适配器的 <code>raw</code> 参数就是 <code>req</code>；其他框�
 <span class="line"><span>├── mongodb.find users                (db, 12ms)    ← db.statement 自动</span></span>
 <span class="line"><span>├── redis.GET user:cache:42           (cache, 2ms)  ← cache.system 自动</span></span>
 <span class="line"><span>└── HTTP GET https://api.xxx/verify   (http, 28ms)  ← 自动</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>字段</th><th>来源</th><th>出现位置</th></tr></thead><tbody><tr><td><code>db.statement</code></td><td>DB instrumentation 自动</td><td>数据库子 Span attributes</td></tr><tr><td><code>db.system</code></td><td>DB instrumentation 自动</td><td>数据库子 Span attributes</td></tr><tr><td><code>cache.system</code></td><td>Redis/Memcached instrumentation 自动</td><td>缓存子 Span attributes</td></tr><tr><td><code>http.url</code></td><td>HTTP instrumentation 自动</td><td>外部调用子 Span attributes</td></tr></tbody></table></div>
 <blockquote>
 <p>通过 <code>trace_id</code> 在 Jaeger / Grafana Tempo 中查看完整调用链路即可关联这些深层字段。</p>

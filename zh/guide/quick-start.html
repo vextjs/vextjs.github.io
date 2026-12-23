@@ -5,12 +5,12 @@
 <title>快速开始 - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-8b00e87be1aa.68f4f04d06.js" as="script">
+<link rel="preload" href="/static/js/async/route-8b00e87be1aa.929c98bb37.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -247,32 +247,7 @@ VextJS 要求 <code>&quot;type&quot;: &quot;module&quot;</code>，项目使用 E
 <span class="line"><span>├── tsconfig.json</span></span>
 <span class="line"><span>└── .gitignore</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <div class="rp-callout rp-callout--info"><div class="rp-callout__title">约定</div><div class="rp-callout__content"><p>
-各角色按自己的Loader与配置生效：routes/services/plugins有约定入口，middlewares按挂载名称加载，frontend/public需要启用前端流程；普通共享目录只经import使用。初始脚手架只创建已有starter内容的目录。项目根 <code>preload/</code> 仅作为带warning的兼容回退保留。完整边界见<a href="/zh/guide/project-structure.html" class="rp-link">项目结构</a>。路由文件名会映射为URL前缀：</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>文件路径</th><th>URL 前缀</th></tr></thead><tbody><tr><td><code>src/routes/index.ts</code></td><td><code>/</code></td></tr><tr><td><code>src/routes/users.ts</code></td><td><code>/users</code></td></tr><tr><td><code>src/routes/admin/index.ts</code></td><td><code>/admin</code></td></tr><tr><td><code>src/routes/admin/settings.ts</code></td><td><code>/admin/settings</code></td></tr></tbody></table></div></div></div>
+各角色按自己的Loader与配置生效：routes/services/plugins有约定入口，middlewares按挂载名称加载，frontend/public需要启用前端流程；普通共享目录只经import使用。初始脚手架只创建已有starter内容的目录。项目根 <code>preload/</code> 仅作为带warning的兼容回退保留。完整边界见<a href="/zh/guide/project-structure.html" class="rp-link">项目结构</a>。路由文件名会映射为URL前缀：</p><div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>文件路径</th><th>URL 前缀</th></tr></thead><tbody><tr><td><code>src/routes/index.ts</code></td><td><code>/</code></td></tr><tr><td><code>src/routes/users.ts</code></td><td><code>/users</code></td></tr><tr><td><code>src/routes/admin/index.ts</code></td><td><code>/admin</code></td></tr><tr><td><code>src/routes/admin/settings.ts</code></td><td><code>/admin/settings</code></td></tr></tbody></table></div></div></div>
 <p>脚手架会直接创建零副作用的 <code>src/config/local.ts</code> 与 <code>src/config/bootstrap.ts</code>。<code>local.ts</code> 初始为空 <code>VextConfigOverride</code>，并被 <code>.gitignore</code> 排除，因此 fresh clone 中没有它也不影响 build/start；<code>bootstrap.ts</code> 初始为 <code>providers: []</code>，正常跟踪，后续可在 CLI override 前注册启动期 provider。service 类型、运行时常量与公共函数的所有权规则见<a href="/zh/guide/project-structure.html" class="rp-link">项目结构</a>。</p>
 <p>默认全栈模板会展示 SSR Vext runtime launchpad，并明确呈现「路由 → 服务 → SSR → 浏览器运行时」链路；顶部导航同时提供官方 Vext Guide 和生成项目的本地 API 文档 <code>/docs</code>，次要行动按钮打开 Vext Guide。模板默认启用 <code>openapi.enabled: true</code>，因此本地文档入口在开发与生产模式都可用。模板只包含真实 starter 源码：不会生成根目录 README 或占位 README 文件。TypeScript、JavaScript 的全栈与 API-only 模板所生成的用户源码均以英文为默认语言，显式 locale 资源是唯一语言内容例外。AppShell 使用透明的 <code>public/vext-mark.svg</code>，<code>public/favicon.svg</code> 是采用相同 V 几何的高对比 favicon 变体。只有在添加对应源码时，才创建可选约定目录。</p>
 <h2 class="rp-toc-include" id="访问-openapi-文档"><a href="#访问-openapi-文档" class="rp-header-anchor rp-link" aria-hidden="true">#</a>访问 OpenAPI 文档</h2>
@@ -282,118 +257,12 @@ VextJS 要求 <code>&quot;type&quot;: &quot;module&quot;</code>，项目使用 E
 <li><strong>OpenAPI JSON</strong>: <code>http://localhost:3000/openapi.json</code></li>
 </ul>
 <h2 class="rp-toc-include" id="cli-命令速览"><a href="#cli-命令速览" class="rp-header-anchor rp-link" aria-hidden="true">#</a>CLI 命令速览</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>命令</th><th>说明</th></tr></thead><tbody><tr><td><code>vext dev</code></td><td>开发模式，文件监听 + 热重载</td></tr><tr><td><code>vext start</code></td><td>生产模式启动</td></tr><tr><td><code>vext build</code></td><td>构建项目（TypeScript → JavaScript）</td></tr><tr><td><code>vext create &lt;name&gt;</code></td><td>创建新项目</td></tr><tr><td><code>vext stop</code></td><td>停止 Cluster 进程</td></tr><tr><td><code>vext reload</code></td><td>滚动重启 Worker</td></tr><tr><td><code>vext status</code></td><td>查看 Cluster 运行状态</td></tr></tbody></table></div>
 <h2 class="rp-toc-include" id="开发模式热重载"><a href="#开发模式热重载" class="rp-header-anchor rp-link" aria-hidden="true">#</a>开发模式热重载</h2>
 <p><code>vext dev</code> 提供三层热重载策略，自动选择最优方式：</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>层级</th><th>触发条件</th><th>行为</th><th>速度</th></tr></thead><tbody><tr><td><strong>Tier 1</strong> — 路由热替换</td><td>可安全替换的路由变更</td><td>替换请求处理器</td><td>取决于编译与加载</td></tr><tr><td><strong>Tier 2</strong> — 局部重载</td><td>可处理的服务 / i18n变更</td><td>服务重载或字典切换</td><td>取决于依赖范围</td></tr><tr><td><strong>Tier 3</strong> — 冷重启</td><td>配置 / 插件等变更或无法安全局部更新</td><td>完整重启worker</td><td>取决于启动成本</td></tr></tbody></table></div>
 <p>具体分类与失败回退见<a href="/zh/guide/hot-reload.html" class="rp-link">热重载</a>，不能把层级名称当成固定耗时或任何变更都不中断的保证。</p>
 <h2 class="rp-toc-include" id="常见启动问题"><a href="#常见启动问题" class="rp-header-anchor rp-link" aria-hidden="true">#</a>常见启动问题</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>症状</th><th>处理</th><th>复验</th></tr></thead><tbody><tr><td>找不到vext或依赖</td><td>确认当前项目目录并执行npm install</td><td>再运行npm run dev</td></tr><tr><td>Node版本不满足</td><td>使用满足上方engines的Node</td><td>node --version后重新安装/启动</td></tr><tr><td>端口占用</td><td>停止自己此前启动的服务或修改port</td><td>按实际监听端口请求hello</td></tr><tr><td>/greet/greet才命中</td><td>文件前缀和子路径重复</td><td>改为本文 <code>/:name</code> 后请求/greet/Alice</td></tr><tr><td>frontend缺产物/依赖</td><td>核对模板；API-only保持frontend关闭，SSR按前端指南补全</td><td>重新build并验证页面</td></tr><tr><td>start找不到产物</td><td>TypeScript应用先完成build并保持相同profile/outDir</td><td>生产start后重复API验证</td></tr></tbody></table></div>
 <h2 class="rp-toc-include" id="下一步"><a href="#下一步" class="rp-header-anchor rp-link" aria-hidden="true">#</a>下一步</h2>
 <ul>

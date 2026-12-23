@@ -5,12 +5,12 @@
 <title>Render Data 与缓存 - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-9a2627f74c03.0bd3b7570d.js" as="script">
+<link rel="preload" href="/static/js/async/route-9a2627f74c03.50a44ce412.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -105,35 +105,6 @@
 <p>如果 HTML 随 locale 变化，response cache 与 CDN cache 都要按实际语言隔离。前端 I18n 会合并语言探测涉及的 Vary；cookie、应用自定义 <code>req.locale</code> 或未体现在 URL/探测配置中的显式语言覆盖会 bypass frontend freshness 并使用 private/no-store。详见<a href="/zh/frontend/i18n.html" class="rp-link">多语言</a>。</p>
 <p>路由响应缓存默认包含方法、规范化 URL 与所声明的 vary；不会自动加入业务用户、feature flag 或数据版本。可使用 <code>vary</code>、可信 <code>partitionKey</code> 或自定义 key，但自定义 key 会替换默认 URL 组合，须自行覆盖实际影响结果的入参。默认内部 key 格式和并发限制以<a href="/zh/guide/cache.html" class="rp-link">响应缓存指南</a>为准，不要从渲染 payload 猜出可删除的缓存 key。</p>
 <h2 class="rp-toc-include" id="区分三类缓存"><a href="#区分三类缓存" class="rp-header-anchor rp-link" aria-hidden="true">#</a>区分三类缓存</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>机制</th><th>开启入口</th><th>单位与范围</th><th>失效入口</th></tr></thead><tbody><tr><td>路由响应缓存</td><td><code>RouteOptions.cache</code></td><td><code>ttl</code> 为毫秒；由 key、vary、partition 与 condition 决定复用</td><td><code>app.cache</code> API，按标签或准确 key 操作</td></tr><tr><td>服务端 frontend freshness</td><td><code>RouteOptions.frontend.mode</code> 为 <code>static</code>/<code>revalidate</code></td><td><code>revalidate</code> 为秒；公开 GET/HEAD，已认证或有 session 时 bypass；键含路由、path/query、locale、buildId 与策略</td><td>服务端 <code>invalidateFrontendFreshness</code></td></tr><tr><td>浏览器导航缓存</td><td>生成的浏览器导航 runtime</td><td>按当前页面合同、URL、locale/身份等隔离；私有/no-store结果不进入共享缓存</td><td>浏览器 <code>revalidate()</code>，见<a href="/zh/frontend/data-flow.html" class="rp-link">数据流</a></td></tr></tbody></table></div>
 <p>不要为同一页面未经评估就叠加两套服务器缓存：其中一个失效并不代表另一个失效。<code>mode: &quot;static&quot;</code> 的构建期产物又独立于运行时存储：构建直接给页面 <code>{ params }</code>，不执行 handler；详见<a href="/zh/frontend/rendering-modes.html" class="rp-link">渲染模式</a>。</p>
 <p>服务端按 tag 失效 freshness 的片段如下，<code>projectRoot</code> 必须是实际 Vext 项目根目录，调用位置是业务写入成功后的服务端代码：</p>

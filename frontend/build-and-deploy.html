@@ -5,12 +5,12 @@
 <title>Build and Deploy - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-c51733f7a8eb.6f850af375.js" as="script">
+<link rel="preload" href="/static/js/async/route-c51733f7a8eb.74cd17a43d.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -75,35 +75,6 @@ closure. Upload validates the public manifest too, so an input deploy manifest c
 <h2 class="rp-toc-include" id="choose-a-delivery-shape"><a href="#choose-a-delivery-shape" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Choose a Delivery Shape</h2>
 <p>Successful build records bind the backend identity and profile to the frontend public manifest&#x27;s <code>buildId</code> and byte digest. Both public and render manifests must belong to the same recorded producer generation before the build location becomes ready. Generated deploy manifests carry that frontend <code>buildId</code>; uploads validate the generation and each asset&#x27;s bytes. A manually supplied manifest without <code>buildId</code> proves asset integrity only, not build identity.</p>
 <p>An explicit <code>frontend.outDir</code> or backend <code>--outdir</code> may select a separate output outside the service. Metadata uses canonical absolute references for external outputs and relative references for ordinary outputs. Source, other-service and runtime-state overlaps are rejected, and artifact filename case is preserved. Rebuild after moving an external output. Production dependencies must resolve from the actual output directory under Node&#x27;s rules; Vext does not embed the development machine&#x27;s dependency paths.</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Need</th><th>Default / configuration</th><th>What changes</th><th>Verify</th></tr></thead><tbody><tr><td>One Node service owns HTML and assets</td><td>No <code>assetBaseUrl</code></td><td><code>vext start</code> serves declared public files from the same origin</td><td>Load a page and a hashed asset from the application origin</td></tr><tr><td>A CDN owns immutable assets</td><td>Absolute <code>frontend.deploy.assetBaseUrl</code></td><td>Generated JS/CSS URLs point at the CDN; HTML and SSR remain on the Node runtime</td><td>Inspect generated HTML, then request the asset through the CDN URL</td></tr><tr><td>Incremental asset upload</td><td><code>frontend.deploy.upload.enabled: true</code></td><td><code>deploy-manifest.json</code> drives content-hash-aware upload</td><td>Run the dry run before the real upload</td></tr></tbody></table></div>
 <p>The default is intentionally the first row: a working full-stack service does
 not require a CDN or an upload adapter.</p>

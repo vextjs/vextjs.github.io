@@ -5,12 +5,12 @@
 <title>Test tools - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-530f44533fcd.99858800e9.js" as="script">
+<link rel="preload" href="/static/js/async/route-530f44533fcd.f06c9a83d2.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -99,71 +99,6 @@
 <span class="line"><span style="color:var(--shiki-token-function)">  devOverlay</span><span style="color:var(--shiki-token-keyword)">?:</span><span style="color:var(--shiki-foreground)"> (error</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> unknown</span><span style="color:var(--shiki-foreground)">) </span><span style="color:var(--shiki-token-keyword)">=&gt;</span><span style="color:var(--shiki-token-constant)"> string</span><span style="color:var(--shiki-foreground)">;</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">}</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <h3 class="rp-toc-include" id="field-description"><a href="#field-description" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Field description</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Field</th><th>Type</th><th>Default Value</th><th>Description</th></tr></thead><tbody><tr><td><code>config</code></td><td><code>VextConfigOverride</code></td><td><code>{}</code></td><td>Later-layer patch merged over framework and test defaults</td></tr><tr><td><code>plugins</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether to load <code>src/plugins/</code> (not loaded by default in the test environment)</td></tr><tr><td><code>setupPlugins</code></td><td><code>Function</code></td><td><code>undefined</code></td><td>Manually register plugins (replacing automatic scanning)</td></tr><tr><td><code>services</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Whether to load <code>src/services/</code></td></tr><tr><td><code>mockServices</code></td><td><code>Partial&lt;VextServices&gt;</code></td><td><code>undefined</code></td><td>Manually inject mock services</td></tr><tr><td><code>routes</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Whether to load <code>src/routes/</code></td></tr><tr><td><code>middlewares</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Whether to load <code>src/middlewares/</code></td></tr><tr><td><code>rootDir</code></td><td><code>string</code></td><td><code>process.cwd()</code></td><td>Project root directory (used to locate the <code>src/</code> subdirectory)</td></tr><tr><td><code>devOverlay</code></td><td><code>(error: unknown) =&gt; string</code></td><td><code>undefined</code></td><td>Optional HTML error renderer when the request accepts <code>text/html</code></td></tr></tbody></table></div>
 <hr/>
 <h3 class="rp-toc-include" id="config"><a href="#config" class="rp-header-anchor rp-link" aria-hidden="true">#</a><code>config</code></h3>
@@ -266,36 +201,6 @@ than a partial patch. This helper still does not start the built-in MonSQLize pl
 <span class="line"><span style="color:var(--shiki-foreground)">});</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p>This leaves <code>services</code> at its default <code>true</code>. Add <code>services: false</code> when only the mock should run, avoiding construction of the real Service first. A mock does not automatically implement missing business methods; it must satisfy the methods your routes use.</p>
 <p><strong>Merge Logic</strong>:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th style="text-align:center"><code>services</code></th><th style="text-align:center"><code>mockServices</code></th><th>behavior</th></tr></thead><tbody><tr><td style="text-align:center"><code>true</code></td><td style="text-align:center">Valid</td><td>Load the real service first, then use <code>mockServices</code> to overwrite the service with the same name</td></tr><tr><td style="text-align:center"><code>true</code></td><td style="text-align:center">No value</td><td>Only use real services</td></tr><tr><td style="text-align:center"><code>false</code></td><td style="text-align:center">has value</td><td>only use <code>mockServices</code></td></tr><tr><td style="text-align:center"><code>false</code></td><td style="text-align:center">No value</td><td>No automatic load/injection; a plugin can still explicitly provide a service</td></tr></tbody></table></div>
 <hr/>
 <h3 class="rp-toc-include" id="routes"><a href="#routes" class="rp-header-anchor rp-link" aria-hidden="true">#</a><code>routes</code></h3>
@@ -379,43 +284,6 @@ This option controls only the user-middleware directory. Built-in requestId, COR
 <span class="line"><span style="color:var(--shiki-token-function)">  head</span><span style="color:var(--shiki-foreground)">(path</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> string</span><span style="color:var(--shiki-foreground)">)</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-function)"> TestRequestBuilder</span><span style="color:var(--shiki-foreground)">;</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">}</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <h3 class="rp-toc-include" id="supported-http-methods"><a href="#supported-http-methods" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Supported HTTP methods</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr><td><code>request.get(path)</code></td><td>Send GET request</td></tr><tr><td><code>request.post(path)</code></td><td>Send POST request</td></tr><tr><td><code>request.put(path)</code></td><td>Send PUT request</td></tr><tr><td><code>request.patch(path)</code></td><td>Send PATCH request</td></tr><tr><td><code>request.delete(path)</code></td><td>Send DELETE request</td></tr><tr><td><code>request.options(path)</code></td><td>Send OPTIONS request</td></tr><tr><td><code>request.head(path)</code></td><td>Send HEAD request</td></tr></tbody></table></div>
 <p>Each method returns <code>TestRequestBuilder</code>, which supports chain configuration and execution of requests through <code>await</code>.</p>
 <div class="rp-callout rp-callout--note"><div class="rp-callout__title">HEAD responses</div><div class="rp-callout__content"><p>
@@ -598,31 +466,6 @@ This option controls only the user-middleware directory. Built-in requestId, COR
 <span class="line"><span style="color:var(--shiki-token-function)">expect</span><span style="color:var(--shiki-foreground)">(</span><span style="color:var(--shiki-token-constant)">res</span><span style="color:var(--shiki-token-function)">.headerValues</span><span style="color:var(--shiki-foreground)">(</span><span style="color:var(--shiki-token-string-expression)">&quot;set-cookie&quot;</span><span style="color:var(--shiki-foreground)">))</span><span style="color:var(--shiki-token-function)">.toEqual</span><span style="color:var(--shiki-foreground)">(</span><span style="color:var(--shiki-token-constant)">res</span><span style="color:var(--shiki-foreground)">.cookies);</span></span>
 <span class="line"><span style="color:var(--shiki-token-function)">expect</span><span style="color:var(--shiki-foreground)">(</span><span style="color:var(--shiki-token-constant)">res</span><span style="color:var(--shiki-token-function)">.header</span><span style="color:var(--shiki-foreground)">(</span><span style="color:var(--shiki-token-string-expression)">&quot;content-type&quot;</span><span style="color:var(--shiki-foreground)">))</span><span style="color:var(--shiki-token-function)">.toContain</span><span style="color:var(--shiki-foreground)">(</span><span style="color:var(--shiki-token-string-expression)">&quot;application/json&quot;</span><span style="color:var(--shiki-foreground)">);</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <h3 class="rp-toc-include" id="cookies--headername--headervaluesname"><a href="#cookies--headername--headervaluesname" class="rp-header-anchor rp-link" aria-hidden="true">#</a><code>cookies</code> / <code>header(name)</code> / <code>headerValues(name)</code></h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Member</th><th>Return</th><th>When missing</th></tr></thead><tbody><tr><td><code>cookies: string[]</code></td><td>All Set-Cookie values</td><td><code>[]</code></td></tr><tr><td><code>header(name): string | undefined</code></td><td>First value, case-insensitive</td><td><code>undefined</code></td></tr><tr><td><code>headerValues(name): string[]</code></td><td>All values, including single-valued header as array</td><td><code>[]</code></td></tr></tbody></table></div>
 <p>These helpers do not maintain a session automatically. To continue one, send the relevant Set-Cookie <code>name=value</code> pairs in a later Cookie request header and keep test sessions isolated.</p>
 <hr/>
@@ -696,51 +539,6 @@ This option controls only the user-middleware directory. Built-in requestId, COR
 <p><code>now</code> defaults to the current time and registers strictly future points. <code>tick(Date)</code> waits for handlers admitted at that point; repeated ticks do not duplicate execution. Missed periods are not replayed and same-job overlap is skipped. Retain a long first tick&#x27;s Promise while advancing another tick to test overlap. Handler failures are logged; use business assertions to verify outcomes.</p>
 <p><code>close()</code> stops triggers, requests cancellation and waits within the total app shutdown budget before dependency cleanup. The helper starts no real timers, but configured Redis is connected, validated and used. Redis test points must match the server&#x27;s current period. Ordinary <code>createTestApp()</code> does not schedule jobs. See the <a href="/guide/jobs.html#testing-and-acceptance" class="rp-link">Jobs example</a>.</p>
 <h2 class="rp-toc-include" id="usage-mode"><a href="#usage-mode" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Usage mode</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Goal</th><th>Configuration and assertions</th></tr></thead><tbody><tr><td>Real routes and Services</td><td>Keep relevant scanning and supply dependencies; this is not full production bootstrap</td></tr><tr><td>Mock Service</td><td>Set <code>services: false</code>, provide a mock matching the business interface, and assert arguments/results</td></tr><tr><td>Auth/middleware</td><td>Declare <code>config.middlewares</code> allowlist and route references; test valid, missing, and invalid credentials</td></tr><tr><td>Different adapters</td><td>Select an installed adapter with <code>config.adapter</code>; Koa also needs its router peer; see <a href="/guide/adapters.html" class="rp-link">Adapters</a></td></tr><tr><td>Custom plugin</td><td>Use <code>setupPlugins</code> with a contract-compliant object and close resources through <code>onClose</code>; a Map mock does not verify Redis integration</td></tr><tr><td>Business, validation, internal errors</td><td>Trigger each path explicitly and assert HTTP status, code, message, and errors; set <code>hideInternalErrors</code> and Accept explicitly</td></tr><tr><td><code>response.wrap</code></td><td>Create separate apps with wrap true and false; errors do not become success envelopes</td></tr><tr><td>Session/Cookie</td><td>Extract relevant Set-Cookie <code>name=value</code> and set Cookie explicitly on the next request; there is no automatic cookie jar</td></tr><tr><td>Logs, rate limiting, CSRF, security headers</td><td>Explicitly enable features disabled by test defaults, then test positive/negative requests and headers</td></tr></tbody></table></div>
 <p>Runnable CRUD, middleware, mock, and Service unit tests are in <a href="/guide/testing.html#practical-example" class="rp-link">Testing examples</a>. Adapter transport, SSE, WebSocket, uploads, socket disconnects, and real TLS need separate network verification.</p>
 <hr/>
@@ -753,51 +551,6 @@ This option controls only the user-middleware directory. Built-in requestId, COR
 <li>Use <a href="/guide/testing.html#4-complete-production-path-checks-with-the-real-cli" class="rp-link">real CLI verification</a> for production config, preload, DB, frontend, and build/start.</li>
 </ul>
 <h2 class="rp-toc-include" id="common-issues"><a href="#common-issues" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Common issues</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Symptom</th><th>What to check</th></tr></thead><tbody><tr><td>Route returns 404</td><td>Does <code>rootDir/src/routes</code> exist, is scanning disabled, is the file prefix duplicated? This helper adds no health route.</td></tr><tr><td>Unknown file extension <code>.ts</code></td><td>Native TS route import prerequisites; Service compilation does not imply route compilation.</td></tr><tr><td><code>VEXT_OWNER_BUSY</code></td><td>Concurrent loads of the same or parent/child <code>rootDir</code>; serialize or isolate fixtures.</td></tr><tr><td>Real dependency connects before mock</td><td><code>services</code> is still true by default, so real services load before the mock override.</td></tr><tr><td>DB or project config does not apply</td><td>The helper does not load project config/providers/built-in DB; supply dependencies explicitly or use the real CLI.</td></tr><tr><td>Query argument disappeared</td><td>Repeated <code>query()</code> replaces; provide one complete object.</td></tr><tr><td>Text body is not undefined</td><td>Non-JSON or parse failure keeps text; HEAD/204 gives an empty string.</td></tr><tr><td>Test hangs</td><td>Await/close, response completion, and external resources; the builder has no separate network-request timeout.</td></tr><tr><td>In-memory request passes, production fails</td><td>Real port/proxy/upload/long connection/config/frontend are outside this result&#x27;s scope.</td></tr></tbody></table></div>
 <hr/>
 <h2 class="rp-toc-include" id="type-import"><a href="#type-import" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Type import</h2>

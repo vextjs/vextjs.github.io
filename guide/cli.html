@@ -5,12 +5,12 @@
 <title>CLI commands - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-46a8d82334bf.33ae75b65f.js" as="script">
+<link rel="preload" href="/static/js/async/route-46a8d82334bf.726c9c3ebb.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -47,71 +47,6 @@
 <span class="line"><span style="color:var(--shiki-token-function)">npm</span><span style="color:var(--shiki-token-string)"> start</span><span style="color:var(--shiki-token-comment)">      # → vext start</span></span>
 <span class="line"><span style="color:var(--shiki-token-function)">npm</span><span style="color:var(--shiki-token-string)"> run</span><span style="color:var(--shiki-token-string)"> build</span><span style="color:var(--shiki-token-comment)">  # → vext build</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <h2 class="rp-toc-include" id="command-overview"><a href="#command-overview" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Command overview</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Command</th><th>Purpose</th><th>Long-running process or file writes</th></tr></thead><tbody><tr><td><code>vext create &lt;name&gt;</code></td><td>Create a project</td><td>Writes project files and installs dependencies by default</td></tr><tr><td><code>vext dev</code></td><td>Develop and reload</td><td>Starts a service and creates development outputs</td></tr><tr><td><code>vext build</code></td><td>Build production artifacts</td><td>Writes declarations, manifests, and build outputs</td></tr><tr><td><code>vext start</code></td><td>Start production</td><td>Starts an application or Cluster</td></tr><tr><td><code>vext stop</code></td><td>Stop Cluster</td><td>Signals the process recorded in a PID file</td></tr><tr><td><code>vext reload</code></td><td>Request rolling Cluster replacement</td><td>Signals a process; unsupported on Windows</td></tr><tr><td><code>vext status</code></td><td>Query Cluster PID and health endpoint</td><td>Reads PID information and makes HTTP requests</td></tr><tr><td><code>vext typegen</code></td><td>Generate types and diagnose dependencies (experimental)</td><td>Writes outputs by default; <code>--check</code> is read-only</td></tr><tr><td><code>vext doctor routes / all</code></td><td>Static diagnostics (experimental)</td><td>Read-only by default; writes require explicit options</td></tr><tr><td><code>vext deploy assets</code></td><td>Upload frontend assets</td><td>Uploads by default; <code>--dry-run</code> only produces a plan</td></tr><tr><td><code>vext mcp</code> / <code>sync</code> / <code>skill</code></td><td>MCP server, host sync, Skill export</td><td>stdio server stays running; sync and skill write can write files</td></tr></tbody></table></div>
 <h2 class="rp-toc-include" id="from-project-creation-to-production-startup"><a href="#from-project-creation-to-production-startup" class="rp-header-anchor rp-link" aria-hidden="true">#</a>From project creation to production startup</h2>
 <p>Choose a directory that does not exist yet. This TypeScript API-only example verifies the CLI lifecycle first:</p>
@@ -131,51 +66,6 @@
 <h3 class="rp-toc-include" id="usage"><a href="#usage" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Usage</h3>
 <div class="rp-codeblock language-bash"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="bash"><code><span class="line"><span style="color:var(--shiki-token-function)">npx</span><span style="color:var(--shiki-token-string)"> vextjs</span><span style="color:var(--shiki-token-string)"> create</span><span style="color:var(--shiki-token-keyword)"> &lt;</span><span style="color:var(--shiki-token-string)">project-nam</span><span style="color:var(--shiki-foreground)">e</span><span style="color:var(--shiki-token-keyword)">&gt;</span><span style="color:var(--shiki-foreground)"> [options]</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <h3 class="rp-toc-include" id="options"><a href="#options" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Options</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Options</th><th>Description</th><th>Default</th></tr></thead><tbody><tr><td><code>--template &lt;name&gt;</code></td><td>Project template (<code>fullstack-react</code> / <code>api</code>)</td><td><code>fullstack-react</code></td></tr><tr><td><code>--frontend &lt;name&gt;</code></td><td>Frontend target (<code>react</code> / <code>none</code>)</td><td>Depends on template: React for full-stack, none for API</td></tr><tr><td><code>--adapter &lt;name&gt;</code></td><td>Specify Adapter (native/hono/fastify/express/koa)</td><td><code>native</code></td></tr><tr><td><code>--js</code></td><td>Create a JavaScript project (not TypeScript)</td><td><code>false</code></td></tr><tr><td><code>--skip-install</code></td><td>Skip <code>npm install</code></td><td><code>false</code></td></tr><tr><td><code>--force</code></td><td>Skip confirmation, delete a nonempty target directory, then recreate it</td><td><code>false</code></td></tr><tr><td><code>-h, --help</code></td><td>Show help</td><td>—</td></tr></tbody></table></div>
 <h3 class="rp-toc-include" id="example"><a href="#example" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Example</h3>
 <div class="rp-codeblock language-bash"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="bash"><code><span class="line"><span style="color:var(--shiki-token-comment)"># Create TypeScript full-stack project (default Native Adapter)</span></span>
@@ -225,58 +115,12 @@
 <span class="line"><span>└── .gitignore</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <h4 class="rp-toc-include" id="type-directory-boundaries"><a href="#type-directory-boundaries" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Type directory boundaries</h4>
 <p>The tree above is the default <strong>TypeScript full-stack</strong> starter. Its <code>src/types/**</code> folders have separate owners:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Location</th><th>Owner</th><th>Use it for</th></tr></thead><tbody><tr><td><code>src/types/generated/**</code></td><td>Vext tooling</td><td>Declarations refreshed by <code>vext typegen</code>; do not hand-edit generated files.</td></tr><tr><td><code>src/types/shared/**</code></td><td>Your application</td><td>Serializable data contracts shared by server code and the UI, such as <code>GreetingDto</code>.</td></tr><tr><td><code>src/types/frontend/**</code></td><td>Your application</td><td>Page and render contracts consumed by the route that renders a page and by <code>src/frontend/**</code>, such as <code>HomePageProps</code>. Keep server-only implementation details out of this boundary.</td></tr></tbody></table></div>
 <p>In TypeScript projects, <code>vext typegen</code> writes only
 <code>src/types/generated/**</code>; it does not replace application-owned files in
 <code>shared/**</code> or <code>frontend/**</code>. JavaScript create/dev/typegen flows do not create
 that public TypeScript tree; their tooling declarations remain under
 <code>.vext/types</code>.</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Starter</th><th>Initial <code>src/types/**</code> layout</th></tr></thead><tbody><tr><td>TypeScript full-stack (default)</td><td><code>generated/**</code>, <code>shared/**</code>, and <code>frontend/**</code></td></tr><tr><td>TypeScript API-only (<code>--template api --frontend none</code>)</td><td><code>generated/**</code> only</td></tr><tr><td>JavaScript starter</td><td>No <code>src/types</code> directory is created</td></tr></tbody></table></div>
 <p>The scaffold does not reserve <code>src/types/server/**</code>. Keep a type that is private to one route or service next to that server owner; create <code>src/types/server/services/**</code> only when your application has a real shared backend service boundary. Runtime enum/constant values belong owner-near or under <code>src/constants/services/**</code>, not under <code>src/types/**</code>; see <a href="/guide/project-structure.html" class="rp-link">Project structure</a>.</p>
 <p>The starter deliberately does not create root or directory-level placeholder <code>README.md</code> files. Generated user source is English-first in both TypeScript and JavaScript, for full-stack and API-only templates; files under explicit locale directories are the only language-content exception. Conventional directories such as <code>src/middlewares/</code>, <code>src/plugins/</code>, <code>src/locales/</code>, and the canonical <code>src/preload/</code> remain supported and are created when you add real source files. The legacy project-root <code>preload/</code> directory is not scaffolded.</p>
@@ -292,91 +136,6 @@ that public TypeScript tree; their tooling declarations remain under
 <div class="rp-codeblock language-bash"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="bash"><code><span class="line"><span style="color:var(--shiki-token-function)">vext</span><span style="color:var(--shiki-token-string)"> dev</span><span style="color:var(--shiki-foreground)"> [options]</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p><code>vext dev</code> does not support positional arguments. Value options such as <code>--root</code>, <code>--port</code>, <code>--host</code>, <code>--config</code>, <code>--poll-interval</code>, <code>--debounce</code>, <code>--startup-profile-json</code>, and <code>--port-conflict</code> must be followed by a non-option value; numeric options require complete integers, so prefixes such as <code>3000x</code> and <code>50x</code> fail.</p>
 <h3 class="rp-toc-include" id="options-1"><a href="#options-1" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Options</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Options</th><th>Description</th><th>Default</th></tr></thead><tbody><tr><td><code>--root &lt;path&gt;</code></td><td>Specify the project root directory</td><td>Current directory</td></tr><tr><td><code>--config &lt;name&gt;</code></td><td>Select the development config profile</td><td><code>development</code></td></tr><tr><td><code>--port &lt;number&gt;</code></td><td>Specify port</td><td>Value in configuration file</td></tr><tr><td><code>--host &lt;address&gt;</code></td><td>Specify the listening address</td><td>Value in the configuration file</td></tr><tr><td><code>--debounce &lt;ms&gt;</code></td><td>Debounce interval (milliseconds, 0 = disable)</td><td><code>0</code></td></tr><tr><td><code>--poll</code></td><td>Force polling mode (Docker/NFS environment)</td><td><code>false</code></td></tr><tr><td><code>--poll-interval &lt;ms&gt;</code></td><td>Polling interval (milliseconds, only valid when <code>--poll</code> is used)</td><td><code>1000</code></td></tr><tr><td><code>--no-hot</code></td><td>Disable Soft Reload, all changes go to Cold Restart</td><td>—</td></tr><tr><td><code>--strict-preflight</code></td><td>Make TypeScript semantic diagnostics re-block startup/reloading</td><td>—</td></tr><tr><td><code>--port-conflict &lt;strategy&gt;</code></td><td>Port conflict strategy (<code>error/prompt/kill/next</code>)</td><td><code>error</code></td></tr><tr><td><code>--verbose-lifecycle</code></td><td>Output detailed lifecycle logs and complete watcher change list</td><td>—</td></tr><tr><td><code>--startup-profile</code></td><td>Output startup phase summary and detailed time consumption</td><td>—</td></tr><tr><td><code>--startup-profile-json &lt;p&gt;</code></td><td>Write startup phase time to JSON file</td><td>—</td></tr><tr><td><code>--clear</code></td><td>Clear the console after each reload</td><td>—</td></tr><tr><td><code>-h, --help</code></td><td>Show help</td><td>—</td></tr></tbody></table></div>
 <h4 class="rp-toc-include" id="port-conflict-policy"><a href="#port-conflict-policy" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Port conflict policy</h4>
 <ul>
@@ -421,36 +180,6 @@ that public TypeScript tree; their tooling declarations remain under
 <span class="line"><span style="color:var(--shiki-token-function)">vext</span><span style="color:var(--shiki-token-string)"> dev</span><span style="color:var(--shiki-token-string)"> --startup-profile-json</span><span style="color:var(--shiki-token-string)"> .vext/inspect/startup-profile.json</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <h3 class="rp-toc-include" id="hot-reload-strategy"><a href="#hot-reload-strategy" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Hot reload strategy</h3>
 <p><code>vext dev</code> selects a path from the change and its dependencies. This is an overview; duration and state retention depend on the actual change and have no fixed millisecond guarantee:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Path</th><th>Typical changes</th><th>Behavior</th></tr></thead><tbody><tr><td>Backend Soft Reload</td><td>routes, services, middlewares, models, or other backend sources</td><td>Compile the candidate and update affected services/models and handlers; a failure may retain the old generation or require a cold restart</td></tr><tr><td>Locale update</td><td>Backend locale files</td><td>Load and validate the dictionary, then replace the application&#x27;s translation runtime</td></tr><tr><td>Cold Restart</td><td>config, plugins, preload, package/lockfile, tsconfig, and other startup inputs</td><td>Restart the worker; ports and connections are recreated</td></tr><tr><td>Frontend update</td><td>frontend sources and public assets</td><td>Rebuild the frontend; suitable React modules can Fast Refresh, while other changes may reload the page</td></tr></tbody></table></div>
 <p>See the <a href="/guide/hot-reload.html" class="rp-link">Hot Reload</a> chapter for details.</p>
 <p><code>--no-hot</code> changes backend soft reloads to cold restarts; frontend-only client changes still follow the frontend path. A worker that has exited must restart. Custom directories, dependency spread, <code>--no-hot</code>, and configured cold/ignore patterns can change classification; use the actual terminal result. Updating a frontend page does not necessarily refresh server request data; see <a href="/frontend/dev-workflow.html" class="rp-link">Frontend development workflow</a>.</p>
@@ -467,71 +196,6 @@ that public TypeScript tree; their tooling declarations remain under
 <h3 class="rp-toc-include" id="usage-2"><a href="#usage-2" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Usage</h3>
 <div class="rp-codeblock language-bash"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="bash"><code><span class="line"><span style="color:var(--shiki-token-function)">vext</span><span style="color:var(--shiki-token-string)"> build</span><span style="color:var(--shiki-foreground)"> [options]</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <h3 class="rp-toc-include" id="options-2"><a href="#options-2" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Options</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Options</th><th>Description</th><th>Default</th></tr></thead><tbody><tr><td><code>--outdir &lt;path&gt;</code></td><td>Output directory</td><td>Environment, successful record, then <code>dist</code></td></tr><tr><td><code>--config &lt;name&gt;</code></td><td>Load <code>src/config/&lt;name&gt;</code> for build-time configuration</td><td><code>production</code></td></tr><tr><td><code>--clean</code></td><td>Remove owned stale outputs after successful candidate compilation</td><td><code>false</code></td></tr><tr><td><code>--sourcemap</code></td><td>Generate source map</td><td><code>true</code></td></tr><tr><td><code>--no-sourcemap</code></td><td>Disable source map</td><td>—</td></tr><tr><td><code>--minify</code></td><td>Compress output code (enabled by default; retained for compatibility)</td><td><code>true</code></td></tr><tr><td><code>--no-minify</code></td><td>Disable output compression</td><td>—</td></tr><tr><td><code>--typecheck</code></td><td>Execute <code>tsc --noEmit</code> after refreshing generated / manifest</td><td><code>false</code></td></tr><tr><td><code>--upload-assets</code></td><td>Upload frontend static assets after the frontend build</td><td><code>false</code></td></tr><tr><td><code>--deploy-dry-run</code></td><td>Print the frontend upload plan without writing assets</td><td><code>false</code></td></tr><tr><td><code>-h, --help</code></td><td>Show help</td><td>—</td></tr></tbody></table></div>
 <p>The CLI flag remains opt-in for an existing project. New TypeScript starters set their generated <code>package.json</code> build script to <code>vext build --typecheck</code>, so <code>npm run build</code> includes semantic checking by default. JavaScript full-stack starters use <code>vext build</code>; JavaScript API-only starters do not generate a build script and can start from source.</p>
 <p><code>--deploy-dry-run</code> requires <code>--upload-assets</code> and only simulates the upload stage. The build still writes local artifacts.</p>
@@ -585,62 +249,7 @@ that public TypeScript tree; their tooling declarations remain under
 <li><strong><code>vext dev</code></strong>: Load <code>.ts</code> files directly from <code>src/</code>, compile on-the-fly through esbuild, support hot reloading</li>
 <li><strong><code>vext build</code></strong>: compile a TypeScript backend to the selected output; keep a JavaScript backend in source mode; build the frontend according to its configuration
 :::</li>
-</ul><h2 class="rp-toc-include" id="vext-start--start-production-mode"><a href="#vext-start--start-production-mode" class="rp-header-anchor rp-link" aria-hidden="true">#</a><code>vext start</code> — Start production mode</h2><p>Start in production mode. TypeScript requires <code>vext build</code>; start loads the selected output and rejects invalid artifacts. Without <code>--config</code>, <code>VEXT_CONFIG</code>, or a legacy NODE_ENV profile, start uses the recorded build profile, falling back to production for legacy output.</p><p>A valid compiled deployment may omit <code>src/</code>: carry package.json, runtime dependencies, the output directory, and <code>.vext/build-location.json</code>, or select output with <code>--outdir</code>. Keep <code>.vext-build.json</code> inside the output. Plain JavaScript source mode, development, and rebuilding still require source files.</p><p><code>.vext/freshness/</code> contains local ownership and recovery state bound to the project&#x27;s real path. It is not a portable deployment manifest. When deploying elsewhere, copy the successful artifacts listed above instead of the entire <code>.vext/</code> directory. Recover any pending transaction and complete a successful build before assembling a deployment package.</p><h3 class="rp-toc-include" id="usage-3"><a href="#usage-3" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Usage</h3><div class="rp-codeblock language-bash"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="bash"><code><span class="line"><span style="color:var(--shiki-token-function)">vext</span><span style="color:var(--shiki-token-string)"> start</span><span style="color:var(--shiki-foreground)"> [options]</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div><p><code>vext start</code> does not support positional arguments. Value options such as <code>--port</code>, <code>--host</code>, <code>--config</code>, <code>--port-conflict</code>, and <code>--startup-profile-json</code> must be followed by a non-option value.</p><h3 class="rp-toc-include" id="options-3"><a href="#options-3" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Options</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Options</th><th>Description</th><th>Default</th></tr></thead><tbody><tr><td><code>--port &lt;number&gt;</code></td><td>Specify port</td><td>Value in configuration file</td></tr><tr><td><code>--outdir &lt;path&gt;</code></td><td>Select compiled output</td><td>Environment, successful record, dist</td></tr><tr><td><code>--host &lt;address&gt;</code></td><td>Specify the listening address</td><td>Value in the configuration file</td></tr><tr><td><code>--config &lt;name&gt;</code></td><td>Select a config profile, loaded from the output config directory in compiled mode</td><td>See profile selection below</td></tr><tr><td><code>--port-conflict &lt;strategy&gt;</code></td><td>Port conflict strategy (<code>error/prompt/kill/next</code>)</td><td><code>error</code></td></tr><tr><td><code>--startup-profile</code></td><td>Output summary and detailed time consumption of production startup phase</td><td>—</td></tr><tr><td><code>--startup-profile-json &lt;p&gt;</code></td><td>Write the production startup phase time to a JSON file</td><td>—</td></tr><tr><td><code>--verbose-lifecycle</code></td><td>Output detailed lifecycle logs</td><td>—</td></tr><tr><td><code>-h, --help</code></td><td>Show help</td><td>—</td></tr></tbody></table></div><h3 class="rp-toc-include" id="example-3"><a href="#example-3" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Example</h3><div class="rp-codeblock language-bash"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="bash"><code><span class="line"><span style="color:var(--shiki-token-comment)"># Build first, then start</span></span>
+</ul><h2 class="rp-toc-include" id="vext-start--start-production-mode"><a href="#vext-start--start-production-mode" class="rp-header-anchor rp-link" aria-hidden="true">#</a><code>vext start</code> — Start production mode</h2><p>Start in production mode. TypeScript requires <code>vext build</code>; start loads the selected output and rejects invalid artifacts. Without <code>--config</code>, <code>VEXT_CONFIG</code>, or a legacy NODE_ENV profile, start uses the recorded build profile, falling back to production for legacy output.</p><p>A valid compiled deployment may omit <code>src/</code>: carry package.json, runtime dependencies, the output directory, and <code>.vext/build-location.json</code>, or select output with <code>--outdir</code>. Keep <code>.vext-build.json</code> inside the output. Plain JavaScript source mode, development, and rebuilding still require source files.</p><p><code>.vext/freshness/</code> contains local ownership and recovery state bound to the project&#x27;s real path. It is not a portable deployment manifest. When deploying elsewhere, copy the successful artifacts listed above instead of the entire <code>.vext/</code> directory. Recover any pending transaction and complete a successful build before assembling a deployment package.</p><h3 class="rp-toc-include" id="usage-3"><a href="#usage-3" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Usage</h3><div class="rp-codeblock language-bash"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="bash"><code><span class="line"><span style="color:var(--shiki-token-function)">vext</span><span style="color:var(--shiki-token-string)"> start</span><span style="color:var(--shiki-foreground)"> [options]</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div><p><code>vext start</code> does not support positional arguments. Value options such as <code>--port</code>, <code>--host</code>, <code>--config</code>, <code>--port-conflict</code>, and <code>--startup-profile-json</code> must be followed by a non-option value.</p><h3 class="rp-toc-include" id="options-3"><a href="#options-3" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Options</h3><div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Options</th><th>Description</th><th>Default</th></tr></thead><tbody><tr><td><code>--port &lt;number&gt;</code></td><td>Specify port</td><td>Value in configuration file</td></tr><tr><td><code>--outdir &lt;path&gt;</code></td><td>Select compiled output</td><td>Environment, successful record, dist</td></tr><tr><td><code>--host &lt;address&gt;</code></td><td>Specify the listening address</td><td>Value in the configuration file</td></tr><tr><td><code>--config &lt;name&gt;</code></td><td>Select a config profile, loaded from the output config directory in compiled mode</td><td>See profile selection below</td></tr><tr><td><code>--port-conflict &lt;strategy&gt;</code></td><td>Port conflict strategy (<code>error/prompt/kill/next</code>)</td><td><code>error</code></td></tr><tr><td><code>--startup-profile</code></td><td>Output summary and detailed time consumption of production startup phase</td><td>—</td></tr><tr><td><code>--startup-profile-json &lt;p&gt;</code></td><td>Write the production startup phase time to a JSON file</td><td>—</td></tr><tr><td><code>--verbose-lifecycle</code></td><td>Output detailed lifecycle logs</td><td>—</td></tr><tr><td><code>-h, --help</code></td><td>Show help</td><td>—</td></tr></tbody></table></div><h3 class="rp-toc-include" id="example-3"><a href="#example-3" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Example</h3><div class="rp-codeblock language-bash"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="bash"><code><span class="line"><span style="color:var(--shiki-token-comment)"># Build first, then start</span></span>
 <span class="line"><span style="color:var(--shiki-token-function)">vext</span><span style="color:var(--shiki-token-string)"> build</span></span>
 <span class="line"><span style="color:var(--shiki-token-function)">vext</span><span style="color:var(--shiki-token-string)"> start</span></span>
 <span class="line"></span>
@@ -679,7 +288,7 @@ that public TypeScript tree; their tooling declarations remain under
 <li>External backend output includes the owned <code>.vext-dependencies.cjs</code> helper. Project preload entries establish the dependency scope before loading compiled payloads from <code>.vext-preload/</code>. Deploy the complete output directory together with the service&#x27;s <code>package.json</code> and runtime dependencies, preserving their relative locations; source files may be omitted. Do not move individual helper files or combine multiple services in one output directory.</li>
 <li>If the files in <code>src/preload/</code> change under <code>vext dev</code>, cold restart will be triggered.</li>
 <li>Project-root <code>preload/</code> is a temporary compatibility fallback that emits a migration warning. Do not place supported preload files in both directories: Vext fails fast rather than running scripts twice.</li>
-</ul><p>See <a href="/guide/preload.html" class="rp-link">Preload</a> for details.</p><h3 class="rp-toc-include" id="configuring-provider-during-startup"><a href="#configuring-provider-during-startup" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Configuring Provider during startup</h3><p>If <code>src/config/bootstrap.ts</code> exists, <code>vext start</code> and <code>vext dev</code> run its bootstrap config providers before config validation and freezing, then merge their patches. Precedence is <code>default &lt; config profile &lt; local (development only) &lt; provider &lt; CLI</code>. Compiled start reads config from the selected output; see <a href="/guide/configuration.html" class="rp-link">Configuration</a> for JSON/JS entry formats and loading conditions.</p><p>In Cluster mode, the Master will pass the current round of provider patches to the Worker for reuse, preventing the Master/Worker from seeing different remote configurations in the same startup cycle.</p><h3 class="rp-toc-include" id="packagejson-script-2"><a href="#packagejson-script-2" class="rp-header-anchor rp-link" aria-hidden="true">#</a>package.json script</h3><div class="rp-codeblock language-json"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="json"><code><span class="line"><span style="color:var(--shiki-foreground)">{</span></span>
+</ul><p>See <a href="/guide/preload.html" class="rp-link">Preload</a> for details.</p><h3 class="rp-toc-include" id="configuring-provider-during-startup"><a href="#configuring-provider-during-startup" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Configuring Provider during startup</h3><p>If <code>src/config/bootstrap.ts</code> exists, <code>vext start</code> and <code>vext dev</code> run its bootstrap config providers before config validation and freezing, then merge their patches. Precedence is <code>default &lt; config profile &lt; local (development only) &lt; provider &lt; CLI</code>. Compiled start reads config from the selected output; see <a href="/guide/configuration.html" class="rp-link">Configuration</a> for JSON/JS entry formats and loading conditions.</p><p>Each production start evaluates providers once. A required provider error or invalid configuration stops startup before port conflict handling. In Cluster mode, the Master passes the resulting patch to its Workers. See <a href="/guide/cluster.html" class="rp-link">Cluster</a> for the Worker lifecycle.</p><h3 class="rp-toc-include" id="packagejson-script-2"><a href="#packagejson-script-2" class="rp-header-anchor rp-link" aria-hidden="true">#</a>package.json script</h3><div class="rp-codeblock language-json"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="json"><code><span class="line"><span style="color:var(--shiki-foreground)">{</span></span>
 <span class="line"><span style="color:var(--shiki-token-keyword)">  &quot;scripts&quot;</span><span style="color:var(--shiki-token-punctuation)">:</span><span style="color:var(--shiki-foreground)"> {</span></span>
 <span class="line"><span style="color:var(--shiki-token-keyword)">    &quot;build&quot;</span><span style="color:var(--shiki-token-punctuation)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;vext build --typecheck&quot;</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
 <span class="line"><span style="color:var(--shiki-token-keyword)">    &quot;start&quot;</span><span style="color:var(--shiki-token-punctuation)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;vext start&quot;</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
@@ -699,26 +308,6 @@ Pass <code>--config</code> at most once per command. <code>start</code>, <code>d
 <div class="rp-codeblock language-bash"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="bash"><code><span class="line"><span style="color:var(--shiki-token-function)">vext</span><span style="color:var(--shiki-token-string)"> stop</span><span style="color:var(--shiki-foreground)"> [options]</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p><code>vext stop</code> does not support positional arguments. <code>--pid-file</code> must be followed by a non-option path value.</p>
 <h3 class="rp-toc-include" id="options-4"><a href="#options-4" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Options</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Options</th><th>Description</th><th>Default</th></tr></thead><tbody><tr><td><code>--pid-file &lt;path&gt;</code></td><td>PID file path</td><td><code>.vext.pid</code></td></tr><tr><td><code>-h, --help</code></td><td>Show help</td><td>—</td></tr></tbody></table></div>
 <h3 class="rp-toc-include" id="example-4"><a href="#example-4" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Example</h3>
 <div class="rp-codeblock language-bash"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="bash"><code><span class="line"><span style="color:var(--shiki-token-comment)"># graceful stop</span></span>
@@ -734,26 +323,6 @@ Pass <code>--config</code> at most once per command. <code>start</code>, <code>d
 <div class="rp-codeblock language-bash"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="bash"><code><span class="line"><span style="color:var(--shiki-token-function)">vext</span><span style="color:var(--shiki-token-string)"> reload</span><span style="color:var(--shiki-foreground)"> [options]</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p><code>vext reload</code> does not support positional arguments. <code>--pid-file</code> must be followed by a non-option path value.</p>
 <h3 class="rp-toc-include" id="options-5"><a href="#options-5" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Options</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Options</th><th>Description</th><th>Default</th></tr></thead><tbody><tr><td><code>--pid-file &lt;path&gt;</code></td><td>PID file path</td><td><code>.vext.pid</code></td></tr><tr><td><code>-h, --help</code></td><td>Show help</td><td>—</td></tr></tbody></table></div>
 <h3 class="rp-toc-include" id="example-5"><a href="#example-5" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Example</h3>
 <div class="rp-codeblock language-bash"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="bash"><code><span class="line"><span style="color:var(--shiki-token-comment)"># Rolling restart after deploying new version</span></span>
@@ -775,36 +344,6 @@ Confirm a successful build before requesting reload, then inspect Master logs an
 <div class="rp-codeblock language-bash"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="bash"><code><span class="line"><span style="color:var(--shiki-token-function)">vext</span><span style="color:var(--shiki-token-string)"> status</span><span style="color:var(--shiki-foreground)"> [options]</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p><code>vext status</code> does not support positional arguments. Value options such as <code>--pid-file</code>, <code>--port</code>, and <code>--host</code> must be followed by a non-option value.</p>
 <h3 class="rp-toc-include" id="options-6"><a href="#options-6" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Options</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Options</th><th>Description</th><th>Default</th></tr></thead><tbody><tr><td><code>--pid-file &lt;path&gt;</code></td><td>PID file path</td><td><code>.vext.pid</code></td></tr><tr><td><code>--port &lt;number&gt;</code></td><td>Health probe port</td><td><code>3000</code></td></tr><tr><td><code>--host &lt;address&gt;</code></td><td>Health probe host</td><td><code>127.0.0.1</code></td></tr><tr><td><code>-h, --help</code></td><td>Show help</td><td>—</td></tr></tbody></table></div>
 <h3 class="rp-toc-include" id="example-6"><a href="#example-6" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Example</h3>
 <div class="rp-codeblock language-bash"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="bash"><code><span class="line"><span style="color:var(--shiki-token-function)">vext</span><span style="color:var(--shiki-token-string)"> status</span></span>
@@ -821,66 +360,6 @@ Confirm a successful build before requesting reload, then inspect Master logs an
 <div class="rp-codeblock language-bash"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="bash"><code><span class="line"><span style="color:var(--shiki-token-function)">vext</span><span style="color:var(--shiki-token-string)"> deploy</span><span style="color:var(--shiki-token-string)"> assets</span><span style="color:var(--shiki-foreground)"> [options]</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p><code>vext deploy assets</code> does not support positional arguments. Value options such as <code>--manifest</code>, <code>--adapter</code>, <code>--target-dir</code>, <code>--prefix</code>, and <code>--state-file</code> must be followed by a non-option value, for example <code>--manifest dist/client/deploy-manifest.json</code>; <code>--manifest --dry-run</code> fails as a missing-value error.</p>
 <h3 class="rp-toc-include" id="options-7"><a href="#options-7" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Options</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Options</th><th>Description</th><th>Default</th></tr></thead><tbody><tr><td><code>--outdir &lt;path&gt;</code></td><td>Select backend build output</td><td>Successful build record, else <code>dist</code></td></tr><tr><td><code>--config &lt;name&gt;</code></td><td>Select the deploy profile</td><td>Successful build profile</td></tr><tr><td><code>--manifest &lt;path&gt;</code></td><td>Deploy manifest path</td><td>Resolved <code>frontend.outDir/deploy-manifest.json</code></td></tr><tr><td><code>--adapter &lt;name&gt;</code></td><td>Upload adapter, such as <code>filesystem</code> or <code>mock</code></td><td>Config value</td></tr><tr><td><code>--target-dir &lt;path&gt;</code></td><td>Filesystem adapter target directory</td><td>Config value</td></tr><tr><td><code>--prefix &lt;path&gt;</code></td><td>Upload key prefix</td><td>Config value</td></tr><tr><td><code>--state-file &lt;path&gt;</code></td><td>Incremental upload state file</td><td>Config value</td></tr><tr><td><code>--dry-run</code></td><td>Print the upload plan without writing assets</td><td><code>false</code></td></tr><tr><td><code>--json</code></td><td>Output JSON results or errors with asset status</td><td><code>false</code></td></tr><tr><td><code>-h, --help</code></td><td>Show help</td><td>—</td></tr></tbody></table></div>
 <h3 class="rp-toc-include" id="example-7"><a href="#example-7" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Example</h3>
 <div class="rp-codeblock language-bash"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="bash"><code><span class="line"><span style="color:var(--shiki-token-comment)"># Use the upload target from configuration</span></span>
@@ -898,61 +377,6 @@ Confirm a successful build before requesting reload, then inspect Master logs an
 <div class="rp-codeblock language-bash"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="bash"><code><span class="line"><span style="color:var(--shiki-token-function)">vext</span><span style="color:var(--shiki-token-string)"> typegen</span><span style="color:var(--shiki-foreground)"> [options]</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p><code>vext typegen</code> does not accept positional arguments. Unknown arguments fail fast with an actionable diagnostic. Value options such as <code>--root</code> / <code>-C</code> require a non-option value; <code>--root --json</code> is rejected instead of treating <code>--json</code> as a path.</p>
 <h3 class="rp-toc-include" id="options-8"><a href="#options-8" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Options</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Options</th><th>Description</th><th>Default</th></tr></thead><tbody><tr><td><code>--services</code></td><td>Generate only <code>services.generated.d.ts</code></td><td><code>false</code></td></tr><tr><td><code>--app-extensions</code></td><td>Generate only <code>app-extensions.generated.d.ts</code></td><td><code>false</code></td></tr><tr><td><code>--check</code></td><td>Only verify generated results, do not write files</td><td><code>false</code></td></tr><tr><td><code>--json</code></td><td>Output machine-readable JSON</td><td><code>false</code></td></tr><tr><td><code>--write-manifest</code></td><td>Write <code>.vext/manifest/services.json</code></td><td><code>false</code></td></tr><tr><td><code>--root &lt;path&gt;</code></td><td>Specify the project root directory</td><td>Current directory</td></tr><tr><td><code>-C &lt;path&gt;</code></td><td><code>--root</code> alias</td><td>—</td></tr><tr><td><code>--verbose</code></td><td>Reserved for subsequent detailed logging</td><td><code>false</code></td></tr><tr><td><code>-h, --help</code></td><td>Show help</td><td>—</td></tr></tbody></table></div>
 <h3 class="rp-toc-include" id="products"><a href="#products" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Products</h3>
 <div class="rp-codeblock language-text"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="text"><code><span class="line"><span>.vext/types/services.generated.d.ts</span></span>
@@ -992,97 +416,10 @@ for their roles and template-specific availability.</p>
 <div class="rp-codeblock language-bash"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="bash"><code><span class="line"><span style="color:var(--shiki-token-function)">vext</span><span style="color:var(--shiki-token-string)"> doctor</span><span style="color:var(--shiki-token-keyword)"> &lt;</span><span style="color:var(--shiki-token-string)">targe</span><span style="color:var(--shiki-foreground)">t</span><span style="color:var(--shiki-token-keyword)">&gt;</span><span style="color:var(--shiki-foreground)"> [options]</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p>Value options such as <code>--root</code> / <code>-C</code> require a non-option value; <code>--root --json</code> is rejected instead of treating <code>--json</code> as a path.</p>
 <h3 class="rp-toc-include" id="targets"><a href="#targets" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Targets</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Target</th><th>Description</th></tr></thead><tbody><tr><td><code>routes</code></td><td>Scan static route metadata and OpenAPI related fields</td></tr><tr><td><code>all</code></td><td>Analyze route contracts, service dependencies and plugin extensions with per-domain evidence</td></tr></tbody></table></div>
 <h3 class="rp-toc-include" id="options-9"><a href="#options-9" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Options</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Options</th><th>Description</th><th>Default</th></tr></thead><tbody><tr><td><code>--json</code></td><td>Output machine-readable JSON</td><td><code>false</code></td></tr><tr><td><code>--write-inspect</code></td><td>Write <code>.vext/inspect/routes.json</code></td><td><code>false</code></td></tr><tr><td><code>--write-manifest</code></td><td>Write <code>.vext/manifest/routes.json</code></td><td><code>false</code></td></tr><tr><td><code>--refresh</code></td><td>Compatibility option; current sources are already analyzed by default</td><td><code>false</code></td></tr><tr><td><code>--manifest-only</code></td><td>Explicitly read the existing manifest snapshot</td><td><code>false</code></td></tr><tr><td><code>--root &lt;path&gt;</code></td><td>Specify the project root directory</td><td>Current directory</td></tr><tr><td><code>-C &lt;path&gt;</code></td><td><code>--root</code> alias</td><td>—</td></tr><tr><td><code>-h, --help</code></td><td>Show help</td><td>—</td></tr></tbody></table></div>
 <h3 class="rp-toc-include" id="product-positioning"><a href="#product-positioning" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Product positioning</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Products</th><th>Positioning</th><th>Applicable objects</th></tr></thead><tbody><tr><td><code>.vext/inspect/routes.json</code></td><td>inspect / diagnostic middle layer, including diagnostic details and debugging fields</td><td><code>doctor</code>, debug, in-depth analysis</td></tr><tr><td><code>.vext/manifest/routes.json</code></td><td>Stable consumption layer, fields converge to routes-only manifest</td><td>Editor, CI, visualization, follow-up codemod</td></tr></tbody></table></div>
 <h3 class="rp-toc-include" id="example-9"><a href="#example-9" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Example</h3>
 <div class="rp-codeblock language-bash"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="bash"><code><span class="line"><span style="color:var(--shiki-token-function)">vext</span><span style="color:var(--shiki-token-string)"> doctor</span><span style="color:var(--shiki-token-string)"> routes</span></span>
@@ -1122,39 +459,6 @@ for their roles and template-specific availability.</p>
 <p>Scheduled jobs automatically start after readiness under <code>vext start</code> / <code>vext dev</code>. No separate CLI command is required. See <a href="/guide/jobs.html" class="rp-link">Jobs</a> for definitions, Redis coordination and shutdown.</p>
 <h2 class="rp-toc-include" id="mcp-commands"><a href="#mcp-commands" class="rp-header-anchor rp-link" aria-hidden="true">#</a>MCP commands</h2>
 <h3 class="rp-toc-include" id="entry-points"><a href="#entry-points" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Entry points</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Command</th><th>Behavior</th></tr></thead><tbody><tr><td><code>vext mcp --root .</code></td><td>Host-connected stdio server; runs until the connection closes</td></tr><tr><td><code>vext mcp sync --root . --host codex --check --json</code></td><td>Reads and reports a plan without writing host config</td></tr><tr><td><code>vext mcp sync --root . --host codex --dry-run --json</code></td><td>Prints proposed managed config; cannot combine with <code>--check</code></td></tr><tr><td><code>vext mcp sync --root . --host codex --skill --json</code></td><td>Writes host config and optionally a project Skill; inspect check/dry-run first</td></tr><tr><td><code>vext mcp skill check</code> / <code>print</code></td><td>Reads the bundled Skill summary or content</td></tr><tr><td><code>vext mcp skill write --output .vext/skills/vextjs/SKILL.md</code></td><td>Exports to a selected file; refuses different existing content unless <code>--force</code> is explicit</td></tr></tbody></table></div>
 <p><code>--root</code> defaults to the current directory. <code>sync --host</code> accepts codex, claude-code, cursor, vscode, or grok; when omitted, sync plans for declared hosts. Help is available through <code>vext mcp --help</code>, <code>vext mcp sync --help</code>, and <code>vext mcp skill --help</code>. The stdio server itself does not write host configuration; sync and skill write have the effects shown above. Its read-only boundary does not apply to every MCP subcommand.</p>
 <h3 class="rp-toc-include" id="server-and-host-boundaries"><a href="#server-and-host-boundaries" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Server and host boundaries</h3>
@@ -1170,23 +474,6 @@ for their roles and template-specific availability.</p>
 <p>The optional Skill ships with the package. Use <code>vext mcp skill check</code> for its summary, <code>vext mcp skill print</code> for Markdown, or <code>vext mcp skill write --output &lt;file&gt;</code> to export it. <code>vext mcp sync --skill</code> writes the official Skill to a selected host&#x27;s project-local path. Different existing content returns blocked and remains intact.</p>
 <h2 class="rp-toc-include" id="global-options"><a href="#global-options" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Global options</h2>
 <p>These options belong at the CLI entry point: <code>vext --help</code> and <code>vext --version</code>. Use <code>vext &lt;command&gt; --help</code> for a subcommand; do not assume that every subcommand accepts the entry-point version option.</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Options</th><th>Description</th></tr></thead><tbody><tr><td><code>-h, --help</code></td><td>Display help information</td></tr><tr><td><code>-v, --version</code></td><td>Display version number</td></tr></tbody></table></div>
 <div class="rp-codeblock language-bash"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="bash"><code><span class="line"><span style="color:var(--shiki-token-comment)"># View version</span></span>
 <span class="line"><span style="color:var(--shiki-token-function)">vext</span><span style="color:var(--shiki-token-string)"> --version</span></span>
@@ -1229,7 +516,7 @@ for their roles and template-specific availability.</p>
 <li>Learn the complete configuration of <a href="/guide/cluster.html" class="rp-link">Cluster multi-process</a></li>
 <li>View options such as ports and logs in <a href="/guide/configuration.html" class="rp-link">Configuration</a></li>
 <li>Explore the conventions of <a href="/guide/project-structure.html" class="rp-link">Project Structure</a></li>
-</ul><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"><div class="rp-last-updated"><p>Last Updated<!-- -->: <span>12/21/2026, 1:11:51 AM</span></p></div></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><a href="/guide/testing.html" class="rp-prev-next-page__item rp-prev-next-page__prev rp-link"><span class="rp-prev-next-page__item__desc">Previous page</span><span class="rp-prev-next-page__item__title"><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon rp-prev-next-page__rotate_180"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg><span>Testing</span></span></a><a href="/guide/mcp-generation.html" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">Next page</span><span class="rp-prev-next-page__item__title"><span>MCP Code Generation</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">ON THIS PAGE<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#installation" class="rp-toc-item rp-link" title="Installation" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Installation</span></a><a href="#command-overview" class="rp-toc-item rp-link" title="Command overview" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Command overview</span></a><a href="#from-project-creation-to-production-startup" class="rp-toc-item rp-link" title="From project creation to production startup" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">From project creation to production startup</span></a><a href="#vext-create--create-a-project" class="rp-toc-item rp-link" title="vext create — Create a project" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc"><code>vext create</code> — Create a project</span></a><a href="#usage" class="rp-toc-item rp-link" title="Usage" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Usage</span></a><a href="#options" class="rp-toc-item rp-link" title="Options" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Options</span></a><a href="#example" class="rp-toc-item rp-link" title="Example" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Example</span></a><a href="#generated-directory-structure" class="rp-toc-item rp-link" title="Generated directory structure" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Generated directory structure</span></a><a href="#type-directory-boundaries" class="rp-toc-item rp-link" title="Type directory boundaries" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Type directory boundaries</span></a><a href="#vext-dev--development-mode" class="rp-toc-item rp-link" title="vext dev — development mode" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc"><code>vext dev</code> — development mode</span></a><a href="#usage-1" class="rp-toc-item rp-link" title="Usage" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Usage</span></a><a href="#options-1" class="rp-toc-item rp-link" title="Options" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Options</span></a><a href="#port-conflict-policy" class="rp-toc-item rp-link" title="Port conflict policy" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Port conflict policy</span></a><a href="#start-log-tiering" class="rp-toc-item rp-link" title="Start log tiering" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Start log tiering</span></a><a href="#example-1" class="rp-toc-item rp-link" title="Example" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Example</span></a><a href="#hot-reload-strategy" class="rp-toc-item rp-link" title="Hot reload strategy" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Hot reload strategy</span></a><a href="#packagejson-script" class="rp-toc-item rp-link" title="package.json script" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">package.json script</span></a><a href="#vext-build--build-the-project" class="rp-toc-item rp-link" title="vext build — Build the project" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc"><code>vext build</code> — Build the project</span></a><a href="#usage-2" class="rp-toc-item rp-link" title="Usage" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Usage</span></a><a href="#options-2" class="rp-toc-item rp-link" title="Options" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Options</span></a><a href="#example-2" class="rp-toc-item rp-link" title="Example" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Example</span></a><a href="#build-behavior" class="rp-toc-item rp-link" title="Build behavior" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Build behavior</span></a><a href="#packagejson-script-1" class="rp-toc-item rp-link" title="package.json script" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">package.json script</span></a><a href="#vext-start--start-production-mode" class="rp-toc-item rp-link" title="vext start — Start production mode" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc"><code>vext start</code> — Start production mode</span></a><a href="#usage-3" class="rp-toc-item rp-link" title="Usage" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Usage</span></a><a href="#options-3" class="rp-toc-item rp-link" title="Options" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Options</span></a><a href="#example-3" class="rp-toc-item rp-link" title="Example" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Example</span></a><a href="#default-command" class="rp-toc-item rp-link" title="Default command" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Default command</span></a><a href="#cluster-mode" class="rp-toc-item rp-link" title="Cluster mode" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Cluster mode</span></a><a href="#automatic-preload-injection" class="rp-toc-item rp-link" title="Automatic preload injection" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Automatic preload injection</span></a><a href="#configuring-provider-during-startup" class="rp-toc-item rp-link" title="Configuring Provider during startup" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Configuring Provider during startup</span></a><a href="#packagejson-script-2" class="rp-toc-item rp-link" title="package.json script" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">package.json script</span></a><a href="#vext-stop--stop-the-service" class="rp-toc-item rp-link" title="vext stop — stop the service" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc"><code>vext stop</code> — stop the service</span></a><a href="#usage-4" class="rp-toc-item rp-link" title="Usage" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Usage</span></a><a href="#options-4" class="rp-toc-item rp-link" title="Options" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Options</span></a><a href="#example-4" class="rp-toc-item rp-link" title="Example" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Example</span></a><a href="#vext-reload--rolling-restart" class="rp-toc-item rp-link" title="vext reload — rolling restart" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc"><code>vext reload</code> — rolling restart</span></a><a href="#usage-5" class="rp-toc-item rp-link" title="Usage" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Usage</span></a><a href="#options-5" class="rp-toc-item rp-link" title="Options" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Options</span></a><a href="#example-5" class="rp-toc-item rp-link" title="Example" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Example</span></a><a href="#rolling-restart-process" class="rp-toc-item rp-link" title="Rolling restart process" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Rolling restart process</span></a><a href="#vext-status--view-running-status" class="rp-toc-item rp-link" title="vext status — View running status" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc"><code>vext status</code> — View running status</span></a><a href="#usage-6" class="rp-toc-item rp-link" title="Usage" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Usage</span></a><a href="#options-6" class="rp-toc-item rp-link" title="Options" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Options</span></a><a href="#example-6" class="rp-toc-item rp-link" title="Example" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Example</span></a><a href="#output-example" class="rp-toc-item rp-link" title="Output example" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Output example</span></a><a href="#vext-deploy-assets--upload-frontend-static-assets" class="rp-toc-item rp-link" title="vext deploy assets — Upload frontend static assets" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc"><code>vext deploy assets</code> — Upload frontend static assets</span></a><a href="#usage-7" class="rp-toc-item rp-link" title="Usage" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Usage</span></a><a href="#options-7" class="rp-toc-item rp-link" title="Options" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Options</span></a><a href="#example-7" class="rp-toc-item rp-link" title="Example" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Example</span></a><a href="#vext-typegen--generate-declarations-and-perform-service-dependency-diagnostics-experimental" class="rp-toc-item rp-link" title="vext typegen — Generate declarations and perform service dependency diagnostics (experimental)" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc"><code>vext typegen</code> — Generate declarations and perform service dependency diagnostics (experimental)</span></a><a href="#usage-8" class="rp-toc-item rp-link" title="Usage" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Usage</span></a><a href="#options-8" class="rp-toc-item rp-link" title="Options" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Options</span></a><a href="#products" class="rp-toc-item rp-link" title="Products" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Products</span></a><a href="#example-8" class="rp-toc-item rp-link" title="Example" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Example</span></a><a href="#applicable-boundary" class="rp-toc-item rp-link" title="Applicable Boundary" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Applicable Boundary</span></a><a href="#vext-doctor-routes--static-routing-diagnosis-experimental" class="rp-toc-item rp-link" title="vext doctor routes — Static routing diagnosis (experimental)" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc"><code>vext doctor routes</code> — Static routing diagnosis (experimental)</span></a><a href="#usage-9" class="rp-toc-item rp-link" title="Usage" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Usage</span></a><a href="#targets" class="rp-toc-item rp-link" title="Targets" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Targets</span></a><a href="#options-9" class="rp-toc-item rp-link" title="Options" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Options</span></a><a href="#product-positioning" class="rp-toc-item rp-link" title="Product positioning" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Product positioning</span></a><a href="#example-9" class="rp-toc-item rp-link" title="Example" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Example</span></a><a href="#current-boundary" class="rp-toc-item rp-link" title="Current boundary" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Current boundary</span></a><a href="#scheduled-jobs" class="rp-toc-item rp-link" title="Scheduled jobs" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Scheduled jobs</span></a><a href="#mcp-commands" class="rp-toc-item rp-link" title="MCP commands" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">MCP commands</span></a><a href="#entry-points" class="rp-toc-item rp-link" title="Entry points" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Entry points</span></a><a href="#server-and-host-boundaries" class="rp-toc-item rp-link" title="Server and host boundaries" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Server and host boundaries</span></a><a href="#global-options" class="rp-toc-item rp-link" title="Global options" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Global options</span></a><a href="#recommended-packagejson-script" class="rp-toc-item rp-link" title="Recommended package.json script" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Recommended package.json script</span></a><a href="#faq" class="rp-toc-item rp-link" title="FAQ" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">FAQ</span></a><a href="#vext-start-reports-error-dist-not-found" class="rp-toc-item rp-link" title="vext start reports error &quot;dist/ not found&quot;" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc"><code>vext start</code> reports error "dist/ not found"</span></a><a href="#should-i-use-vext-dev-or-vext-start-when-developing" class="rp-toc-item rp-link" title="Should I use vext dev or vext start when developing?" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Should I use <code>vext dev</code> or <code>vext start</code> when developing?</span></a><a href="#how-to-specify-nodejs-version" class="rp-toc-item rp-link" title="How to specify Node.js version?" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">How to specify Node.js version?</span></a><a href="#vext-stop--vext-reload--vext-status-not-working" class="rp-toc-item rp-link" title="vext stop / vext reload / vext status not working?" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc"><code>vext stop</code> / <code>vext reload</code> / <code>vext status</code> not working?</span></a><a href="#next-step" class="rp-toc-item rp-link" title="Next step" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Next step</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
+</ul><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"><div class="rp-last-updated"><p>Last Updated<!-- -->: <span>12/22/2026, 10:00:00 AM</span></p></div></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><a href="/guide/testing.html" class="rp-prev-next-page__item rp-prev-next-page__prev rp-link"><span class="rp-prev-next-page__item__desc">Previous page</span><span class="rp-prev-next-page__item__title"><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon rp-prev-next-page__rotate_180"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg><span>Testing</span></span></a><a href="/guide/mcp-generation.html" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">Next page</span><span class="rp-prev-next-page__item__title"><span>MCP Code Generation</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">ON THIS PAGE<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#installation" class="rp-toc-item rp-link" title="Installation" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Installation</span></a><a href="#command-overview" class="rp-toc-item rp-link" title="Command overview" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Command overview</span></a><a href="#from-project-creation-to-production-startup" class="rp-toc-item rp-link" title="From project creation to production startup" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">From project creation to production startup</span></a><a href="#vext-create--create-a-project" class="rp-toc-item rp-link" title="vext create — Create a project" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc"><code>vext create</code> — Create a project</span></a><a href="#usage" class="rp-toc-item rp-link" title="Usage" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Usage</span></a><a href="#options" class="rp-toc-item rp-link" title="Options" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Options</span></a><a href="#example" class="rp-toc-item rp-link" title="Example" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Example</span></a><a href="#generated-directory-structure" class="rp-toc-item rp-link" title="Generated directory structure" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Generated directory structure</span></a><a href="#type-directory-boundaries" class="rp-toc-item rp-link" title="Type directory boundaries" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Type directory boundaries</span></a><a href="#vext-dev--development-mode" class="rp-toc-item rp-link" title="vext dev — development mode" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc"><code>vext dev</code> — development mode</span></a><a href="#usage-1" class="rp-toc-item rp-link" title="Usage" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Usage</span></a><a href="#options-1" class="rp-toc-item rp-link" title="Options" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Options</span></a><a href="#port-conflict-policy" class="rp-toc-item rp-link" title="Port conflict policy" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Port conflict policy</span></a><a href="#start-log-tiering" class="rp-toc-item rp-link" title="Start log tiering" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Start log tiering</span></a><a href="#example-1" class="rp-toc-item rp-link" title="Example" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Example</span></a><a href="#hot-reload-strategy" class="rp-toc-item rp-link" title="Hot reload strategy" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Hot reload strategy</span></a><a href="#packagejson-script" class="rp-toc-item rp-link" title="package.json script" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">package.json script</span></a><a href="#vext-build--build-the-project" class="rp-toc-item rp-link" title="vext build — Build the project" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc"><code>vext build</code> — Build the project</span></a><a href="#usage-2" class="rp-toc-item rp-link" title="Usage" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Usage</span></a><a href="#options-2" class="rp-toc-item rp-link" title="Options" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Options</span></a><a href="#example-2" class="rp-toc-item rp-link" title="Example" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Example</span></a><a href="#build-behavior" class="rp-toc-item rp-link" title="Build behavior" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Build behavior</span></a><a href="#packagejson-script-1" class="rp-toc-item rp-link" title="package.json script" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">package.json script</span></a><a href="#vext-start--start-production-mode" class="rp-toc-item rp-link" title="vext start — Start production mode" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc"><code>vext start</code> — Start production mode</span></a><a href="#usage-3" class="rp-toc-item rp-link" title="Usage" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Usage</span></a><a href="#options-3" class="rp-toc-item rp-link" title="Options" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Options</span></a><a href="#example-3" class="rp-toc-item rp-link" title="Example" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Example</span></a><a href="#default-command" class="rp-toc-item rp-link" title="Default command" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Default command</span></a><a href="#cluster-mode" class="rp-toc-item rp-link" title="Cluster mode" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Cluster mode</span></a><a href="#automatic-preload-injection" class="rp-toc-item rp-link" title="Automatic preload injection" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Automatic preload injection</span></a><a href="#configuring-provider-during-startup" class="rp-toc-item rp-link" title="Configuring Provider during startup" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Configuring Provider during startup</span></a><a href="#packagejson-script-2" class="rp-toc-item rp-link" title="package.json script" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">package.json script</span></a><a href="#vext-stop--stop-the-service" class="rp-toc-item rp-link" title="vext stop — stop the service" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc"><code>vext stop</code> — stop the service</span></a><a href="#usage-4" class="rp-toc-item rp-link" title="Usage" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Usage</span></a><a href="#options-4" class="rp-toc-item rp-link" title="Options" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Options</span></a><a href="#example-4" class="rp-toc-item rp-link" title="Example" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Example</span></a><a href="#vext-reload--rolling-restart" class="rp-toc-item rp-link" title="vext reload — rolling restart" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc"><code>vext reload</code> — rolling restart</span></a><a href="#usage-5" class="rp-toc-item rp-link" title="Usage" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Usage</span></a><a href="#options-5" class="rp-toc-item rp-link" title="Options" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Options</span></a><a href="#example-5" class="rp-toc-item rp-link" title="Example" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Example</span></a><a href="#rolling-restart-process" class="rp-toc-item rp-link" title="Rolling restart process" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Rolling restart process</span></a><a href="#vext-status--view-running-status" class="rp-toc-item rp-link" title="vext status — View running status" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc"><code>vext status</code> — View running status</span></a><a href="#usage-6" class="rp-toc-item rp-link" title="Usage" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Usage</span></a><a href="#options-6" class="rp-toc-item rp-link" title="Options" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Options</span></a><a href="#example-6" class="rp-toc-item rp-link" title="Example" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Example</span></a><a href="#output-example" class="rp-toc-item rp-link" title="Output example" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Output example</span></a><a href="#vext-deploy-assets--upload-frontend-static-assets" class="rp-toc-item rp-link" title="vext deploy assets — Upload frontend static assets" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc"><code>vext deploy assets</code> — Upload frontend static assets</span></a><a href="#usage-7" class="rp-toc-item rp-link" title="Usage" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Usage</span></a><a href="#options-7" class="rp-toc-item rp-link" title="Options" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Options</span></a><a href="#example-7" class="rp-toc-item rp-link" title="Example" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Example</span></a><a href="#vext-typegen--generate-declarations-and-perform-service-dependency-diagnostics-experimental" class="rp-toc-item rp-link" title="vext typegen — Generate declarations and perform service dependency diagnostics (experimental)" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc"><code>vext typegen</code> — Generate declarations and perform service dependency diagnostics (experimental)</span></a><a href="#usage-8" class="rp-toc-item rp-link" title="Usage" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Usage</span></a><a href="#options-8" class="rp-toc-item rp-link" title="Options" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Options</span></a><a href="#products" class="rp-toc-item rp-link" title="Products" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Products</span></a><a href="#example-8" class="rp-toc-item rp-link" title="Example" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Example</span></a><a href="#applicable-boundary" class="rp-toc-item rp-link" title="Applicable Boundary" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Applicable Boundary</span></a><a href="#vext-doctor-routes--static-routing-diagnosis-experimental" class="rp-toc-item rp-link" title="vext doctor routes — Static routing diagnosis (experimental)" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc"><code>vext doctor routes</code> — Static routing diagnosis (experimental)</span></a><a href="#usage-9" class="rp-toc-item rp-link" title="Usage" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Usage</span></a><a href="#targets" class="rp-toc-item rp-link" title="Targets" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Targets</span></a><a href="#options-9" class="rp-toc-item rp-link" title="Options" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Options</span></a><a href="#product-positioning" class="rp-toc-item rp-link" title="Product positioning" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Product positioning</span></a><a href="#example-9" class="rp-toc-item rp-link" title="Example" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Example</span></a><a href="#current-boundary" class="rp-toc-item rp-link" title="Current boundary" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Current boundary</span></a><a href="#scheduled-jobs" class="rp-toc-item rp-link" title="Scheduled jobs" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Scheduled jobs</span></a><a href="#mcp-commands" class="rp-toc-item rp-link" title="MCP commands" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">MCP commands</span></a><a href="#entry-points" class="rp-toc-item rp-link" title="Entry points" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Entry points</span></a><a href="#server-and-host-boundaries" class="rp-toc-item rp-link" title="Server and host boundaries" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Server and host boundaries</span></a><a href="#global-options" class="rp-toc-item rp-link" title="Global options" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Global options</span></a><a href="#recommended-packagejson-script" class="rp-toc-item rp-link" title="Recommended package.json script" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Recommended package.json script</span></a><a href="#faq" class="rp-toc-item rp-link" title="FAQ" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">FAQ</span></a><a href="#vext-start-reports-error-dist-not-found" class="rp-toc-item rp-link" title="vext start reports error &quot;dist/ not found&quot;" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc"><code>vext start</code> reports error "dist/ not found"</span></a><a href="#should-i-use-vext-dev-or-vext-start-when-developing" class="rp-toc-item rp-link" title="Should I use vext dev or vext start when developing?" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Should I use <code>vext dev</code> or <code>vext start</code> when developing?</span></a><a href="#how-to-specify-nodejs-version" class="rp-toc-item rp-link" title="How to specify Node.js version?" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">How to specify Node.js version?</span></a><a href="#vext-stop--vext-reload--vext-status-not-working" class="rp-toc-item rp-link" title="vext stop / vext reload / vext status not working?" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc"><code>vext stop</code> / <code>vext reload</code> / <code>vext status</code> not working?</span></a><a href="#next-step" class="rp-toc-item rp-link" title="Next step" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Next step</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
     <div id="__rspress_modal_container"></div>
   </body>
 </html>

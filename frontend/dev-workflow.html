@@ -5,12 +5,12 @@
 <title>Dev Workflow - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-8db611a352f0.ce0e6a4463.js" as="script">
+<link rel="preload" href="/static/js/async/route-8db611a352f0.6b2f860b4a.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -54,35 +54,6 @@
 </ul>
 <h2 class="rp-toc-include" id="frontend-rebuild"><a href="#frontend-rebuild" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Frontend Rebuild</h2>
 <p>Frontend-only changes rebuild the browser output without restarting the backend process.</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Change</th><th>Expected action</th></tr></thead><tbody><tr><td>page/component/layout</td><td>frontend rebuild</td></tr><tr><td><code>.module.css</code></td><td>frontend rebuild / CSS update</td></tr><tr><td>JSCSS style file</td><td>JSCSS extraction + CSS update</td></tr><tr><td><code>public/**</code></td><td>copy + frontend rebuild</td></tr><tr><td><code>src/frontend/locales/**</code></td><td>frontend rebuild; whether an open page receives new data also depends on navigation or another request</td></tr></tbody></table></div>
 <p>These rules apply to default directories; custom locations follow the resolved project configuration. Backend source such as <code>src/routes/**</code> and <code>src/services/**</code> uses soft reload, while initialization files such as configuration and plugins use cold restart. Server <code>src/locales/**</code> also differs from frontend locales. See <a href="/guide/hot-reload.html" class="rp-link">Hot Reload</a> for the complete classification.</p>
 <h2 class="rp-toc-include" id="react-fast-refresh"><a href="#react-fast-refresh" class="rp-header-anchor rp-link" aria-hidden="true">#</a>React Fast Refresh</h2>
@@ -108,27 +79,6 @@
 <span class="line"><span style="color:var(--shiki-foreground)">    }</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">  }</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">};</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Value</th><th>Behavior</th></tr></thead><tbody><tr><td><code>&quot;prompt&quot;</code></td><td>Default overlay shows a refresh prompt; with overlay disabled, browser console does</td></tr><tr><td><code>&quot;auto&quot;</code></td><td>Refresh automatically</td></tr><tr><td><code>&quot;off&quot;</code></td><td>Do not publish a render-reload event or notify the browser proactively</td></tr></tbody></table></div>
 <p>Use <code>&quot;prompt&quot;</code> for admin or form-heavy pages where automatic reload might interrupt work.</p>
 <h2 class="rp-toc-include" id="leak-scan-diagnostics"><a href="#leak-scan-diagnostics" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Leak Scan Diagnostics</h2>

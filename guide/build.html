@@ -5,12 +5,12 @@
 <title>Build (vext build) - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-eea9376cc46c.3040820ef7.js" as="script">
+<link rel="preload" href="/static/js/async/route-eea9376cc46c.b83a8d1a1f.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -37,36 +37,6 @@
 <h2 class="rp-toc-include" id="quick-start"><a href="#quick-start" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Quick Start</h2>
 <h3 class="rp-toc-include" id="prerequisites-and-project-types"><a href="#prerequisites-and-project-types" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Prerequisites and project types</h3>
 <p>Run commands in the application root containing <code>package.json</code> and <code>src/</code>, after installing project dependencies. <code>npx vextjs</code> invokes the installed Vext CLI; npm scripts can use <code>vext</code> directly. See <a href="/guide/quick-start.html" class="rp-link">Quick Start</a> to create a project.</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Project type</th><th>Build behavior</th><th>Keep for deployment</th></tr></thead><tbody><tr><td>TypeScript API</td><td>Refresh types and route manifest, then compile backend</td><td>Backend output, build identity, production dependencies, runtime resources</td></tr><tr><td>TypeScript with frontend</td><td>Compile backend, then build frontend</td><td>Complete backend/frontend output, identity, production dependencies</td></tr><tr><td>JavaScript API</td><td>No backend compile step; can start from source</td><td><code>src/</code>, production dependencies, runtime resources</td></tr><tr><td>JavaScript with frontend</td><td>Refresh route manifest and build frontend; backend still runs from source</td><td><code>src/</code>, frontend output, build identity, production dependencies</td></tr></tbody></table></div>
 <p>For a TypeScript project, first stop its <code>vext dev</code> process to avoid a competing project writer, then run:</p>
 <div class="rp-codeblock language-bash"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="bash"><code><span class="line"><span style="color:var(--shiki-token-function)">npx</span><span style="color:var(--shiki-token-string)"> vextjs</span><span style="color:var(--shiki-token-string)"> build</span><span style="color:var(--shiki-token-string)"> --typecheck</span></span>
@@ -120,71 +90,6 @@
 <h2 class="rp-toc-include" id="compile-options"><a href="#compile-options" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Compile options</h2>
 <h3 class="rp-toc-include" id="cli-parameters"><a href="#cli-parameters" class="rp-header-anchor rp-link" aria-hidden="true">#</a>CLI parameters</h3>
 <p><code>vext build</code> does not support positional arguments. Value options such as <code>--outdir</code> and <code>--config</code> must be followed by a non-option value, for example <code>--outdir dist</code>; <code>--outdir --minify</code> or <code>--config --clean</code> fails as a missing-value error.</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Parameters</th><th>Description</th><th>Default value</th></tr></thead><tbody><tr><td><code>--outdir &lt;path&gt;</code></td><td>Explicit output directory</td><td>See precedence above</td></tr><tr><td><code>--config &lt;name&gt;</code></td><td>Select the build-time config profile</td><td><code>production</code></td></tr><tr><td><code>--clean</code></td><td>Clean recorded stale outputs after successful compilation</td><td><code>false</code></td></tr><tr><td><code>--sourcemap</code></td><td>Generate source map</td><td><code>true</code></td></tr><tr><td><code>--no-sourcemap</code></td><td>Disable source map</td><td>—</td></tr><tr><td><code>--minify</code></td><td>Compress output code (enabled by default; retained for compatibility)</td><td><code>true</code></td></tr><tr><td><code>--no-minify</code></td><td>Disable output compression</td><td>—</td></tr><tr><td><code>--typecheck</code></td><td>Execute <code>tsc --noEmit</code> after refreshing generated / manifest</td><td><code>false</code></td></tr><tr><td><code>--upload-assets</code></td><td>Upload frontend static assets after the frontend build</td><td><code>false</code></td></tr><tr><td><code>--deploy-dry-run</code></td><td>Simulate upload with <code>--upload-assets</code>; local build still writes files</td><td><code>false</code></td></tr><tr><td><code>-h, --help</code></td><td>Show build command help</td><td>—</td></tr></tbody></table></div>
 <p>Production CLI builds minify backend output by default. Use <code>--no-minify</code> for a readable local inspection, or set <code>VEXT_BUILD_MINIFY=false</code> when that opt-out must be supplied by the environment. Frontend production minification uses <code>frontend.build.client.minify</code>, falling back to <code>frontend.build.minify</code> only when unset. Backend source maps can also be disabled with <code>VEXT_BUILD_SOURCEMAP=false</code>; explicit CLI switches take precedence.</p>
 <p>Repeated builds remove obsolete outputs only after candidate compilation succeeds, using <code>.vext/freshness/v1/artifacts.json</code>. Backend JavaScript, source maps, project preloads, and business JSON commit together; compilation failures preserve the previous files. <code>--clean</code> follows the same ownership records: it does not recursively empty the output before compilation or delete unrecorded files.</p>
@@ -207,140 +112,14 @@
 <span class="line"><span>.vext/manifest/routes.json                  → client-contract.json + route-contract.json + api.generated.ts (when apiClient is enabled)</span></span>
 <span class="line"><span>.vext/generated/frontend/server-renderer.ts → dist/client/server/renderer.cjs</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p>The frontend build writes:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>File</th><th>Description</th></tr></thead><tbody><tr><td><code>dist/client/index.html</code></td><td>HTML entry served by <code>vext start</code></td></tr><tr><td><code>dist/client/assets/*</code></td><td>Bundled JavaScript, CSS, and imported assets</td></tr><tr><td><code>dist/client/manifest.json</code></td><td>Frontend asset manifest</td></tr><tr><td><code>dist/client/deploy-manifest.json</code></td><td>Uploadable static asset manifest with sha256, SRI, content type, and upload key</td></tr><tr><td><code>dist/client/render-manifest.json</code></td><td>SSR page, layout, error page, and renderer manifest</td></tr><tr><td><code>dist/client/messages-manifest.json</code></td><td>Frontend i18n message manifest; it may contain no locale entries when i18n is disabled</td></tr><tr><td><code>dist/client/media-manifest.json</code></td><td>Local image/font artifact manifest</td></tr><tr><td><code>dist/client/static-manifest.json</code></td><td>Static and freshness artifact manifest</td></tr><tr><td><code>dist/client/server/renderer.cjs</code></td><td>SSR renderer bundle</td></tr><tr><td><code>dist/client/size-report.json</code></td><td>Size summary for generated frontend assets; written when <code>build.diagnostics.sizeReport</code> is enabled (default)</td></tr><tr><td><code>dist/client/client-contract.json</code></td><td>Route contract generated from route manifest when <code>apiClient.enabled</code> is enabled (default)</td></tr><tr><td><code>dist/client/route-contract.json</code></td><td>Route response-schema contract when <code>apiClient.enabled</code> is enabled (default)</td></tr><tr><td><code>dist/client/api.generated.ts</code></td><td>Lightweight typed API client module when <code>apiClient.enabled</code> is enabled (default)</td></tr></tbody></table></div>
 <p><code>size-report.json</code> reports top-level <code>initialJs*</code> values as the largest complete page first-load closure, including chunks imported by the browser entry. Deferred route and error-page chunks are excluded until the browser requests them. Inspect <code>routes[]</code> for each route&#x27;s exact closure; this prevents direct entry-file bytes from understating the default performance budgets.</p>
 <p><code>vext start</code> fails fast when frontend is enabled but <code>index.html</code> is missing from the configured frontend output. Run <code>vext build</code> before production start.</p>
 <p>Browser pages, layouts, error pages, and locale entries are loaded through dynamic imports so page-level chunks are emitted by default. React and other shared packages are pulled into a Vext-managed vendor entry and split through esbuild. <code>frontend.build.client.external</code> can exclude a module from the browser bundle, but the browser must receive it through <code>frontend.build.client.externalRuntime</code>, which Vext writes into an import map.</p>
 <p>When <code>frontend.deploy.integrity=true</code>, Vext injects build-time SRI into generated JS/CSS tags. <code>deploy-manifest.json</code> includes esbuild output and copied <code>public/**</code> files for <code>vext deploy assets</code>; it intentionally excludes <code>index.html</code> and source maps because HTML is rendered and cached by the Vext server path, while source maps should stay on the server debugging path unless explicitly published.</p>
 <h2 class="rp-toc-include" id="backend-output-format-and-compiler-options"><a href="#backend-output-format-and-compiler-options" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Backend output format and compiler options</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Options</th><th>Values</th><th>Description</th></tr></thead><tbody><tr><td>Format</td><td><code>cjs</code> (CommonJS)</td><td>Backend modules use CommonJS; project preloads separately emit ESM <code>.mjs</code></td></tr><tr><td>Target</td><td><code>node20</code></td><td>Align with <code>engines.node ^20.19.0 || &gt;=22.12.0</code></td></tr><tr><td>Platform</td><td><code>node</code></td><td>Node.js runtime</td></tr><tr><td>Charset</td><td><code>utf8</code></td><td>Force UTF-8, avoid Chinese escaping</td></tr></tbody></table></div>
 <h3 class="rp-toc-include" id="optimization-options"><a href="#optimization-options" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Optimization options</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Options</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td>Source Map</td><td><code>external</code> (<code>.js.map</code> file)</td><td>Generates separate maps; runtime association has limits described below</td></tr><tr><td>Tree Shaking</td><td>Enable</td><td>Eliminate provably dead code; independent module exports are not all removed merely because other files do not import them</td></tr><tr><td>Keep Names</td><td>On</td><td>Try to preserve function/class names</td></tr><tr><td>Minify</td><td>On by default</td><td>Minifies backend output; use <code>--no-minify</code> or <code>VEXT_BUILD_MINIFY=false</code> only for local diagnostics</td></tr><tr><td>packages</td><td><code>external</code></td><td>External dependencies are not packaged and are resolved by Node.js at runtime</td></tr></tbody></table></div>
 <p>These tables describe the backend CLI compiler. Its production default is minified output with external source maps. Frontend defaults are separate: <code>frontend.build.client.minify</code> is true in production, client <code>sourcemap</code> is false, and SSR <code>frontend.build.server.minify</code> is false unless enabled. Browser output is an ESM bundle, unlike backend CJS. See <a href="/frontend/build-and-deploy.html" class="rp-link">Frontend Build and Deploy</a>.</p>
 <h3 class="rp-toc-include" id="automatic-injection"><a href="#automatic-injection" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Automatic injection</h3>
@@ -364,62 +143,8 @@
 <h3 class="rp-toc-include" id="excluded-files"><a href="#excluded-files" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Excluded files</h3>
 <p>Compilation automatically excludes the following files (two-level exclusion rules):</p>
 <h4 class="rp-toc-include" id="universal-exclusions-shared-with-development-mode"><a href="#universal-exclusions-shared-with-development-mode" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Universal exclusions (shared with development mode)</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Pattern</th><th>Description</th></tr></thead><tbody><tr><td><code>**/*.d.ts</code>, <code>**/*.d.mts</code>, <code>**/*.d.cts</code></td><td>Type declarations</td></tr><tr><td><code>**/*.test.*</code>, <code>**/*.spec.*</code></td><td>Test files</td></tr><tr><td><code>**/__tests__/**</code></td><td>Test directories</td></tr><tr><td><code>**/*.__vext_compiled__*</code></td><td>Tool-generated temporary modules</td></tr><tr><td>Resolved frontend role directories/files when frontend is enabled</td><td>Excluded by project layout, not by every directory named client</td></tr></tbody></table></div>
 <h4 class="rp-toc-include" id="additional-exclusions-for-production-compilation"><a href="#additional-exclusions-for-production-compilation" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Additional exclusions for production compilation</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Pattern</th><th>Description</th></tr></thead><tbody><tr><td><code>**/config/development.{ts,js,mts,mjs,cts,cjs,json}</code></td><td>Development config is not emitted to production backend output</td></tr><tr><td><code>**/config/local.{ts,js,mts,mjs,cts,cjs,json}</code></td><td>Local override is not emitted</td></tr><tr><td><code>**/config/test.{ts,js,mts,mjs,cts,cjs,json}</code></td><td>Test config is not emitted</td></tr><tr><td><code>preload/**</code></td><td>Project preload uses a separate ESM build into <code>preload/*.mjs</code></td></tr></tbody></table></div>
 <p>These exclusions do not scan for and remove all sensitive content, and they do not deploy an excluded profile. Include application-owned templates, files, or other runtime resources explicitly; the framework cannot infer copies from arbitrary <code>fs.readFile</code> expressions. See <a href="/guide/preload.html" class="rp-link">Preload</a>.</p>
 <h2 class="rp-toc-include" id="source-map"><a href="#source-map" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Source Map</h2>
@@ -439,76 +164,10 @@
 <span class="line"><span style="color:var(--shiki-token-function)">Remove-Item</span><span style="color:var(--shiki-foreground)"> Env:NODE_OPTIONS</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p><code>vext start --enable-source-maps</code> is not a valid Vext option. Do not modify a recorded production JS file to append a comment: that changes its owned hash. For more readable output, rebuild with <code>npx vextjs build --no-minify</code>.</p>
 <h3 class="rp-toc-include" id="source-map-purpose"><a href="#source-map-purpose" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Source Map Purpose</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Use</th><th>Condition</th></tr></thead><tbody><tr><td>Error stack</td><td>Map and JS come from the same build, and the runtime/tool associates them correctly</td></tr><tr><td>APM analysis</td><td>Upload and associate versions according to that platform; Vext does not set this up automatically</td></tr><tr><td>Local debugging</td><td>Use a debugger that supports external maps and verify actual breakpoint locations</td></tr></tbody></table></div>
 <p>Backend maps are not automatically frontend static assets, but a reverse proxy or custom static server may expose them. Maps can contain source; define access boundaries when deploying.</p>
 <h2 class="rp-toc-include" id="comparison-with-devcompiler"><a href="#comparison-with-devcompiler" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Comparison with DevCompiler</h2>
 <p><code>vext build</code> and <code>vext dev</code> share base esbuild configuration (<code>createBaseEsbuildConfig()</code>) for module semantics, while development rebuilds and production delivery differ:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Features</th><th><code>vext dev</code> (DevCompiler)</th><th><code>vext build</code> (BuildCompiler)</th></tr></thead><tbody><tr><td><strong>Output directory</strong></td><td><code>.vext/dev/</code> (temporary, gitignored)</td><td><code>dist/</code> (persistent, deployable)</td></tr><tr><td><strong>Compilation mode</strong></td><td>Incremental + single-file compilation</td><td>Full compilation</td></tr><tr><td><strong>Source Map</strong></td><td>Linked on full compile; external on single-file compile</td><td>External (<code>.js.map</code>, no link comment)</td></tr><tr><td><strong>Hot reload</strong></td><td>Supported (Tier 1/2/3)</td><td>Not supported (one-time compilation)</td></tr><tr><td><strong>Extra exclusions</strong></td><td>None</td><td>config/development, local, test</td></tr><tr><td><strong>NODE_ENV injection</strong></td><td>None</td><td><code>&quot;production&quot;</code></td></tr><tr><td><strong>MetaFile</strong></td><td>None</td><td>Yes (compile statistics)</td></tr></tbody></table></div>
 <p>Elapsed time depends on project size, machine, cache, and frontend pipeline. This comparison concerns the TypeScript backend compiler.</p>
 <h3 class="rp-toc-include" id="shared-configuration"><a href="#shared-configuration" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Shared configuration</h3>
@@ -535,51 +194,6 @@
 <p>With frontend enabled, frontend and optional upload stages follow the backend success log. Deploy only after the whole command exits successfully; <code>backend compiled</code> alone does not mean the complete build succeeded.</p>
 <h3 class="rp-toc-include" id="buildresult-structure"><a href="#buildresult-structure" class="rp-header-anchor rp-link" aria-hidden="true">#</a>BuildResult structure</h3>
 <p>This is the internal backend compiler result for understanding logs and implementation, <strong>not a public call API exported from the <code>vextjs</code> package root</strong>, and not the frontend upload result.</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Field</th><th>Type</th><th>Meaning</th></tr></thead><tbody><tr><td><code>success</code></td><td><code>boolean</code></td><td>Whether this backend compile succeeded</td></tr><tr><td><code>fileCount</code></td><td><code>number</code></td><td>Count of backend JS, copied business JSON, and project preloads, excluding maps</td></tr><tr><td><code>totalFiles</code></td><td><code>number</code></td><td>Count of backend source, business JSON, and preload inputs</td></tr><tr><td><code>elapsed</code></td><td><code>number</code></td><td>Backend compile time in milliseconds</td></tr><tr><td><code>outDir</code></td><td><code>string</code></td><td>Output directory</td></tr><tr><td><code>warnings</code> / <code>errors</code></td><td><code>Message[]</code></td><td>esbuild diagnostics</td></tr><tr><td><code>metafile</code></td><td><code>Metafile | undefined</code></td><td>Backend compile metadata, possibly absent on failure</td></tr></tbody></table></div>
 <h2 class="rp-toc-include" id="run-the-compiled-product"><a href="#run-the-compiled-product" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Run the compiled product</h2>
 <div class="rp-codeblock language-bash"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="bash"><code><span class="line"><span style="color:var(--shiki-token-function)">npx</span><span style="color:var(--shiki-token-string)"> vextjs</span><span style="color:var(--shiki-token-string)"> start</span></span>
@@ -595,39 +209,6 @@
 <div class="rp-codeblock language-bash"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="bash"><code><span class="line"><span style="color:var(--shiki-token-function)">npm</span><span style="color:var(--shiki-token-string)"> ci</span></span>
 <span class="line"><span style="color:var(--shiki-token-function)">npx</span><span style="color:var(--shiki-token-string)"> vextjs</span><span style="color:var(--shiki-token-string)"> build</span><span style="color:var(--shiki-token-string)"> --typecheck</span><span style="color:var(--shiki-token-string)"> --outdir</span><span style="color:var(--shiki-token-string)"> dist</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p>After a successful build, deliver the following to the runtime environment:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Content</th><th>Purpose</th></tr></thead><tbody><tr><td><code>package.json</code> and lockfile</td><td>Install production dependencies; <code>vextjs</code> and runtime imports belong in dependencies</td></tr><tr><td>Complete <code>dist/</code></td><td>Backend output, <code>dist/package.json</code>, <code>.vext-build.json</code>, default frontend client output</td></tr><tr><td>Custom frontend output</td><td>Deploy it too when configured outside dist</td></tr><tr><td><code>.vext/build-location.json</code></td><td>Keep when startup discovers output from the build record; <code>start --outdir dist</code> selects it explicitly</td></tr><tr><td>Additional runtime resources</td><td>Application-read files and host preloads according to actual paths</td></tr><tr><td><code>src/</code></td><td>Needed in JavaScript source mode; usually not needed for a compiled backend</td></tr></tbody></table></div>
 <p>In the runtime environment, run <code>npm ci --omit=dev</code> and <code>npx vextjs start --outdir dist</code>. Check health and key business routes before directing traffic. Do not remove build-time TypeScript before building; a build in place does not require reinstalling all dependencies each time.</p>
 <h3 class="rp-toc-include" id="docker-multi-stage-build"><a href="#docker-multi-stage-build" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Docker multi-stage build</h3>

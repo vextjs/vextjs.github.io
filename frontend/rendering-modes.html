@@ -5,12 +5,12 @@
 <title>Rendering Modes - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-26bb598f485b.db50989eb5.js" as="script">
+<link rel="preload" href="/static/js/async/route-26bb598f485b.76ec90d06a.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -157,39 +157,6 @@ writes HTML without a <code>__vext.page.json</code> sidecar.</p>
 <p>Route response cache can cache the render payload for <code>res.render()</code>: props, layoutData, messages, head, and status. On a cache hit Vext re-renders HTML from that payload with the current frontend manifest.</p>
 <p>Use <a href="/frontend/render-data-and-cache.html" class="rp-link">Render Data and Cache</a> for cache keys, invalidation, and layout data guidance.</p>
 <h2 class="rp-toc-include" id="choosing-a-mode"><a href="#choosing-a-mode" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Choosing a Mode</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Need</th><th>Recommended mode</th></tr></thead><tbody><tr><td>Server data on first screen</td><td>Buffered SSR, or opt-in streaming SSR</td></tr><tr><td>SEO or public content with no JS</td><td>SSR plus <code>hydration: &quot;none&quot;</code></td></tr><tr><td>SEO or interactive public content</td><td>Buffered SSR, or opt-in streaming SSR</td></tr><tr><td>Authenticated admin shell</td><td>SSR for entry, optional scoped CSR inside</td></tr><tr><td>Highly interactive client routing</td><td><code>spaFallback.scopes[]</code> for that route range</td></tr><tr><td>API-only service</td><td>Disable frontend</td></tr></tbody></table></div>
 <h2 class="rp-toc-include" id="verify-the-selected-mode"><a href="#verify-the-selected-mode" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Verify the Selected Mode</h2>
 <p>For the static example, run <code>npm run build</code> and inspect <code>dist/client/posts/hello/index.html</code> and <code>dist/client/posts/release-notes/index.html</code> in the default output directory. Each should contain its slug. <code>static-manifest.json</code> should list both paths and their data files. If page mapping or dynamic parameters are absent, or <code>staticBudget</code> is exceeded, correct the configuration and rebuild. Then run <code>npm start -- --port 3000</code> and check <code>/posts/hello</code> at runtime. Stop the service afterward. For observations specific to first streaming bytes, no hydration, and CSR, see <a href="/frontend/ssr.html" class="rp-link">SSR</a>, <a href="/frontend/hydration-validation.html" class="rp-link">Hydration Validation</a>, and <a href="/frontend/csr-and-spa-fallback.html" class="rp-link">CSR and SPA Fallback</a>.</p><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"><div class="rp-last-updated"><p>Last Updated<!-- -->: <span>10/9/2026, 9:24:02 AM</span></p></div></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><a href="/frontend/routing-and-pages.html" class="rp-prev-next-page__item rp-prev-next-page__prev rp-link"><span class="rp-prev-next-page__item__desc">Previous page</span><span class="rp-prev-next-page__item__title"><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon rp-prev-next-page__rotate_180"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg><span>Routing and Pages</span></span></a><a href="/frontend/data-flow.html" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">Next page</span><span class="rp-prev-next-page__item__title"><span>Data Flow</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">ON THIS PAGE<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#default-ssr-plus-hydration" class="rp-toc-item rp-link" title="Default: SSR plus Hydration" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Default: SSR plus Hydration</span></a><a href="#opt-in-streaming-ssr" class="rp-toc-item rp-link" title="Opt-in Streaming SSR" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Opt-in Streaming SSR</span></a><a href="#streaming-ssr-is-not-react-server-components" class="rp-toc-item rp-link" title="Streaming SSR is not React Server Components" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Streaming SSR is not React Server Components</span></a><a href="#static-revalidate-and-client-only-pages" class="rp-toc-item rp-link" title="Static, Revalidate, and Client-only Pages" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Static, Revalidate, and Client-only Pages</span></a><a href="#server-only-html-without-hydration" class="rp-toc-item rp-link" title="Server-only HTML without Hydration" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Server-only HTML without Hydration</span></a><a href="#hydrated-interactions" class="rp-toc-item rp-link" title="Hydrated Interactions" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Hydrated Interactions</span></a><a href="#scoped-csr-sub-apps" class="rp-toc-item rp-link" title="Scoped CSR Sub-apps" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Scoped CSR Sub-apps</span></a><a href="#render-data-cache" class="rp-toc-item rp-link" title="Render Data Cache" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Render Data Cache</span></a><a href="#choosing-a-mode" class="rp-toc-item rp-link" title="Choosing a Mode" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Choosing a Mode</span></a><a href="#verify-the-selected-mode" class="rp-toc-item rp-link" title="Verify the Selected Mode" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Verify the Selected Mode</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>

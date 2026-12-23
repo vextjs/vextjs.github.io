@@ -5,12 +5,12 @@
 <title>项目结构 - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-8d98c4189bc3.3e07c65452.js" as="script">
+<link rel="preload" href="/static/js/async/route-8d98c4189bc3.1ed4a59c1e.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -132,51 +132,6 @@
 <h3 class="rp-toc-include" id="srcconfig--配置目录"><a href="#srcconfig--配置目录" class="rp-header-anchor rp-link" aria-hidden="true">#</a><code>src/config/</code> — 配置目录</h3>
 <p>框架启动时，<code>config-loader</code> 按以下顺序加载配置文件并深度合并：</p>
 <div class="rp-codeblock language-txt"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="txt"><code><span class="line"><span>框架内置默认值 → default.ts → {profile}.ts → local.ts（仅 development/test 运行模式）→ bootstrap provider patch → CLI override</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>文件</th><th>用途</th><th>是否必须</th></tr></thead><tbody><tr><td><code>default.ts</code></td><td>所有 profile 的基础配置</td><td>✅ 必须</td></tr><tr><td><code>bootstrap.ts</code></td><td>可跟踪的启动期 provider 入口；脚手架默认生成 <code>providers: []</code></td><td>可选</td></tr><tr><td><code>development.ts</code></td><td>开发默认 profile 覆盖</td><td>可选</td></tr><tr><td><code>production.ts</code></td><td>生产默认 profile 覆盖</td><td>可选</td></tr><tr><td><code>test.ts</code></td><td>测试默认 profile 覆盖</td><td>可选</td></tr><tr><td><code>sg-sit.ts</code></td><td>自定义 profile 覆盖</td><td>可选</td></tr><tr><td><code>local.ts</code></td><td>创建时生成的空本地覆盖；脚手架 <code>.gitignore</code> 默认排除该文件</td><td>可选</td></tr></tbody></table></div>
 <p>配置 profile 可通过 <code>vext start --config &lt;name&gt;</code> 或 <code>VEXT_CONFIG=&lt;name&gt;</code> 选择。例如 <code>vext start --config sg-sit</code> 时加载 <code>sg-sit.ts</code>。</p>
 <div class="rp-callout rp-callout--info"><div class="rp-callout__title">脚手架约定</div><div class="rp-callout__content"><p>
@@ -226,47 +181,6 @@
 </ul>
 <h3 class="rp-toc-include" id="srcfrontend--前端目录"><a href="#srcfrontend--前端目录" class="rp-header-anchor rp-link" aria-hidden="true">#</a><code>src/frontend/</code> — 前端目录</h3>
 <p>默认全栈脚手架会创建 <code>src/frontend/</code> 作为 React 页面源码目录。URL 入口仍由 <code>src/routes/**</code> 定义，route handler 通过 <code>res.render(page, props, options)</code> 渲染页面；浏览器入口和 registry 由 Vext 自动生成到 <code>.vext/generated/frontend/</code>。</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>路径</th><th>用途</th></tr></thead><tbody><tr><td><code>pages/index.tsx</code> / <code>pages/index.jsx</code></td><td>默认页面，page id 为 <code>index</code></td></tr><tr><td><code>pages/layout.tsx</code> / <code>pages/layout.jsx</code></td><td>目录级 layout，可嵌套复用</td></tr><tr><td><code>pages/error/default.tsx</code> / <code>pages/error/default.jsx</code></td><td>默认错误页面</td></tr><tr><td><code>pages/_document.html</code></td><td>HTML document，使用 <code>{vext.root}</code>、<code>{vext.data}</code>、<code>{vext.entry}</code>、<code>{vext.styles}</code></td></tr><tr><td><code>components/</code></td><td>公共组件，可通过 <code>@components/...</code> 导入</td></tr><tr><td><code>styles/index.css</code></td><td>全局样式入口</td></tr><tr><td><code>assets/</code></td><td>TSX/CSS import 的图片、字体等资源</td></tr><tr><td><code>locales/</code></td><td>前端页面文案，配合 <code>useVextI18n()</code> 使用</td></tr></tbody></table></div>
 <p>当 <code>config.frontend.enabled</code> 为 true：</p>
 <ul>
@@ -305,41 +219,6 @@
 <h3 class="rp-toc-include" id="srcroutes--路由目录"><a href="#srcroutes--路由目录" class="rp-header-anchor rp-link" aria-hidden="true">#</a><code>src/routes/</code> — 路由目录</h3>
 <p>路由文件由 <code>router-loader</code> 自动扫描，文件路径直接映射为 URL 前缀。每个文件使用 <code>defineRoutes()</code> 导出路由定义。</p>
 <h4 class="rp-toc-include" id="路径映射规则"><a href="#路径映射规则" class="rp-header-anchor rp-link" aria-hidden="true">#</a>路径映射规则</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>文件路径</th><th>URL 前缀</th><th>说明</th></tr></thead><tbody><tr><td><code>routes/index.ts</code></td><td><code>/</code></td><td>根路由</td></tr><tr><td><code>routes/users.ts</code></td><td><code>/users</code></td><td>一级路由</td></tr><tr><td><code>routes/users/index.ts</code></td><td><code>/users</code></td><td>等同于 <code>users.ts</code></td></tr><tr><td><code>routes/users/[id].ts</code></td><td><code>/users/:id</code></td><td>动态参数</td></tr><tr><td><code>routes/admin/settings.ts</code></td><td><code>/admin/settings</code></td><td>嵌套路由</td></tr></tbody></table></div>
 <h4 class="rp-toc-include" id="动态参数"><a href="#动态参数" class="rp-header-anchor rp-link" aria-hidden="true">#</a>动态参数</h4>
 <p>使用 <code>[paramName]</code> 语法表示动态路由参数，加载时自动转换为 <code>:paramName</code>：</p>
@@ -380,68 +259,9 @@
 <h3 class="rp-toc-include" id="srcservices--服务目录"><a href="#srcservices--服务目录" class="rp-header-anchor rp-link" aria-hidden="true">#</a><code>src/services/</code> — 服务目录</h3>
 <p>服务文件由 <code>service-loader</code> 自动扫描，每个文件默认导出可用 <code>new</code> 实例化的 class 或构造函数，接收 <code>app</code> 参数。实例化后自动挂载到 <code>app.services</code>。推荐使用下方 class 写法；普通箭头工厂函数不满足这个实例化合同。</p>
 <h4 class="rp-toc-include" id="命名映射规则"><a href="#命名映射规则" class="rp-header-anchor rp-link" aria-hidden="true">#</a>命名映射规则</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>文件路径</th><th>访问方式</th><th>说明</th></tr></thead><tbody><tr><td><code>services/user.ts</code></td><td><code>app.services.user</code></td><td>扁平命名</td></tr><tr><td><code>services/order.ts</code></td><td><code>app.services.order</code></td><td>扁平命名</td></tr><tr><td><code>services/payment/stripe.ts</code></td><td><code>app.services.payment.stripe</code></td><td>嵌套命名</td></tr><tr><td><code>services/user-profile.ts</code></td><td><code>app.services.userProfile</code></td><td>kebab → camelCase</td></tr></tbody></table></div>
 <p>文件名自动从 <code>kebab-case</code> 转换为 <code>camelCase</code>。子目录会映射为嵌套对象。</p>
 <h4 class="rp-toc-include" id="service-辅助代码的所有权"><a href="#service-辅助代码的所有权" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Service 辅助代码的所有权</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>内容</th><th>推荐位置</th></tr></thead><tbody><tr><td>单个 service 私有的 type/interface</td><td>service 同文件或领域 owner 附近的 type-only 文件</td></tr><tr><td>多个后端 service 共享的 type-only 契约</td><td><code>src/types/server/services/&lt;domain&gt;.ts</code></td></tr><tr><td>服务端与浏览器共享的 DTO</td><td><code>src/types/shared/&lt;domain&gt;.ts</code></td></tr><tr><td>单个领域私有的运行时 enum/constant</td><td>该领域 owner 附近</td></tr><tr><td>多个 service 或跨模块共享的运行时 enum/constant</td><td><code>src/constants/services/&lt;domain&gt;.ts</code></td></tr></tbody></table></div>
 <p>不要把辅助文件放在 <code>src/services/_types</code> 或 <code>src/services/_enums</code>。runtime、
 typegen、Code Docs 与 reload 工具的消费者并不完全相同；把非 service owner 放在
@@ -655,51 +475,6 @@ typegen、Code Docs 与 reload 工具的消费者并不完全相同；把非 ser
 <p><code>schemas</code> 负责结构、格式与输入输出合同；<code>validators</code> 负责库存、支付资格等业务判断，避免与 schema 校验重复。二者均通过普通 import 使用，没有 <code>app.schemas</code> 或 <code>app.validators</code> 注入。数据库、网络及副作用留在明确的 service/plugin 中，不在共享 schema 顶层执行。跨前后端共享的模块必须同时满足浏览器依赖边界；服务器凭据、DB 实例和文件系统代码不能因放进 shared 目录就变为浏览器可用。</p>
 <p>路由模块保持同步 <code>defineRoutes(app =&gt; { app.get(...); })</code> 注册，handler 内委托功能模块。前端 page 文件是 renderer 的页面入口，URL 仍由后端路由及 <code>res.render()</code> 绑定。用户将 schemas 改成 contracts/validation 时，更新普通 import；不能据此猜出不存在的 Loader 配置项。</p>
 <h3 class="rp-toc-include" id="各角色的实际源扩展名"><a href="#各角色的实际源扩展名" class="rp-header-anchor rp-link" aria-hidden="true">#</a>各角色的实际源扩展名</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>角色</th><th>支持的源码</th><th>发现/调用边界</th></tr></thead><tbody><tr><td>routes</td><td>.ts、.js、.mjs</td><td>递归；.cjs 明确拒绝；.mts/.cts 不作为路由入口</td></tr><tr><td>services</td><td>.ts、.mts、.cts、.js、.mjs、.cjs</td><td>递归注入，index 是普通 key 段；声明/测试/私有文件不注入</td></tr><tr><td>config、middleware、plugin、model</td><td>.ts、.js、.mjs、.cjs</td><td>config 按名称选择；middleware 按挂载名称解析；plugin/model 按各自规则扫描</td></tr><tr><td>preload</td><td>.ts、.mts、.js、.mjs</td><td>src/preload 顶层有序入口，不能同时启用两个 preload 源目录</td></tr><tr><td>backend locales</td><td>.ts、.mts、.cts、.js、.mjs、.cjs、.json</td><td>模块/二级目录投影；重复最终 key 报来源冲突</td></tr><tr><td>frontend pages</td><td>默认 .tsx、.jsx、.ts、.js</td><td>pages.extensions 可配置；不代表任意扩展都有编译 loader</td></tr><tr><td>types、schemas、validators、utils、modules</td><td>按实际消费者工具链</td><td>普通 import；.d.ts/.d.mts/.d.cts 只提供类型，不执行</td></tr></tbody></table></div>
 <p>通用模块加载器能编译某种扩展名，不等于所有角色都会发现它。TypeScript 服务声明按 NodeNext 将 .mts/.cts 分别引用为 .mjs/.cjs；后端部署编译的内部输出映射由框架维护，业务不要手写生成文件路径。</p>
 <h3 class="rp-toc-include" id="monorepo-与多个服务"><a href="#monorepo-与多个服务" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Monorepo 与多个服务</h3>

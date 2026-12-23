@@ -5,12 +5,12 @@
 <title>Cookies 与 Sessions - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-4f3ae50691aa.b4d41ccecb.js" as="script">
+<link rel="preload" href="/static/js/async/route-4f3ae50691aa.89d3e210fe.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -94,43 +94,6 @@
 <span class="line"><span style="color:var(--shiki-token-function)">curl</span><span style="color:var(--shiki-token-string)"> -i</span><span style="color:var(--shiki-token-string)"> -b</span><span style="color:var(--shiki-token-string)"> cookies.txt</span><span style="color:var(--shiki-token-string)"> -c</span><span style="color:var(--shiki-token-string)"> cookies.txt</span><span style="color:var(--shiki-token-string)"> -X</span><span style="color:var(--shiki-token-string)"> POST</span><span style="color:var(--shiki-token-string)"> -H</span><span style="color:var(--shiki-token-string-expression)"> &quot;x-csrf-token: TOKEN&quot;</span><span style="color:var(--shiki-token-string)"> http://127.0.0.1:3000/session-demo/logout</span></span>
 <span class="line"><span style="color:var(--shiki-token-function)">curl</span><span style="color:var(--shiki-token-string)"> -i</span><span style="color:var(--shiki-token-string)"> -b</span><span style="color:var(--shiki-token-string)"> cookies.txt</span><span style="color:var(--shiki-token-string)"> http://127.0.0.1:3000/session-demo</span></span>
 <span class="line"><span style="color:var(--shiki-token-function)">curl</span><span style="color:var(--shiki-token-string)"> -i</span><span style="color:var(--shiki-token-string)"> http://127.0.0.1:3000/session-demo/public</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>步骤</th><th>预期</th></tr></thead><tbody><tr><td>visit + 正确token/会话</td><td>200，visits为1，写入theme与会话Cookie</td></tr><tr><td>读取状态</td><td>200，theme为dark、visits为1</td></tr><tr><td>错误token</td><td>403，CSRF_TOKEN_INVALID，次数不增加</td></tr><tr><td>rotate</td><td>200，vext.sid改变，已有数据包括次数和CSRF token保留</td></tr><tr><td>logout</td><td>200，清除会话及theme Cookie，Store中原会话删除</td></tr><tr><td>再读状态</td><td>200，theme为system、visits为0</td></tr><tr><td>public</td><td>200，hasSession为false</td></tr></tbody></table></div>
 <p>以上使用默认成功响应包装，值位于 <code>data</code> 内。停止开发服务，执行 <code>npm run build -- --typecheck</code> 和 <code>npm start</code>，重新获取token及Cookie后复验。内存 Store 的数据不会跨应用进程重启保留；这也是重新获取token的原因。</p>
 <h2 class="rp-toc-include" id="cookies"><a href="#cookies" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Cookies</h2>
@@ -189,27 +152,6 @@
 <span class="line"><span style="color:var(--shiki-token-constant)">  res</span><span style="color:var(--shiki-token-function)">.json</span><span style="color:var(--shiki-foreground)">({ ok</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> true</span><span style="color:var(--shiki-foreground)"> });</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">});</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p>Session 对象支持：</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>方法</th><th>说明</th></tr></thead><tbody><tr><td><code>save()</code></td><td>等待Store写入或刷新成功，并设置响应的session Cookie</td></tr><tr><td><code>regenerate()</code></td><td>删除旧id、生成新id并保留数据；新id等autoCommit或显式save持久化</td></tr><tr><td><code>destroy()</code></td><td>删除 store 数据并清除 cookie</td></tr></tbody></table></div>
 <p><code>id</code>、<code>isNew</code>、<code>save</code>、<code>regenerate</code>、<code>destroy</code> 等 session 元数据不可枚举，也不会被持久化进 store。</p>
 <p><code>autoCommit: true</code> 是默认值。普通响应发送屏障会等待需要执行的异步Store提交；失败时不会继续发出尚未发送的原成功响应和新会话Cookie。显式方法应顺序 <code>await</code>，然后再发送响应；不要并发调用它们或在响应后继续修改会话。已完成save且数据未再修改时，正常autoCommit不会重复写入；这不代表多请求之间有事务或并发更新保护。</p>
@@ -294,46 +236,6 @@
 <p>该片段只演示已明确按Cookie区分的响应缓存，不用于会话token或私有用户数据。创建Session或更新Cookie的响应仍不得写入共享缓存。</p>
 <p>当前缓存实现的“不写入”不等于“不参与并发合并”：同 key 的在途请求仍可能复用首份正文。创建/修改会话、返回私有数据或必须每次独立执行的接口，应在进入缓存前使用 <code>cache: false</code> 或 <code>condition</code> 排除，不能只依赖 <code>Set-Cookie</code> / <code>private</code> / <code>no-store</code> 响应头。具体限制见<a href="/zh/guide/cache.html#%E5%B9%B6%E5%8F%91%E5%9B%9E%E6%BA%90" class="rp-link">响应缓存的并发回源</a>。</p>
 <h2 class="rp-toc-include" id="常见问题与复验"><a href="#常见问题与复验" class="rp-header-anchor rp-link" aria-hidden="true">#</a>常见问题与复验</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>症状</th><th>核对与修复</th><th>复验</th></tr></thead><tbody><tr><td>没有Set-Cookie</td><td>是否只读取了新会话；浏览器是否拒收Secure/path/domain条件</td><td>执行token或visit请求，检查原始响应头与下一请求Cookie</td></tr><tr><td>req.session不存在</td><td>全局/路由开关、手动注册位置、测试是否显式传config</td><td>分别验证普通路由和session:false路由</td></tr><tr><td>token正确仍403</td><td>是否丢失关联Cookie、用到旧进程内存会话、跨站元数据或Origin被拒</td><td>重新获取token+Cookie，按错误code区分原因</td></tr><tr><td>500 CSRF_CONFIGURATION_ERROR</td><td>执行CSRF时没有可用Session/secret</td><td>核对全局与路由链序再复验</td></tr><tr><td>多实例状态丢失或互相覆盖</td><td>是否用memory、prefix不一致或并发写同一会话</td><td>跨实例请求及并发修改验证实际Store合同</td></tr><tr><td>Store失败却期望返回成功</td><td>检查get/set/delete错误与响应是否已发送</td><td>故障时确认成功响应被阻止，恢复后重新读写</td></tr></tbody></table></div>
 <p>更多字段见<a href="/zh/api/config.html" class="rp-link">配置 API</a>，请求/响应方法见<a href="/zh/api/context.html" class="rp-link">上下文 API</a>，职责边界见<a href="/zh/specification/security-and-resources.html" class="rp-link">安全与资源规范</a>。</p><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"><div class="rp-last-updated"><p>最后更新于<!-- -->: <span>2026/9/25 02:16:55</span></p></div></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><a href="/zh/guide/uploads.html" class="rp-prev-next-page__item rp-prev-next-page__prev rp-link"><span class="rp-prev-next-page__item__desc">上一页</span><span class="rp-prev-next-page__item__title"><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon rp-prev-next-page__rotate_180"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg><span>文件上传</span></span></a><a href="/zh/guide/cache.html" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">下一页</span><span class="rp-prev-next-page__item__title"><span>响应缓存</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#先运行-cookiesession-与-csrf-流程" class="rp-toc-item rp-link" title="先运行 Cookie、Session 与 CSRF 流程" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">先运行 Cookie、Session 与 CSRF 流程</span></a><a href="#cookies" class="rp-toc-item rp-link" title="Cookies" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Cookies</span></a><a href="#cookie-校验" class="rp-toc-item rp-link" title="Cookie 校验" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Cookie 校验</span></a><a href="#sessions" class="rp-toc-item rp-link" title="Sessions" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Sessions</span></a><a href="#配置" class="rp-toc-item rp-link" title="配置" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">配置</span></a><a href="#可选接入共享-store" class="rp-toc-item rp-link" title="可选：接入共享 Store" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">可选：接入共享 Store</span></a><a href="#csrf-防护" class="rp-toc-item rp-link" title="CSRF 防护" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">CSRF 防护</span></a><a href="#缓存安全" class="rp-toc-item rp-link" title="缓存安全" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">缓存安全</span></a><a href="#常见问题与复验" class="rp-toc-item rp-link" title="常见问题与复验" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">常见问题与复验</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
     <div id="__rspress_modal_container"></div>

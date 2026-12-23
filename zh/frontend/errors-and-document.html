@@ -5,12 +5,12 @@
 <title>错误页与 Document - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-9c489a46ee3a.fa8ad66390.js" as="script">
+<link rel="preload" href="/static/js/async/route-9c489a46ee3a.26c0c98547.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -83,39 +83,6 @@
 <p>第一参数中的字符串表示错误码。第二参数也兼容直接传 details，但包含 <code>page</code>、<code>message</code>、<code>props</code> 等选项键时会被解释为 options，因此推荐明确使用 <code>{ details: ... }</code>。状态从第一参数或当前响应状态推导，当前实现不会用 <code>options.status</code> 覆盖这个推导结果；指定 404 时直接传 <code>404</code>。页面接收归一化的 <code>props.error</code>，自定义 <code>options.props</code> 与它合并，不能覆盖框架生成的 error。</p>
 <h2 class="rp-toc-include" id="404-仲裁"><a href="#404-仲裁" class="rp-header-anchor rp-link" aria-hidden="true">#</a>404 仲裁</h2>
 <p>Vext 不会把所有 404 都变成同一个 HTML 页面。输出取决于请求类型和 route 归属。</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>场景</th><th>结果</th></tr></thead><tbody><tr><td>默认排除的 <code>/api</code> 路径，或不接受 HTML 的未知请求</td><td>进入普通 404 处理</td></tr><tr><td>静态资源缺失</td><td>静态 404</td></tr><tr><td>handler 调用 <code>res.renderError(404)</code></td><td>HTML 错误页</td></tr><tr><td>HTML page id 缺失</td><td>page registry 诊断</td></tr><tr><td>HTML 导航命中 <code>spaFallback.scopes[]</code></td><td>配置的 shell 页面</td></tr><tr><td>GET/HEAD 未知 HTML 导航，路径无扩展名且未被排除</td><td>尝试 HTML 404 错误页；渲染失败再交普通 404 处理</td></tr></tbody></table></div>
 <p>表格针对未匹配请求与默认排除规则。已匹配 handler 的异常不会仅因存在错误页文件就自动调用 <code>renderError</code>。SPA fallback 的排除配置会影响仲裁，覆盖默认 <code>exclude</code> 时应保留 API 和资源路径；详见 <a href="/zh/frontend/csr-and-spa-fallback.html" class="rp-link">CSR 与 SPA Fallback</a>。</p>
 <h2 class="rp-toc-include" id="html-document"><a href="#html-document" class="rp-header-anchor rp-link" aria-hidden="true">#</a>HTML Document</h2>

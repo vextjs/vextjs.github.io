@@ -5,12 +5,12 @@
 <title>Adapter architecture - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-edce6d6a4a27.c68701816d.js" as="script">
+<link rel="preload" href="/static/js/async/route-edce6d6a4a27.0dedfc43ed.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -49,47 +49,6 @@
 </ol>
 <h2 class="rp-toc-include" id="built-in-adapter"><a href="#built-in-adapter" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Built-in Adapter</h2>
 <p>VextJS has 5 built-in Adapters, covering the mainstream Node.js HTTP framework:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Adapter</th><th>Underlying implementation</th><th>Current project peer range</th><th>Install separately</th></tr></thead><tbody><tr><td><strong>Native</strong> (default)</td><td>Node.js HTTP + <code>route-core</code></td><td>No additional HTTP framework peer</td><td>None; <code>route-core</code> installs with VextJS</td></tr><tr><td><strong>Hono</strong></td><td>Hono routing with a Node.js request bridge</td><td><code>hono ^4.0.0</code></td><td><code>hono</code></td></tr><tr><td><strong>Fastify</strong></td><td>Fastify routing and HTTP service</td><td><code>fastify ^5.0.0</code></td><td><code>fastify</code></td></tr><tr><td><strong>Express</strong></td><td>Express routing and Node.js HTTP</td><td><code>express ^5.0.0</code></td><td><code>express</code></td></tr><tr><td><strong>Koa</strong></td><td>Koa + <code>@koa/router</code></td><td><code>koa ^3.0.0</code>, <code>@koa/router ^15.6.0</code></td><td><code>koa @koa/router</code></td></tr></tbody></table></div>
 <p>These ranges come from the current VextJS package declaration; use the installed version&#x27;s peer requirements when upgrading. Selecting an Adapter does not automatically expose that framework&#x27;s native plugin registration API.</p>
 <h3 class="rp-toc-include" id="performance-comparison"><a href="#performance-comparison" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Performance comparison</h3>
@@ -448,46 +407,6 @@ An existing Express v4 dependency does not satisfy this Adapter&#x27;s peer rang
 <p>Optional means you do not need peers for Adapters you do not select. The selected Adapter needs compatible peers: Hono needs <code>hono</code>, and Koa needs both <code>koa</code> and <code>@koa/router</code>. Distinguish an unused optional package from a missing selected peer or incompatible version rather than ignoring all installation warnings.</p>
 <p>The current Hono Adapter is a Node.js runtime capability: it receives requests through a Node.js HTTP server and bridges them into Hono&#x27;s Web <code>Request</code> / <code>Response</code> flow. Edge / Serverless runtimes should not use these Node adapter installation instructions as a support claim.</p>
 <h3 class="rp-toc-include" id="how-do-i-diagnose-startup-or-switching-failures"><a href="#how-do-i-diagnose-startup-or-switching-failures" class="rp-header-anchor rp-link" aria-hidden="true">#</a>How do I diagnose startup or switching failures?</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Symptom</th><th>Check and fix</th><th>Recheck</th></tr></thead><tbody><tr><td>Unknown adapter</td><td>Use a lowercase built-in name from the table, or a synchronous factory/complete object</td><td>Restart and inspect adapter name in a successful response</td></tr><tr><td>Requires package</td><td>Install the selected peer from the application&#x27;s package.json directory; check both Koa packages</td><td>Run <code>npm ls</code> for the peer, then start</td></tr><tr><td>Incompatible or failed while loading</td><td>Inspect the original cause, peer range, and package entry; loading failure may also be an Adapter internal error</td><td>Fix the specific cause instead of only reinstalling</td></tr><tr><td>Custom Adapter missing a member</td><td>Provide name and six required methods from <code>VextAdapter</code></td><td>Type check and exercise dev/production HTTP</td></tr><tr><td>Response still shows old name</td><td>Check environment override, working directory, and old process; rebuild/start</td><td>Recheck four requests and actual port</td></tr><tr><td>EADDRINUSE</td><td>Stop the instance you started earlier or change port and request URL</td><td>Confirm the new instance listens before retrying</td></tr></tbody></table></div>
 <h2 class="rp-toc-include" id="cluster-source-ip-affinity-and-custom-adapters"><a href="#cluster-source-ip-affinity-and-custom-adapters" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Cluster source IP affinity and custom adapters</h2>
 <p>All five built-in adapters share a Node HTTP receiver for <code>cluster.sticky: &quot;ip&quot;</code>, retaining their routing, request, and shutdown lifecycles. Fastify uses its official <code>serverFactory</code> and continues through ready/listen/close.</p>

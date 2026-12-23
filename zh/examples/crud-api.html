@@ -5,12 +5,12 @@
 <title>CRUD API - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-73d44a8838eb.6f83bfcd8a.js" as="script">
+<link rel="preload" href="/static/js/async/route-73d44a8838eb.2bdc040c4e.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -890,47 +890,6 @@ VextJS 的服务层通过约定式目录自动加载。文件必须默认导出�
 <span class="line"><span>  → {&quot;code&quot;:404,&quot;message&quot;:&quot;用户不存在&quot;,&quot;requestId&quot;:&quot;...&quot;}</span></span>
 <span class="line"><span>  → HTTP 404</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <h3 class="rp-toc-include" id="设计模式"><a href="#设计模式" class="rp-header-anchor rp-link" aria-hidden="true">#</a>设计模式</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>模式</th><th>说明</th></tr></thead><tbody><tr><td><strong>三段式路由</strong></td><td><code>app.method(path, options, handler)</code> — 声明式配置</td></tr><tr><td><strong>服务层分离</strong></td><td>业务逻辑封装在 <code>src/services/</code> 中，路由只做编排</td></tr><tr><td><strong>中间件白名单</strong></td><td>路由级中间件必须在 <code>config.middlewares</code> 中声明</td></tr><tr><td><strong>Auth 保护</strong></td><td><code>auth()</code> 填充 <code>req.auth</code>，<code>RouteOptions.auth</code> 保护路由并驱动 OpenAPI security</td></tr><tr><td><strong>声明式校验</strong></td><td><code>validate</code> 使用 schema-dsl DSL 语法，自动类型转换</td></tr><tr><td><strong>统一错误处理</strong></td><td><code>app.throw()</code> 抛出错误，框架自动转为标准格式</td></tr><tr><td><strong>出口包装</strong></td><td>本例JSON成功响应包装为 <code>{ code: 0, data, requestId }</code>；204没有body</td></tr><tr><td><strong>OpenAPI 自动生成</strong></td><td>从 <code>validate</code> 和 <code>docs</code> 配置自动生成 API 文档</td></tr></tbody></table></div>
 <h2 class="rp-toc-include" id="下一步"><a href="#下一步" class="rp-header-anchor rp-link" aria-hidden="true">#</a>下一步</h2>
 <ul>

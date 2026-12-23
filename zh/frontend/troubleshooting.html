@@ -5,12 +5,12 @@
 <title>排错 - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-65cb763cc006.b897386fef.js" as="script">
+<link rel="preload" href="/static/js/async/route-65cb763cc006.e171caa7f1.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -94,23 +94,6 @@
 <p><strong>复验：</strong> 清理该页面的过期缓存后直接访问，再执行导航和交互，确认控制台无新的hydration错误、服务端数据与初次客户端渲染一致。诊断流程见<a href="/zh/frontend/hydration-validation.html" class="rp-link">Hydration验证</a>。</p>
 <h2 class="rp-toc-include" id="静态资源-404"><a href="#静态资源-404" class="rp-header-anchor rp-link" aria-hidden="true">#</a>静态资源 404</h2>
 <p>确认引用来源：</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>文件</th><th>引用方式</th></tr></thead><tbody><tr><td><code>public/logo.png</code></td><td>默认publicPath下为 <code>/logo.png</code>；自定义基路径时按实际挂载地址</td></tr><tr><td><code>src/frontend/assets/logo.png</code></td><td>可直接 import；检查产物 URL、inlineLimit、publicPath 与 CDN 前缀</td></tr></tbody></table></div>
 <p>支持的图片与字体 import 在 SSR 和浏览器中共用 URL。类型声明只解决 TypeScript 提示，文件缺失、不支持的格式或 URL 部署错误仍需修正。具体用法见<a href="/zh/frontend/styles-and-assets.html#import-%E5%9E%8B%E8%B5%84%E6%BA%90" class="rp-link">Import 型资源</a>、<a href="/zh/frontend/styles-and-assets.html#public-%E8%B5%84%E6%BA%90" class="rp-link">Public 资源</a>与<a href="/zh/frontend/static-assets-and-cdn.html" class="rp-link">媒体 Image</a>。</p>
 <p>如果生产 CDN URL 错误，检查 <code>frontend.deploy.assetBaseUrl</code>、<code>publicPath</code> 和 <code>deploy-manifest.json</code>。</p>

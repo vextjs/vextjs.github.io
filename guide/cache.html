@@ -5,12 +5,12 @@
 <title>Response caching - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-249fdfd487dc.66c54652e7.js" as="script">
+<link rel="preload" href="/static/js/async/route-249fdfd487dc.7bc3d9510b.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -119,71 +119,6 @@
 <span class="line"><span style="color:var(--shiki-foreground)">});</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <h2 class="rp-toc-include" id="configuration-options"><a href="#configuration-options" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Configuration options</h2>
 <h3 class="rp-toc-include" id="routeoptionscache"><a href="#routeoptionscache" class="rp-header-anchor rp-link" aria-hidden="true">#</a>RouteOptions.cache</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Field</th><th>Type</th><th>Default Value</th><th>Description</th></tr></thead><tbody><tr><td><code>ttl</code></td><td><code>number</code></td><td>—</td><td>Cache validity period, in milliseconds, must be &gt; 0</td></tr><tr><td><code>key</code></td><td><code>string | (req) =&gt; string</code></td><td>Automatically generated</td><td>Custom cache key; <code>partitionKey</code> and <code>vary</code> will still participate in the final underlying key</td></tr><tr><td><code>condition</code></td><td><code>(req) =&gt; boolean</code></td><td>—</td><td>The caching logic is only used when <code>true</code> is returned</td></tr><tr><td><code>vary</code></td><td><code>string[] | &quot;*&quot;</code></td><td><code>[]</code></td><td>Request headers that participate in caching key; <code>&quot;*&quot;</code> means that all request headers are involved</td></tr><tr><td><code>partitionKey</code></td><td><code>string | (req) =&gt; string | null | undefined</code></td><td>—</td><td>Trusted user/tenant partition; handle an empty result with <code>condition</code></td></tr><tr><td><code>allowAuthorizationCache</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether to still allow caching of requests with <code>Authorization</code> when there is no <code>partitionKey</code></td></tr><tr><td><code>allowCookieCache</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether a Cookie-bearing origin result can be written; reading existing entries has separate limits below</td></tr><tr><td><code>cacheControl</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Whether to set the <code>Cache-Control</code> response header</td></tr><tr><td><code>tags</code></td><td><code>string[]</code></td><td><code>[]</code></td><td>Cache tag, used for <code>app.cache.invalidate(tag)</code> batch invalidation</td></tr></tbody></table></div>
 <h3 class="rp-toc-include" id="global-configuration-configcache"><a href="#global-configuration-configcache" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Global configuration (config.cache)</h3>
 <p><code>config.cache</code> controls the response caching runtime for the entire application. Whether a route is cached is still determined by each route&#x27;s <code>RouteOptions.cache</code>.</p>
@@ -199,53 +134,6 @@
 <span class="line"><span style="color:var(--shiki-foreground)">};</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p>The response cache runtime is handled by <code>response-cache-kit</code>, and the underlying cache is managed by <code>cache-hub</code>. Vext does not open custom Store for response cache; if you need to adjust the underlying runtime, please configure <code>cache.cacheHub</code>. Session Store is separate: use <code>createCacheSessionStore(cacheLike)</code> with its own prefix instead of reusing <code>app.cache</code> or <code>config.cache.cacheHub</code>.</p>
 <h4 class="rp-toc-include" id="configcache-field"><a href="#configcache-field" class="rp-header-anchor rp-link" aria-hidden="true">#</a>config.cache field</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Field</th><th>Type</th><th>Default Value</th><th>Description</th></tr></thead><tbody><tr><td><code>enabled</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Whether to enable route-level response caching. When set to <code>false</code>, the cache middleware will not be installed and the Redis/MultiLevel connection will not be opened</td></tr><tr><td><code>defaultTtl</code></td><td><code>number</code></td><td><code>60000</code></td><td>Runtime TTL fallback; typed route cache objects still require <code>ttl</code></td></tr><tr><td><code>maxEntries</code></td><td><code>number</code></td><td><code>1000</code></td><td>Memory mode quick configuration, effective when <code>cacheHub</code> is not configured or is Memory</td></tr><tr><td><code>maxMemory</code></td><td><code>number</code></td><td>—</td><td>Memory mode quick configuration, maximum memory usage bytes</td></tr><tr><td><code>cleanupInterval</code></td><td><code>number</code></td><td><code>0</code></td><td>Memory mode quick configuration, periodic cleaning interval; <code>0</code> means lazy cleaning only during access</td></tr><tr><td><code>cacheHub</code></td><td><code>object</code></td><td>Memory</td><td>Underlying runtime configuration: Memory, Redis, MultiLevel, lease, distributed</td></tr></tbody></table></div>
 <h4 class="rp-toc-include" id="memory-cachehub"><a href="#memory-cachehub" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Memory cacheHub</h4>
 <p><code>ttl</code> is required in the public type for <code>cache: { ttl: 60_000 }</code>. At runtime a missing or zero object TTL may be filled by the global fallback, so <strong><code>cache: { ttl: 0 }</code> does not reliably disable caching</strong>. Use <code>cache: false</code> or numeric <code>cache: 0</code>. In Memory mode, matching fields inside <code>cacheHub</code> override the outer convenience settings.</p>
@@ -261,53 +149,6 @@
 <span class="line"><span style="color:var(--shiki-foreground)">    }</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">  }</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">};</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Field</th><th>Type</th><th>Default Value</th><th>Description</th></tr></thead><tbody><tr><td><code>mode</code></td><td><code>&quot;memory&quot;</code></td><td><code>&quot;memory&quot;</code></td><td>Use in-process Memory cache</td></tr><tr><td><code>maxEntries</code></td><td><code>number</code></td><td><code>1000</code></td><td>Maximum number of entries</td></tr><tr><td><code>maxMemory</code></td><td><code>number</code></td><td>—</td><td>Maximum memory usage bytes</td></tr><tr><td><code>cleanupInterval</code></td><td><code>number</code></td><td><code>0</code></td><td>Periodic cleanup interval, in milliseconds</td></tr><tr><td><code>enableStats</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Whether to record statistical information</td></tr><tr><td><code>enabled</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Whether the underlying Memory Store is enabled</td></tr></tbody></table></div>
 <h4 class="rp-toc-include" id="redis-cachehub"><a href="#redis-cachehub" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Redis cacheHub</h4>
 <div class="rp-codeblock language-typescript"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="typescript"><code><span class="line"><span style="color:var(--shiki-token-keyword)">export</span><span style="color:var(--shiki-token-keyword)"> default</span><span style="color:var(--shiki-foreground)"> {</span></span>
@@ -330,65 +171,6 @@
 <span class="line"><span style="color:var(--shiki-foreground)">};</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p>Redis mode is suitable for multiple instances to share response cache. When enabling Redis/MultiLevel in a business project, <code>ioredis</code> needs to be installed:</p>
 <div class="rp-codeblock language-bash"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="bash"><code><span class="line"><span style="color:var(--shiki-token-function)">npm</span><span style="color:var(--shiki-token-string)"> install</span><span style="color:var(--shiki-token-string)"> ioredis</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Field</th><th>Type</th><th>Default Value</th><th>Description</th></tr></thead><tbody><tr><td><code>mode</code></td><td><code>&quot;redis&quot;</code></td><td>Required</td><td>Use Redis to store response snapshots</td></tr><tr><td><code>url</code></td><td><code>string</code></td><td><code>redis://localhost:6379</code></td><td>Redis URL</td></tr><tr><td><code>client</code></td><td><code>object</code></td><td>—</td><td>Existing Redis-like client, advanced usage</td></tr><tr><td><code>metaKeyPrefix</code></td><td><code>string</code></td><td>cache-hub default value</td><td>tag metadata key prefix</td></tr><tr><td><code>scanCount</code></td><td><code>number</code></td><td>cache-hub default value</td><td>SCAN batch size</td></tr><tr><td><code>deleteCommand</code></td><td><code>&quot;del&quot; | &quot;unlink&quot;</code></td><td><code>del</code></td><td>Delete command; large value recommended <code>unlink</code></td></tr><tr><td><code>lease</code></td><td><code>boolean | object</code></td><td><code>false</code></td><td>Cross-process coordination with key back to the source</td></tr><tr><td><code>distributed</code></td><td><code>boolean | object</code></td><td><code>false</code></td><td>Distributed pattern/tag invalidation broadcast</td></tr></tbody></table></div>
 <p>Response caching chooses its Redis target by <code>client</code> → <code>url</code> → <code>redis://localhost:6379</code>; it does not automatically read <code>VEXT_REDIS_URL</code> or <code>REDIS_URL</code>. A supplied client is owned by its caller; the framework closes a connection it creates from a URL at app shutdown.</p>
 <p>The current Vext response-cache namespace is fixed as <code>vext-route-cache</code>; there is no public <code>config.cache.namespace</code>. Separate applications or environments should use separate Redis databases or instances. Changing <code>metaKeyPrefix</code>, broadcast channel, or one route key does not isolate every response entry or the scope of <code>clear()</code>.</p>
@@ -413,71 +195,6 @@
 <span class="line"><span style="color:var(--shiki-foreground)">  }</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">};</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p>MultiLevel uses the memory of this process as L1 and Redis as L2. It is suitable for services that want to reduce the reading pressure of Redis but still need to share the cache across processes.</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Field</th><th>Type</th><th>Default Value</th><th>Description</th></tr></thead><tbody><tr><td><code>mode</code></td><td><code>&quot;multi-level&quot;</code></td><td>Required</td><td>Enable L1 Memory + L2 Redis</td></tr><tr><td><code>memory</code></td><td><code>object</code></td><td><code>{}</code></td><td>L1 Memory configuration</td></tr><tr><td><code>redis</code></td><td><code>object</code></td><td><code>{}</code></td><td>L2 Redis configuration</td></tr><tr><td><code>writePolicy</code></td><td><code>&quot;both&quot; | &quot;local-first-async-remote&quot;</code></td><td><code>both</code></td><td>Write policy</td></tr><tr><td><code>backfillOnRemoteHit</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Whether to backfill L1 after L2 hits</td></tr><tr><td><code>remoteTimeout</code></td><td><code>number</code></td><td><code>50</code></td><td>L2 get/exists/getMany read wait limit in milliseconds; does not cover writes or invalidation</td></tr><tr><td><code>remoteInvalidationErrors</code></td><td><code>&quot;ignore&quot; | &quot;throw&quot;</code></td><td><code>ignore</code></td><td>L2 batch/tag invalidation handling; L2 single-key delete errors are still ignored</td></tr><tr><td><code>lease</code></td><td><code>boolean | object</code></td><td><code>false</code></td><td>Use the Redis layer for cross-process back-to-source coordination</td></tr><tr><td><code>distributed</code></td><td><code>boolean | object</code></td><td><code>false</code></td><td>Distributed failure broadcast</td></tr></tbody></table></div>
 <h4 class="rp-toc-include" id="lease-and-distributed"><a href="#lease-and-distributed" class="rp-header-anchor rp-link" aria-hidden="true">#</a>lease and distributed</h4>
 <p><code>lease</code> is used to reduce multi-process cache breakdown: after the same key expires, one process obtains the lease and executes the handler, and other processes wait briefly for the cache to be written. By default, the system continues to return to the source after waiting timeout, with priority given to ensuring availability.</p>
@@ -499,31 +216,6 @@
 <h2 class="rp-toc-include" id="caching-behavior"><a href="#caching-behavior" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Caching behavior</h2>
 <p>By default, only GET/HEAD requests are processed, and successful 2xx responses sent with <code>res.json()</code> are captured, excluding 204. <code>res.render()</code> has a dedicated cache path in the Frontend guide. Ordinary <code>res.text()</code>, streams, downloads, and redirects do not write through the JSON cache path.</p>
 <h3 class="rp-toc-include" id="response-header"><a href="#response-header" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Response header</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>header</th><th>value</th><th>description</th></tr></thead><tbody><tr><td><code>X-Cache</code></td><td><code>HIT</code></td><td>Existing entry or concurrent reuse; does not prove storage succeeded</td></tr><tr><td><code>X-Cache</code></td><td><code>MISS</code></td><td>Miss or some bypass paths; does not prove a write happened</td></tr><tr><td><code>Cache-Control</code></td><td><code>public, max-age=N</code></td><td>N=TTL seconds on MISS, remaining seconds on HIT</td></tr></tbody></table></div>
 <p>These headers apply only to responses entering the relevant cache flow. <code>cacheControl: false</code> disables the generated <code>public</code> header, not server caching, and does not remove a header set by application code. Responses with <code>private</code> or <code>no-store</code> are not written to server storage.</p>
 <p><code>partitionKey</code> isolates only server cache, not browser, proxy, or CDN caches. Set a suitable HTTP cache policy for personalized responses; a partition does not make the default <code>public</code> appropriate. <code>private</code>/<code>no-store</code> prevent storage but are not enough by themselves to prevent concurrent reuse; see <a href="#concurrent-origin-fetches" class="rp-link">Concurrent origin fetches</a>.</p>
@@ -710,46 +402,6 @@ The current implementation merges in-flight origin fetches with the same key eve
 <span class="line"><span style="color:var(--shiki-foreground)">);</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p>For an endpoint that serves both anonymous and authenticated users, after middleware reliably establishes identity, <code>condition: (req) =&gt; !req.auth?.isAuthenticated &amp;&amp; req.headers.cookie === undefined &amp;&amp; !req.headers.authorization</code> can cache only anonymous requests. On a login-required endpoint it would exclude every successful request; <code>cache: false</code> is clearer.</p>
 <h2 class="rp-toc-include" id="troubleshooting-and-verification"><a href="#troubleshooting-and-verification" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Troubleshooting and verification</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Symptom</th><th>Check</th><th>Recheck</th></tr></thead><tbody><tr><td>Always MISS</td><td>Global enabled, TTL, Authorization/Cookie/Cache-Control, condition, status, and Set-Cookie</td><td>Repeat a public example request without Cookie</td></tr><tr><td>Changed parameters return old data</td><td>Custom key omits pagination, filters, or identity dimensions</td><td>Request distinct inputs and inspect bodies</td></tr><tr><td><code>{ ttl: 0 }</code> still caches</td><td>Object TTL may be filled by a global default</td><td>Set <code>cache: false</code> and confirm every request runs the handler</td></tr><tr><td>Data changed but remains cached</td><td>Business write, matching invalidation tag, or process-local Memory</td><td>Confirm MISS after invalidation, then HIT on the next request</td></tr><tr><td>Tenant data crosses boundaries</td><td>Trusted identity source, nonempty partition, custom key, shared Redis scope</td><td>Verify with two validated identities, not forged identity headers</td></tr><tr><td>CDN serves another user&#x27;s data</td><td>Server partition does not control an external shared cache</td><td>Disable shared caching and inspect actual HTTP headers and proxy policy</td></tr></tbody></table></div>
 <p>Continue with <a href="/guide/middleware.html" class="rp-link">Middleware order</a>, <a href="/guide/hooks.html" class="rp-link">Hooks</a>, <a href="/guide/cookies-session.html" class="rp-link">Cookies and Sessions</a>, and <a href="/api/route-definition.html" class="rp-link">Route API</a>.</p><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"><div class="rp-last-updated"><p>Last Updated<!-- -->: <span>9/27/2026, 12:46:28 PM</span></p></div></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><a href="/guide/cookies-session.html" class="rp-prev-next-page__item rp-prev-next-page__prev rp-link"><span class="rp-prev-next-page__item__desc">Previous page</span><span class="rp-prev-next-page__item__title"><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon rp-prev-next-page__rotate_180"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg><span>Cookies &amp; Sessions</span></span></a><a href="/guide/database.html" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">Next page</span><span class="rp-prev-next-page__item__title"><span>Database</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">ON THIS PAGE<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#complete-two-file-example-and-verification" class="rp-toc-item rp-link" title="Complete two-file example and verification" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Complete two-file example and verification</span></a><a href="#basic-usage" class="rp-toc-item rp-link" title="Basic usage" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Basic usage</span></a><a href="#numeric-abbreviation" class="rp-toc-item rp-link" title="Numeric abbreviation" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Numeric abbreviation</span></a><a href="#complete-configuration" class="rp-toc-item rp-link" title="Complete configuration" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Complete configuration</span></a><a href="#explicitly-disable" class="rp-toc-item rp-link" title="Explicitly disable" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Explicitly disable</span></a><a href="#configuration-options" class="rp-toc-item rp-link" title="Configuration options" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Configuration options</span></a><a href="#routeoptionscache" class="rp-toc-item rp-link" title="RouteOptions.cache" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">RouteOptions.cache</span></a><a href="#global-configuration-configcache" class="rp-toc-item rp-link" title="Global configuration (config.cache)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Global configuration (config.cache)</span></a><a href="#configcache-field" class="rp-toc-item rp-link" title="config.cache field" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">config.cache field</span></a><a href="#memory-cachehub" class="rp-toc-item rp-link" title="Memory cacheHub" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Memory cacheHub</span></a><a href="#redis-cachehub" class="rp-toc-item rp-link" title="Redis cacheHub" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">Redis cacheHub</span></a><a href="#multilevel-cachehub" class="rp-toc-item rp-link" title="MultiLevel cacheHub" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">MultiLevel cacheHub</span></a><a href="#lease-and-distributed" class="rp-toc-item rp-link" title="lease and distributed" style="padding-left:24px" data-depth="2"><span class="rp-toc-item__text rp-doc">lease and distributed</span></a><a href="#caching-behavior" class="rp-toc-item rp-link" title="Caching behavior" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Caching behavior</span></a><a href="#response-header" class="rp-toc-item rp-link" title="Response header" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Response header</span></a><a href="#cache-key-algorithm" class="rp-toc-item rp-link" title="Cache Key algorithm" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Cache Key algorithm</span></a><a href="#scenarios-without-caching" class="rp-toc-item rp-link" title="Scenarios without caching" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Scenarios without caching</span></a><a href="#runtime-api" class="rp-toc-item rp-link" title="Runtime API" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Runtime API</span></a><a href="#store-failure-boundaries" class="rp-toc-item rp-link" title="Store failure boundaries" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Store failure boundaries</span></a><a href="#vary-headers" class="rp-toc-item rp-link" title="Vary Headers" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Vary Headers</span></a><a href="#conditional-caching" class="rp-toc-item rp-link" title="Conditional caching" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Conditional caching</span></a><a href="#custom-key" class="rp-toc-item rp-link" title="Custom Key" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Custom Key</span></a><a href="#partition-key" class="rp-toc-item rp-link" title="Partition Key" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Partition Key</span></a><a href="#concurrent-origin-fetches" class="rp-toc-item rp-link" title="Concurrent origin fetches" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Concurrent origin fetches</span></a><a href="#safety-precautions" class="rp-toc-item rp-link" title="Safety precautions" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Safety precautions</span></a><a href="#troubleshooting-and-verification" class="rp-toc-item rp-link" title="Troubleshooting and verification" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Troubleshooting and verification</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
     <div id="__rspress_modal_container"></div>

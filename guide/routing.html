@@ -5,12 +5,12 @@
 <title>Routing - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-c9f6b3124ca4.b4cf05823c.js" as="script">
+<link rel="preload" href="/static/js/async/route-c9f6b3124ca4.42651e9fa0.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -71,31 +71,6 @@
 <span class="line"><span style="color:var(--shiki-token-function)">curl</span><span style="color:var(--shiki-token-string)"> -i</span><span style="color:var(--shiki-token-string)"> http://localhost:3000/route-demo/not-a-number</span></span>
 <span class="line"><span style="color:var(--shiki-token-function)">curl</span><span style="color:var(--shiki-token-string)"> -i</span><span style="color:var(--shiki-token-string)"> -X</span><span style="color:var(--shiki-token-string)"> POST</span><span style="color:var(--shiki-token-string)"> http://localhost:3000/route-demo</span><span style="color:var(--shiki-token-string)"> -H</span><span style="color:var(--shiki-token-string-expression)"> &quot;Content-Type: application/json&quot;</span><span style="color:var(--shiki-token-string)"> --data-binary</span><span style="color:var(--shiki-token-string)"> @route-valid.json</span></span>
 <span class="line"><span style="color:var(--shiki-token-function)">curl</span><span style="color:var(--shiki-token-string)"> -i</span><span style="color:var(--shiki-token-string)"> -X</span><span style="color:var(--shiki-token-string)"> POST</span><span style="color:var(--shiki-token-string)"> http://localhost:3000/route-demo</span><span style="color:var(--shiki-token-string)"> -H</span><span style="color:var(--shiki-token-string-expression)"> &quot;Content-Type: application/json&quot;</span><span style="color:var(--shiki-token-string)"> --data-binary</span><span style="color:var(--shiki-token-string)"> @route-invalid.json</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Request</th><th>Expected result</th></tr></thead><tbody><tr><td>GET <code>/route-demo/42</code></td><td>200; with default wrapping, <code>data</code> is <code>{ &quot;id&quot;: 42, &quot;valueType&quot;: &quot;number&quot; }</code></td></tr><tr><td>GET <code>/route-demo/not-a-number</code></td><td>400; path validation fails before the handler runs</td></tr><tr><td>POST with a valid name</td><td>201; with default wrapping, <code>data.name</code> is <code>Alice</code></td></tr><tr><td>POST with an empty object</td><td>422; the required body field is missing and the handler does not run</td></tr></tbody></table></div>
 <p>The file prefix is <code>/route-demo</code>, so write <code>&quot;/&quot;</code> or <code>&quot;/:id&quot;</code> inside the file; do not add <code>/route-demo</code> again. The response wrapper depends on app configuration, and exact validation messages can vary with the validator and locale.</p>
 <h3 class="rp-toc-include" id="3-integrate-business-logic"><a href="#3-integrate-business-logic" class="rp-header-anchor rp-link" aria-hidden="true">#</a>3. Integrate business logic</h3>
@@ -105,39 +80,6 @@
 <h2 class="rp-toc-include" id="basic-concepts"><a href="#basic-concepts" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Basic concepts</h2>
 <h3 class="rp-toc-include" id="file-routing-mapping"><a href="#file-routing-mapping" class="rp-header-anchor rp-link" aria-hidden="true">#</a>File routing mapping</h3>
 <p>Route files under <code>src/routes/</code> that pass the loader rules map to URL prefixes. The table shows alternative layouts: <code>users.ts</code> and <code>users/index.ts</code> cannot coexist.</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>File path</th><th>URL prefix</th></tr></thead><tbody><tr><td><code>routes/index.ts</code></td><td><code>/</code></td></tr><tr><td><code>routes/users.ts</code></td><td><code>/users</code></td></tr><tr><td><code>routes/users/index.ts</code></td><td><code>/users</code></td></tr><tr><td><code>routes/users/[id].ts</code></td><td><code>/users/:id</code></td></tr><tr><td><code>routes/admin/settings.ts</code></td><td><code>/admin/settings</code></td></tr><tr><td><code>routes/api/v1/index.ts</code></td><td><code>/api/v1</code></td></tr></tbody></table></div>
 <h3 class="rp-toc-include" id="three-stage-definition"><a href="#three-stage-definition" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Three-stage definition</h3>
 <p>VextJS routing is defined using <strong>three-part</strong> <code>(path, options, handler)</code> or <strong>two-part</strong> <code>(path, handler)</code>:</p>
@@ -160,43 +102,6 @@
 <span class="line"><span style="color:var(--shiki-token-constant)">  res</span><span style="color:var(--shiki-token-function)">.json</span><span style="color:var(--shiki-foreground)">({ status</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;ok&quot;</span><span style="color:var(--shiki-foreground)"> });</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">});</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p>The second parameter, <code>options</code>, is a declarative configuration object. Common fields follow; for response, cache, upload, and other fields, see <a href="/api/route-definition.html#routeoptions" class="rp-link">RouteOptions</a>.</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Field</th><th>Description</th></tr></thead><tbody><tr><td><code>validate</code></td><td>Validation rules (query / body / param / header / cookie)</td></tr><tr><td><code>middlewares</code></td><td>Route-level middleware reference</td></tr><tr><td><code>auth</code></td><td>Route protection contract; inline or same-file final <code>const</code></td></tr><tr><td><code>session</code></td><td>Route-level Session opt-in, opt-out, or behavior override</td></tr><tr><td><code>csrf</code></td><td>Route-level CSRF opt-out</td></tr><tr><td><code>docs</code></td><td>OpenAPI documentation configuration</td></tr><tr><td><code>override</code></td><td>Route-level runtime override (<code>rateLimit</code>, <code>timeout</code>, <code>cors</code>)</td></tr></tbody></table></div>
 <h2 class="rp-toc-include" id="how-to-write-routing-files"><a href="#how-to-write-routing-files" class="rp-header-anchor rp-link" aria-hidden="true">#</a>How to write routing files</h2>
 <p>Each route file default-exports the result of <code>defineRoutes()</code>. Verify the path and validation with the standalone example above before moving business operations into a service. Do not put the database connection, authentication implementation, and an entire CRUD application into your first route.</p>
@@ -227,51 +132,6 @@
 <span class="line"><span>└── orders.ts</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <h2 class="rp-toc-include" id="http-method"><a href="#http-method" class="rp-header-anchor rp-link" aria-hidden="true">#</a>HTTP method</h2>
 <p>The <code>app</code> object in the <code>defineRoutes()</code> callback supports these HTTP methods:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Method</th><th>Usage</th><th>Common scenarios</th></tr></thead><tbody><tr><td><code>app.get()</code></td><td>Query resources</td><td>List queries and detail retrieval</td></tr><tr><td><code>app.post()</code></td><td>Create resources</td><td>Form submission and resource creation</td></tr><tr><td><code>app.put()</code></td><td>Full update</td><td>Resource replacement</td></tr><tr><td><code>app.patch()</code></td><td>Partial update</td><td>Field-level updates</td></tr><tr><td><code>app.delete()</code></td><td>Delete resources</td><td>Resource deletion</td></tr><tr><td><code>app.head()</code></td><td>Get header information</td><td>Resource existence checks</td></tr><tr><td><code>app.options()</code></td><td>Preflight request</td><td>CORS preflight, usually handled automatically by the framework</td></tr></tbody></table></div>
 <h2 class="rp-toc-include" id="dynamic-routing-parameters"><a href="#dynamic-routing-parameters" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Dynamic routing parameters</h2>
 <h3 class="rp-toc-include" id="file-level-dynamic-parameters"><a href="#file-level-dynamic-parameters" class="rp-header-anchor rp-link" aria-hidden="true">#</a>File-level dynamic parameters</h3>
@@ -332,41 +192,6 @@
 <p>Handlers read HTTP input through <code>req</code>. For business input, prefer <code>req.valid()</code> for locations declared in the validation schema: it contains validated, converted values. Raw <code>req.params/query/body/headers/cookies</code> remain available.</p>
 <p><a href="/" class="rp-link" id="common-attributes"></a>
 <a href="/" class="rp-link" id="reqvalid--get-the-verified-data"></a></p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Data</th><th>Declaration</th><th>Handler read</th></tr></thead><tbody><tr><td>Path parameters</td><td><code>validate.param</code></td><td><code>req.valid(&quot;param&quot;)</code></td></tr><tr><td>Query parameters</td><td><code>validate.query</code></td><td><code>req.valid(&quot;query&quot;)</code></td></tr><tr><td>Request headers</td><td><code>validate.header</code></td><td><code>req.valid(&quot;header&quot;)</code></td></tr><tr><td>Cookies</td><td><code>validate.cookie</code></td><td><code>req.valid(&quot;cookie&quot;)</code></td></tr><tr><td>Request body</td><td><code>validate.body</code></td><td><code>req.valid(&quot;body&quot;)</code></td></tr></tbody></table></div>
 <p>Only declared locations produce validation results; an undeclared location returns <code>undefined</code>. Field optionality comes from the schema; a TypeScript generic cannot substitute for runtime validation. The <code>id</code> example above converts a string into a number. A handler can apply business defaults to optional fields:</p>
 <div class="rp-codeblock language-typescript"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="typescript"><code><span class="line"><span style="color:var(--shiki-token-comment)">// Inside a handler with validate.query declared</span></span>
@@ -388,46 +213,6 @@
 <a href="/" class="rp-link" id="resredirect--redirect"></a>
 <a href="/" class="rp-link" id="resstatuscode--read-status-code"></a></p>
 <p>Choose other response methods according to the task; the request and response API has exact parameters and examples:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Task</th><th>Method and consideration</th><th>Reference</th></tr></thead><tbody><tr><td>Return text</td><td><code>res.text(content, status?)</code></td><td><a href="/api/context.html#textcontent-status" class="rp-link">Text</a></td></tr><tr><td>Send a file stream or SSE</td><td><code>res.stream()</code> takes a Node.js readable stream; set Content-Type and clean up resources as needed</td><td><a href="/api/context.html#streamreadable-contenttype" class="rp-link">Stream</a></td></tr><tr><td>Offer an attachment</td><td><code>res.download()</code> sets a safe Content-Disposition and supports UTF-8 filenames</td><td><a href="/api/context.html#downloadreadable-filename-contenttype" class="rp-link">Download</a></td></tr><tr><td>Redirect</td><td><code>res.redirect()</code> defaults to 302; choose another supported status when appropriate</td><td><a href="/api/context.html#redirecturl-status" class="rp-link">Redirect</a></td></tr><tr><td>Set status and headers</td><td>Call before sending; methods can chain</td><td><a href="/api/context.html#statuscode" class="rp-link">status</a>, <a href="/api/context.html#setheadername-value" class="rp-link">setHeader</a></td></tr><tr><td>Observe the result</td><td>Read-only <code>res.statusCode</code> after <code>await next()</code> in middleware</td><td><a href="/api/context.html#statuscode-read-only" class="rp-link">Status code</a></td></tr></tbody></table></div>
 <p>To constrain JSON output fields, see top-level <code>responses</code> under “OpenAPI documentation configuration.” Use <code>app.throw()</code> for errors; do not pass error responses as successful data to <code>res.json()</code>.</p>
 <h2 class="rp-toc-include" id="parameter-validation"><a href="#parameter-validation" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Parameter validation</h2>
@@ -435,63 +220,6 @@
 <h3 class="rp-toc-include" id="dsl-syntax-at-a-glance"><a href="#dsl-syntax-at-a-glance" class="rp-header-anchor rp-link" aria-hidden="true">#</a>DSL syntax at a glance</h3>
 <p>The introduction uses <code>integer:1-!</code> and <code>string:1-50!</code>: <code>!</code> makes a field required, and the range constrains its value or length. Use <code>?</code> (or omit the required marker) for an optional field. Declare the rule in route options and read the converted result in the handler.</p>
 <p>For strings, numbers, email, URL, booleans, dates, and enums, see the <a href="/guide/validation.html#detailed-explanation-of-dsl-syntax" class="rp-link">DSL syntax guide</a> and <a href="/api/route-definition.html#dsl-syntax-quick-check" class="rp-link">route validation reference</a>. A schema does not decide whether an email is already registered or whether a user owns a resource; implement those business and authorization checks separately.</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>DSL expression</th><th>Meaning</th></tr></thead><tbody><tr><td><code>&#x27;string!&#x27;</code></td><td>Required string</td></tr><tr><td><code>&#x27;string?&#x27;</code></td><td>Optional string</td></tr><tr><td><code>&#x27;string:1-50&#x27;</code></td><td>String, length 1-50</td></tr><tr><td><code>&#x27;string:1-50!&#x27;</code></td><td>Required string, length 1-50</td></tr><tr><td><code>&#x27;number!&#x27;</code></td><td>Required number</td></tr><tr><td><code>&#x27;number:1-&#x27;</code></td><td>Number, minimum value 1 (no upper limit)</td></tr><tr><td><code>&#x27;number:1-100&#x27;</code></td><td>Number, range 1-100</td></tr><tr><td><code>&#x27;email!&#x27;</code></td><td>Required, email format</td></tr><tr><td><code>&#x27;url?&#x27;</code></td><td>Optional, URL format</td></tr><tr><td><code>&#x27;boolean!&#x27;</code></td><td>Required Boolean value</td></tr><tr><td><code>&#x27;admin|user|guest&#x27;</code></td><td>Enumeration value</td></tr><tr><td><code>&#x27;date!&#x27;</code></td><td>Required date string</td></tr></tbody></table></div>
 <h3 class="rp-toc-include" id="validation-locations"><a href="#validation-locations" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Validation locations</h3>
 <div class="rp-codeblock language-typescript"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="typescript"><code><span class="line"><span style="color:var(--shiki-token-constant)">app</span><span style="color:var(--shiki-token-function)">.post</span><span style="color:var(--shiki-foreground)">(</span></span>
@@ -687,41 +415,6 @@ status selector.</p>
 <span class="line"><span style="color:var(--shiki-foreground)">  );</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">});</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p>For a full CRUD resource, keep the same responsibilities:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Operation</th><th>Route and input</th><th>Handler and service responsibility</th></tr></thead><tbody><tr><td>Paginated list</td><td><code>GET /</code>; declare <code>page</code>, <code>limit</code>, and a status enum in query</td><td>Apply business defaults such as <code>page=1</code> and <code>limit=20</code> after <code>req.valid(&quot;query&quot;)</code>, then call <code>post.findAll()</code></td></tr><tr><td>Read details</td><td><code>GET /:id</code>; require <code>id</code> in param</td><td>Call <code>post.findById()</code>; use <code>app.throw(404, &quot;post.not_found&quot;)</code> if missing</td></tr><tr><td>Create</td><td><code>POST /</code> above; keep body separate from auth context</td><td>Enforce business rules in <code>post.create()</code> and return 201</td></tr><tr><td>Update</td><td><code>PATCH /:id</code>, or PUT when appropriate; require param and declare editable body fields as optional</td><td>Check ownership and status in <code>post.update()</code>; do not permit arbitrary client field overwrite</td></tr><tr><td>Delete</td><td><code>DELETE /:id</code>; require param and authentication</td><td>Check permissions in <code>post.delete()</code>, then send <code>res.status(204).json(null)</code> without a body</td></tr></tbody></table></div>
 <p>A status enum can use <code>draft|published|archived</code>. Validation constrains declared input. <code>auth.required</code> does not automatically check ownership, status, or database uniqueness. See <a href="/guide/services.html" class="rp-link">Services</a> and <a href="/guide/security.html" class="rp-link">Security</a> for implementation, and <a href="/examples/crud-api.html" class="rp-link">CRUD API</a> for an example with its application dependencies.</p>
 <h2 class="rp-toc-include" id="next-step"><a href="#next-step" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Next step</h2>

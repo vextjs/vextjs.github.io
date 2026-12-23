@@ -5,12 +5,12 @@
 <title>预加载（Preload） - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-2cae453d8bc8.65ac7ceeb6.js" as="script">
+<link rel="preload" href="/static/js/async/route-2cae453d8bc8.e2570dde41.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -115,70 +115,11 @@
 <span class="line"><span>├── 02-bootstrap-verbose.mjs</span></span>
 <span class="line"><span>└── 03-polyfill.js</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p>当前规则：</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>规则</th><th>说明</th></tr></thead><tbody><tr><td>目录位置</td><td>固定为规范目录 <code>src/preload/</code></td></tr><tr><td>扫描范围</td><td><strong>非递归</strong>，只扫描当前目录一级文件</td></tr><tr><td>文件顺序</td><td>按文件名localeCompare排序，建议用01/02等数字前缀表达顺序</td></tr><tr><td>项目级 vs 包级</td><td><strong>项目级 preload 先执行</strong>，包级 <code>vext.preload</code> 后执行</td></tr><tr><td>去重</td><td>按绝对路径去重</td></tr></tbody></table></div>
 <h4 class="rp-toc-include" id="历史根目录迁移"><a href="#历史根目录迁移" class="rp-header-anchor rp-link" aria-hidden="true">#</a>历史根目录迁移</h4>
 <p>项目根 <code>preload/</code> 仅作为临时迁移回退受支持。它含有支持的 preload 源文件时，Vext 会输出指向 <code>src/preload/</code> 的 warning。不要同时在两个目录放置支持的 preload 文件：preload 可能初始化全局 instrumentation，Vext 会 fail-fast 而不会合并它们，避免重复执行。</p>
 <h4 class="rp-toc-include" id="支持的文件类型"><a href="#支持的文件类型" class="rp-header-anchor rp-link" aria-hidden="true">#</a>支持的文件类型</h4>
 <p>子目录、非普通文件和不支持的扩展名会warning并跳过；这里没有plugins目录的<code>_</code>前缀排除约定，不要靠下划线禁用preload。</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>类型</th><th>处理方式</th><th style="text-align:center">推荐度</th></tr></thead><tbody><tr><td><code>.mjs</code></td><td>直接注入</td><td style="text-align:center">✅ 推荐</td></tr><tr><td><code>.js</code></td><td>在 ESM 项目下直接注入</td><td style="text-align:center">✅ 可用</td></tr><tr><td><code>.ts</code></td><td>启动前编译到 <code>.vext/preload/*.mjs</code> 再注入</td><td style="text-align:center">✅ 可用</td></tr><tr><td><code>.mts</code></td><td>启动前编译到 <code>.vext/preload/*.mjs</code> 再注入</td><td style="text-align:center">✅ 推荐</td></tr></tbody></table></div>
 <blockquote>
 <p>推荐优先使用 <code>.mjs</code> / <code>.mts</code>，语义最清晰。</p>
@@ -209,26 +150,6 @@
 <span class="line"><span style="color:var(--shiki-foreground)">  }</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">}</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <h4 class="rp-toc-include" id="字段格式"><a href="#字段格式" class="rp-header-anchor rp-link" aria-hidden="true">#</a>字段格式</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>格式</th><th>示例</th><th>说明</th></tr></thead><tbody><tr><td>字符串</td><td><code>&quot;./dist/init.js&quot;</code></td><td>单个预加载脚本</td></tr><tr><td>数组</td><td><code>[&quot;./dist/a.js&quot;, &quot;./dist/b.js&quot;]</code></td><td>多个脚本，按数组顺序注入</td></tr></tbody></table></div>
 <p>路径相对于包根目录（<code>node_modules/&lt;package&gt;/</code>），由 CLI 自动解析为绝对路径。</p>
 <h4 class="rp-toc-include" id="观测sdk接入示例"><a href="#观测sdk接入示例" class="rp-header-anchor rp-link" aria-hidden="true">#</a>观测SDK接入示例</h4>
@@ -241,64 +162,9 @@
 <span class="line"><span style="color:var(--shiki-foreground)">}</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p>声明和文件有效时，<code>vext start</code> / <code>vext dev</code>会注入对应脚本。实际instrumentation支持的模块/版本、SDK配置及上报状态仍需按该SDK验证；脚本被注入不等于所有数据库追踪都已生效。接入步骤见<a href="/zh/examples/opentelemetry.html" class="rp-link">OpenTelemetry示例</a>。</p>
 <h2 class="rp-toc-include" id="适用场景"><a href="#适用场景" class="rp-header-anchor rp-link" aria-hidden="true">#</a>适用场景</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>场景</th><th>说明</th></tr></thead><tbody><tr><td><strong>OpenTelemetry SDK</strong></td><td>必须在模块加载前初始化，才能 monkey-patch HTTP/DB 客户端</td></tr><tr><td><strong>APM 工具</strong></td><td>Datadog、New Relic 等 APM agent 同理</td></tr><tr><td><strong>全局 polyfill</strong></td><td>需要在所有代码执行前注入的全局补丁</td></tr><tr><td><strong>进程级配置桥接</strong></td><td>例如设置环境变量，让 bootstrap provider 在配置阶段读取</td></tr></tbody></table></div>
 <h2 class="rp-toc-include" id="preload-与-bootstrap-config-provider-的边界"><a href="#preload-与-bootstrap-config-provider-的边界" class="rp-header-anchor rp-link" aria-hidden="true">#</a>preload 与 bootstrap config provider 的边界</h2>
 <p><code>preload</code> 和 <code>src/config/bootstrap.ts</code> 都发生在应用完全启动前，但职责不同：</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>能力</th><th>preload</th><th>bootstrap config provider</th></tr></thead><tbody><tr><td>执行时机</td><td>应用入口模块执行前（<code>--import</code>）</td><td>配置 merge / validate / freeze 之前</td></tr><tr><td>主要职责</td><td>SDK 初始化、环境桥接、monkey patch、全局 polyfill</td><td>返回结构化配置补丁</td></tr><tr><td>是否参与配置优先级链</td><td>❌</td><td>✅</td></tr><tr><td>是否适合作为远程数据库配置主路径</td><td>❌</td><td>✅</td></tr></tbody></table></div>
 <p>推荐做法：</p>
 <ul>
@@ -308,31 +174,6 @@
 <li>两者可以配合：preload 先准备 SDK、token cache 或环境变量，provider 再读取这些状态产出 patch</li>
 </ul>
 <h2 class="rp-toc-include" id="三种启动模式"><a href="#三种启动模式" class="rp-header-anchor rp-link" aria-hidden="true">#</a>三种启动模式</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>模式</th><th style="text-align:center">preload 生效？</th><th>说明</th></tr></thead><tbody><tr><td><code>vext start</code> / <code>vext dev</code></td><td style="text-align:center">✅</td><td>CLI 自动发现并注入 <code>--import</code></td></tr><tr><td><code>node --import &lt;path&gt; ./entry.mjs</code></td><td style="text-align:center">✅</td><td>自建入口手动加载脚本；入口本身由应用提供</td></tr><tr><td><code>node ./entry.mjs</code>（未设置任何preload）</td><td style="text-align:center">❌</td><td>不会自动扫描Vext的preload约定</td></tr></tbody></table></div>
 <blockquote>
 <p>推荐使用 <code>vext start</code> / <code>vext dev</code>，享受自动注入的便利。</p>
@@ -397,46 +238,6 @@
 <span class="line"><span style="color:var(--shiki-foreground)">}</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p>上例的sdk.js和包构建过程由包作者提供，构建后检查声明指向的文件已包含在发布包中。消费者把该包声明为直接依赖并安装后，vext start/dev才会发现；仅作为传递依赖不满足扫描条件，生产必要SDK也不应仅存在于被省略的devDependencies中。</p>
 <h2 class="rp-toc-include" id="排查与复验"><a href="#排查与复验" class="rp-header-anchor rp-link" aria-hidden="true">#</a>排查与复验</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>症状</th><th>原因与处理</th><th>复验</th></tr></thead><tbody><tr><td>脚本没执行</td><td>核对启动方式、直接依赖声明/安装、文件扩展名与目标路径</td><td>用上方preload-info读取实际值</td></tr><tr><td>改源码生产无变化</td><td>start读取已选产物preload</td><td>重建并重启后请求</td></tr><tr><td>两个源目录冲突</td><td>src/preload与历史preload都有受支持文件</td><td>合并到规范目录后启动</td></tr><tr><td>TS编译失败/缓存冲突</td><td>查看具体文件；修复语法或外部改动，不能以旧缓存冒充新版本</td><td>重新启动且检查新值</td></tr><tr><td>SDK重复初始化</td><td>手工参数、NODE_OPTIONS或多进程重复入口</td><td>每个PID分别核对初始化次数</td></tr><tr><td>port未改变</td><td>检查local/provider/CLI覆盖以及配置是否读取变量</td><td>清除覆盖后按完整示例重试</td></tr></tbody></table></div>
 <h2 class="rp-toc-include" id="下一步"><a href="#下一步" class="rp-header-anchor rp-link" aria-hidden="true">#</a>下一步</h2>
 <ul>

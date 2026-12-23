@@ -5,12 +5,12 @@
 <title>定时任务 Jobs - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-49cf14172022.19fd061f53.js" as="script">
+<link rel="preload" href="/static/js/async/route-49cf14172022.a8932924d4.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -83,112 +83,8 @@
 <p>入口检查一次 <code>signal</code> 只能取消尚未开始的工作。长任务应在循环及异步步骤之间持续检查，把 <code>signal</code> 传给支持取消的 I/O；驱动不支持时使用其原生取消能力。框架无法强行中断忽略取消的函数，也不能撤销已经发生的副作用。</p>
 <h2 class="rp-toc-include" id="job-完整配置"><a href="#job-完整配置" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Job 完整配置</h2>
 <p><a href="/" class="rp-link" id="job-options"></a></p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>字段</th><th>类型</th><th>必填</th><th>默认值</th><th>用途与何时配置</th></tr></thead><tbody><tr><td><code>name</code></td><td><code>string</code></td><td>否</td><td>任务相对路径推导</td><td>稳定任务标识；需要 Redis 协调的任务建议显式设置，避免移动文件改变身份</td></tr><tr><td><code>description</code></td><td><code>string</code></td><td>否</td><td>无</td><td>业务用途描述，也是文档摘要/描述的回退</td></tr><tr><td><code>tags</code></td><td><code>string[]</code></td><td>否</td><td>无</td><td>文档分类和检索，与 <code>docs.tags</code> 合并去重</td></tr><tr><td><code>docs</code></td><td><code>object</code></td><td>否</td><td>无</td><td>文档元数据，见下表；不影响调度</td></tr><tr><td><code>enabled</code></td><td><code>boolean</code></td><td>否</td><td><code>true</code></td><td>单任务开关；关闭后仍导入模块、校验定义并检查重名</td></tr><tr><td><code>cron</code></td><td><code>string</code></td><td>是</td><td>无</td><td>显式 Cron 计划，支持 5/6/7 字段及下述宏；没有默认表达式</td></tr><tr><td><code>timezone</code></td><td><code>string</code></td><td>否</td><td><code>jobs.timezone</code> 或 <code>UTC</code></td><td>任务业务时区，须被 <code>Intl.DateTimeFormat</code> 接受，推荐 IANA 名称</td></tr><tr><td><code>leaseTtl</code></td><td><code>number</code></td><td>否</td><td><code>jobs.redis.leaseTtl</code> 或 <code>30000</code></td><td>Redis 租约毫秒数，安全整数且至少 <code>1000</code>；Local/IPC 中不使用但仍校验</td></tr><tr><td><code>handler</code></td><td><code>function</code></td><td>是</td><td>无</td><td>同步或异步业务入口，返回值不保存；异常记录后等待未来周期，不自动重试</td></tr></tbody></table></div>
 <p><a href="/" class="rp-link" id="job-docs"></a></p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>字段</th><th>类型</th><th>默认值</th><th>文档用途</th></tr></thead><tbody><tr><td><code>docs.summary</code></td><td><code>string</code></td><td>无</td><td>摘要回退值，JSDoc 摘要优先</td></tr><tr><td><code>docs.description</code></td><td><code>string</code></td><td>无</td><td>文档描述，优先于顶层 <code>description</code>，JSDoc 描述仍优先</td></tr><tr><td><code>docs.tags</code></td><td><code>string[]</code></td><td>无</td><td>与顶层 <code>tags</code> 和 <code>jobs</code> 分类合并去重</td></tr></tbody></table></div>
 <p>例如，以下是<strong>替换上面任务文件</strong>的完整配置，不是在同一文件追加第二个 Job。它依赖已注册的 <code>order</code> Service：</p>
 <div class="rp-codeblock language-typescript"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="typescript"><code><span class="line"><span style="color:var(--shiki-token-comment)">// src/jobs/order/cleanup.ts</span></span>
@@ -214,73 +110,9 @@
 <p><code>leaseTtl</code> 不是 handler 超时：Redis 模式执行期间会续租，任务可以运行超过 TTL。任务级值覆盖全局 Redis TTL；只在需要区别于默认租约策略时设置。</p>
 <h3 class="rp-toc-include" id="handler-上下文"><a href="#handler-上下文" class="rp-header-anchor rp-link" aria-hidden="true">#</a>handler 上下文</h3>
 <p><a href="/" class="rp-link" id="job-context"></a></p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>字段</th><th>含义与用法</th></tr></thead><tbody><tr><td><code>app</code></td><td>已就绪的应用，访问 <code>app.services</code> 和插件扩展；没有 HTTP 的 <code>req/res</code> 或当前用户</td></tr><tr><td><code>name</code></td><td>加载后有效任务名，可用于日志或业务标识</td></tr><tr><td><code>scheduledAt</code></td><td>当前计划点的 <code>Date</code>，不是实际开始时间；可用于延迟监控或业务幂等键</td></tr><tr><td><code>signal</code></td><td>应用关闭、协调失效等情况下请求协作取消；长任务持续检查</td></tr><tr><td><code>logger</code></td><td>应用 logger；框架还会独立记录任务状态和耗时</td></tr></tbody></table></div>
 <h2 class="rp-toc-include" id="cron-与时区"><a href="#cron-与时区" class="rp-header-anchor rp-link" aria-hidden="true">#</a>cron 与时区</h2>
 <h3 class="rp-toc-include" id="cron-表达式"><a href="#cron-表达式" class="rp-header-anchor rp-link" aria-hidden="true">#</a>cron 表达式</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>格式</th><th>字段顺序</th><th>示例与含义</th></tr></thead><tbody><tr><td>五字段</td><td>分、时、日、月、星期</td><td><code>0 3 * * *</code>：每天 03:00；<code>*/5 * * * *</code>：每五分钟</td></tr><tr><td>每分钟</td><td>五字段</td><td><code>* * * * *</code>：每分钟第 0 秒</td></tr><tr><td>六字段</td><td>秒、分、时、日、月、星期</td><td><code>*/5 * * * * *</code>：每五秒；<code>0 */5 * * * *</code>：每五分钟第 0 秒</td></tr><tr><td>七字段</td><td>秒、分、时、日、月、星期、年</td><td><code>0 0 9 1 1 * 2027</code>：2027 年 1 月 1 日 09:00</td></tr><tr><td>工作日</td><td>五字段，星期 1–5</td><td><code>0 9 * * 1-5</code>：周一至周五 09:00</td></tr></tbody></table></div>
 <p>支持 <code>@yearly</code>、<code>@annually</code>、<code>@monthly</code>、<code>@weekly</code>、<code>@daily</code>、<code>@midnight</code>、<code>@hourly</code>；<code>@daily</code> 表示有效时区的每天午夜。日历扩展由所安装 Croner 解析，例如 <code>0 0 L * *</code>（每月最后一天）、<code>0 0 1W * *</code>（最接近每月 1 日的工作日）、<code>0 9 * * MON#2</code>（每月第二个周一）。工作日表达式不包含节假日日历。</p>
 <p><strong>日期与星期同时填写时，默认 OR。</strong> <code>0 0 1 * MON</code> 匹配每月 1 日或周一；<code>0 0 1 * +MON</code> 使用显式 <code>+</code> 表示同时满足。以 UTC 的 2026 年 1 月 2 日为起点，前者下次为 1 月 5 日，后者为 6 月 1 日。</p>
@@ -322,53 +154,6 @@
 <p><code>dir</code> 相对 <code>src</code>，此例发现 <code>src/tasks/**</code>，构建后对应输出根下的 <code>tasks</code>。不要写 <code>src/tasks</code>、绝对路径或 <code>..</code>。<code>include</code> <strong>替换</strong>默认包含，<code>exclude</code> 在内置忽略上<strong>追加</strong>排除。它们匹配实际文件名，不会把 <code>**/*.ts</code> 自动改成生产的 <code>.js</code>；需要同时匹配源码与输出时包含两者。<code>include: []</code> 不发现任务。</p>
 <h2 class="rp-toc-include" id="按环境启停与全局配置"><a href="#按环境启停与全局配置" class="rp-header-anchor rp-link" aria-hidden="true">#</a>按环境启停与全局配置</h2>
 <p><a href="/" class="rp-link" id="jobs-options"></a></p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>参数</th><th>类型</th><th>默认值</th><th>配置作用</th></tr></thead><tbody><tr><td><code>jobs.enabled</code></td><td><code>boolean</code></td><td><code>true</code></td><td>关闭整个应用的任务发现和调度；配置结构仍校验</td></tr><tr><td><code>jobs.dir</code></td><td><code>string</code></td><td><code>&quot;jobs&quot;</code></td><td>相对 <code>src</code> 的目录，递归扫描；不能越出项目边界</td></tr><tr><td><code>jobs.include</code></td><td><code>string[]</code></td><td><code>[&quot;**/*.{ts,js,mjs,cjs,mts,cts}&quot;]</code></td><td>替换默认匹配，兼顾生产输出扩展；空数组无任务</td></tr><tr><td><code>jobs.exclude</code></td><td><code>string[]</code></td><td><code>[]</code></td><td>追加排除，无法重新纳入内置忽略文件</td></tr><tr><td><code>jobs.timezone</code></td><td><code>string</code></td><td><code>&quot;UTC&quot;</code></td><td>多数任务共用的时区（<code>Intl.DateTimeFormat</code> 可接受，推荐 IANA 名称），单任务可覆盖</td></tr><tr><td><code>jobs.redis</code></td><td><code>object</code></td><td>不配置</td><td>显式开启共享 Redis 协调；未配置时按部署方式用 Local/IPC</td></tr></tbody></table></div>
 <p>完整配置可以写成下面的<strong>配置片段</strong>，合并到项目现有配置；通常只需设置与默认值不同的字段：</p>
 <div class="rp-codeblock language-typescript"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="typescript"><code><span class="line"><span style="color:var(--shiki-token-comment)">// src/config/default.ts</span></span>
@@ -386,31 +171,6 @@
 <span class="line"><span style="color:var(--shiki-token-keyword)">export</span><span style="color:var(--shiki-token-keyword)"> default</span><span style="color:var(--shiki-foreground)"> { jobs</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-foreground)"> { enabled</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span><span style="color:var(--shiki-foreground)"> } };</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p>只关闭一个任务，在其定义中设置 <code>enabled: false</code>。全局关闭跳过任务发现和模块导入；单任务关闭仍导入、校验定义、TTL 和名称。两者都不跳过配置合法性校验。配置按现有 <a href="/zh/guide/configuration.html" class="rp-link">profile 合并规则</a>生效，开发覆盖不会自动关闭生产任务。</p>
 <h2 class="rp-toc-include" id="选择部署方式"><a href="#选择部署方式" class="rp-header-anchor rp-link" aria-hidden="true">#</a>选择部署方式</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>部署方式</th><th>最少配置</th><th>协调范围</th></tr></thead><tbody><tr><td>一个应用进程</td><td>不配置 Redis</td><td>当前进程内，同名任务不重叠</td></tr><tr><td>一个内置 Cluster</td><td>配置 <code>cluster</code> 即可</td><td>当前 Master 管理的 Worker 自动通过 Master IPC 协调</td></tr><tr><td>多个独立进程、PM2 应用、容器或多机副本</td><td>需要共享协调时，每副本显式配置 Jobs Redis</td><td>同一 Redis 目标、有效前缀及任务身份</td></tr></tbody></table></div>
 <p>例如一个内置 Cluster 开启 4 个 Worker：</p>
 <div class="rp-codeblock language-typescript"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="typescript"><code><span class="line"><span style="color:var(--shiki-token-comment)">// src/config/production.ts — 合并到现有配置</span></span>
@@ -430,53 +190,6 @@
 <p>在各副本启动环境中设置指向同一实际共享服务的 <code>VEXT_REDIS_URL</code>，例如 <code>redis://redis.internal:6379/0</code>；<code>redis.internal</code> 是示意主机名，替换为实际地址。<code>127.0.0.1</code> 仅适合同一台机器的测试，不能表示不同主机共用 Redis。框架不因存在环境变量就自动开启 Redis；需要显式 <code>jobs.redis</code> 对象。已有环境 URL 时，也可使用：</p>
 <div class="rp-codeblock language-typescript"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="typescript"><code><span class="line"><span style="color:var(--shiki-token-keyword)">export</span><span style="color:var(--shiki-token-keyword)"> default</span><span style="color:var(--shiki-foreground)"> { jobs</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-foreground)"> { redis</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-foreground)"> {} } };</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p><a href="/" class="rp-link" id="redis-options"></a></p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>参数</th><th>类型</th><th>默认值/优先级</th><th>配置作用与适用情况</th></tr></thead><tbody><tr><td><code>jobs.redis.client</code></td><td>ioredis 兼容对象</td><td>无，优先于地址</td><td>接入调用方管理的客户端；调用方负责连接选项、错误处理和关闭</td></tr><tr><td><code>jobs.redis.url</code></td><td><code>string</code></td><td>无，高于 <code>uri</code> 与环境变量</td><td>常用 Redis URL；Jobs 创建并关闭连接</td></tr><tr><td><code>jobs.redis.uri</code></td><td><code>string</code></td><td>无，低于 <code>url</code></td><td>URL 别名，通常只填一种</td></tr><tr><td><code>jobs.redis.namespace</code></td><td><code>string</code></td><td>根据项目包名、profile、运行模式生成</td><td>同一应用副本通常省略；共用 Redis 的不同业务需隔离时设置</td></tr><tr><td><code>jobs.redis.keyPrefix</code></td><td><code>string</code></td><td>根据 namespace 生成</td><td>完整逻辑前缀覆盖，优先于 namespace；通常不必填写</td></tr><tr><td><code>jobs.redis.leaseTtl</code></td><td><code>number</code></td><td><code>30000</code> 毫秒</td><td>Redis 默认运行租约，可由任务覆盖；安全整数且至少 <code>1000</code></td></tr></tbody></table></div>
 <p>连接优先级为 <strong>client &gt; url &gt; uri &gt; VEXT_REDIS_URL &gt; REDIS_URL</strong>。无效 <code>client</code> 不回退 URL；显式空 <code>url</code> 不会继续取环境变量。有启用任务但没有可用 Redis 地址/客户端，或连接初始化失败时拒绝启动。</p>
 <p>默认 namespace 组合包名、<code>VEXT_CONFIG</code>（缺省 <code>default</code>）和 <code>NODE_ENV</code>（缺省 <code>production</code>），标准 CLI 提供 profile/运行模式；默认逻辑前缀为 <code>vext:&lt;namespace&gt;:job:</code>。自动值适合同一应用的普通副本，不需要到处配置。不同包名、profile 或运行模式默认隔离；如果有意让不同项目共享任务协调，可显式设置同一 namespace：</p>
@@ -495,43 +208,6 @@
 <p>有效租约优先级为 <strong>Job.leaseTtl &gt; jobs.redis.leaseTtl &gt; 30000 ms</strong>。在已有任务定义中设置 <code>leaseTtl: 60_000</code> 即覆盖上例全局的 30 秒；未设置的任务继续继承。无需为调整 TTL 修改任务名或 Redis 前缀。</p>
 <p>执行期间自动续租，长任务不必将 TTL 设成全部执行时长。Local/IPC 模式不使用 Redis TTL，但仍要求字段合法。TTL 不能用来强制结束任务；<code>shutdown.timeout</code> 是<strong>秒</strong>，表示整个应用共享的关闭预算，也不是每个 Job 各自的执行超时。</p>
 <h2 class="rp-toc-include" id="重叠失败与关闭"><a href="#重叠失败与关闭" class="rp-header-anchor rp-link" aria-hidden="true">#</a>重叠、失败与关闭</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>情况</th><th>框架行为与业务处理</th></tr></thead><tbody><tr><td>上次同名任务未结束</td><td>跳过本次点，不排队；其他任务仍可并行</td></tr><tr><td>handler 抛异常</td><td>记录失败，后续未来周期继续；不自动重试</td></tr><tr><td>跨周期延迟、停机</td><td>跳过旧点，只考虑未来点，不补跑</td></tr><tr><td>Redis 申请资格失败</td><td>跳过该点，不降级；未失租的健康实例可尝试未来点</td></tr><tr><td>Redis 续租失败、过晚或到期</td><td>该 Worker 停止全部新任务、请求取消并关闭/替换；重连不恢复原 Worker 的资格</td></tr><tr><td>应用关闭</td><td>先停止触发与新准入，再请求取消、在共享预算内等待，最后清理协调器及业务依赖</td></tr><tr><td>内置 Cluster 的 Master 通道丢失</td><td>停止新任务并请求取消、关闭，不退回 Local</td></tr></tbody></table></div>
 <p>同一健康协调域里，同名任务同一计划点最多取得一次执行资格。取得资格后崩溃可能漏掉这次工作，快速完成或租约过期不会把已消费点变成可重新执行的任务。内置 IPC 状态不跨新的 Master 持久化；网络分区、Redis 状态丢失或业务忽略取消也不能保证副作用恰好一次。关键业务使用唯一键、事务等幂等措施；可靠投递、历史和进度由业务存储或独立队列承担。</p>
 <p>存在启用 Jobs 时，必要 <code>onReady</code> 失败会阻止启动并清理，避免任务调用未就绪依赖；无启用 Jobs 时保持原有日志隔离。观察性的 <code>app:ready</code> 回调不等同于必要初始化。开发中任务文件及已加载的相关依赖改变会冷重启，旧调度器先关闭，自定义任务目录也遵循此规则。</p>
@@ -577,51 +253,6 @@
 <p>然后用项目实际启动方式验证至少一个未来计划点。一个内置 Cluster 的 IPC 需要真实 Master/Worker 验证；独立副本共享 Redis 需要真实 Redis 集成验证，helper 不能替代它们。用真实 Redis 时使用真实计划时间，不用 1970 年的受控时钟申请资格。</p>
 <p>启动日志包含发现/启用/禁用数量和 mode；执行日志包含 name、scheduledAt、PID/Worker、startedAt、duration、status 和 skipReason。<code>nextRunAt</code> 只是按当前配置计算的下一计划时间，不承诺必然执行。Redis 时钟偏差诊断给出 RTT 与偏差区间，不会修改系统时钟；各副本仍应保持时钟同步。</p>
 <h2 class="rp-toc-include" id="故障排查"><a href="#故障排查" class="rp-header-anchor rp-link" aria-hidden="true">#</a>故障排查</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>现象</th><th>检查与处理</th></tr></thead><tbody><tr><td>没有发现任务</td><td>检查 <code>jobs.enabled</code>、相对 <code>src</code> 的目录、include/exclude 和生产实际扩展名</td></tr><tr><td>任务发现但一直未运行</td><td>检查单任务开关、Cron/时区、是否尚未到未来点、必要初始化和 Worker 激活错误</td></tr><tr><td>单个内置 Cluster 要求填写 Redis</td><td>Jobs 本身不要求；核对是否显式设置了 <code>jobs.redis</code> 或实际存在多个独立应用</td></tr><tr><td>独立副本重复执行</td><td>检查共享 Redis/有效前缀、稳定任务名、profile/运行模式，以及是否存在混合旧定义</td></tr><tr><td>长任务某些点没有执行</td><td>同名重叠会跳过；TTL 自动续租，不是任务执行时限</td></tr><tr><td>Redis 故障后 Worker 不再接受任务</td><td>若已失租，应完成关闭/替换或重启；单纯重连不恢复原资格</td></tr><tr><td>静态 Docs/MCP 只有 unknown</td><td>简化为可识别默认定义，检查依赖与动态字段；不要把静态未知解释成实际失败或成功</td></tr><tr><td>改了 Job 却仍运行旧逻辑</td><td>确认开发冷重启完成；生产重新构建并按实际部署方式替换进程</td></tr><tr><td>需要手动执行一次任务</td><td>不支持 run-now；handler 保持精简、只调用 Service 方法，需要时从管理路由或脚本直接调用该 Service</td></tr></tbody></table></div>
 <p>进一步查阅 <a href="/zh/api/jobs.html" class="rp-link">API</a>、<a href="/zh/specification/jobs.html" class="rp-link">执行契约</a>、<a href="/zh/guide/deployment.html" class="rp-link">部署</a>和<a href="/zh/guide/testing.html#%E6%B5%8B%E8%AF%95-jobs" class="rp-link">测试</a>。</p><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"><div class="rp-last-updated"><p>最后更新于<!-- -->: <span>2026/10/23 09:48:50</span></p></div></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><a href="/zh/guide/services.html" class="rp-prev-next-page__item rp-prev-next-page__prev rp-link"><span class="rp-prev-next-page__item__desc">上一页</span><span class="rp-prev-next-page__item__title"><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon rp-prev-next-page__rotate_180"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg><span>服务层</span></span></a><a href="/zh/guide/middleware.html" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">下一页</span><span class="rp-prev-next-page__item__title"><span>中间件</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#创建第一个任务" class="rp-toc-item rp-link" title="创建第一个任务" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">创建第一个任务</span></a><a href="#调用-service-与协作取消" class="rp-toc-item rp-link" title="调用 Service 与协作取消" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">调用 Service 与协作取消</span></a><a href="#job-完整配置" class="rp-toc-item rp-link" title="Job 完整配置" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Job 完整配置</span></a><a href="#handler-上下文" class="rp-toc-item rp-link" title="handler 上下文" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">handler 上下文</span></a><a href="#cron-与时区" class="rp-toc-item rp-link" title="cron 与时区" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">cron 与时区</span></a><a href="#cron-表达式" class="rp-toc-item rp-link" title="cron 表达式" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">cron 表达式</span></a><a href="#计划类别与未来点" class="rp-toc-item rp-link" title="计划类别与未来点" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">计划类别与未来点</span></a><a href="#发现导出与名称" class="rp-toc-item rp-link" title="发现、导出与名称" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">发现、导出与名称</span></a><a href="#自定义目录与过滤" class="rp-toc-item rp-link" title="自定义目录与过滤" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">自定义目录与过滤</span></a><a href="#按环境启停与全局配置" class="rp-toc-item rp-link" title="按环境启停与全局配置" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">按环境启停与全局配置</span></a><a href="#选择部署方式" class="rp-toc-item rp-link" title="选择部署方式" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">选择部署方式</span></a><a href="#多个独立副本共享-redis" class="rp-toc-item rp-link" title="多个独立副本共享 Redis" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">多个独立副本共享 Redis</span></a><a href="#调整单个任务的租约" class="rp-toc-item rp-link" title="调整单个任务的租约" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">调整单个任务的租约</span></a><a href="#重叠失败与关闭" class="rp-toc-item rp-link" title="重叠、失败与关闭" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">重叠、失败与关闭</span></a><a href="#查看任务文档" class="rp-toc-item rp-link" title="查看任务文档" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">查看任务文档</span></a><a href="#测试与观察" class="rp-toc-item rp-link" title="测试与观察" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">测试与观察</span></a><a href="#故障排查" class="rp-toc-item rp-link" title="故障排查" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">故障排查</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
     <div id="__rspress_modal_container"></div>

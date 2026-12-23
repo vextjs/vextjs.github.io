@@ -5,12 +5,12 @@
 <title>运行时 Hooks - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-725a12a16474.1bce79c605.js" as="script">
+<link rel="preload" href="/static/js/async/route-725a12a16474.db1cfdcace.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -179,36 +179,6 @@
 <span class="line"><span style="color:var(--shiki-foreground)">  };</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">});</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <h2 class="rp-toc-include" id="执行策略"><a href="#执行策略" class="rp-header-anchor rp-link" aria-hidden="true">#</a>执行策略</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>事件</th><th>异步</th><th>错误策略</th></tr></thead><tbody><tr><td><code>request:start</code>（matched=true）、<code>route:matched</code>、<code>validation:success</code>、<code>handler:before</code>、<code>fetch:before</code>、<code>proxy:before</code>、用户<code>plugin:beforeSetup</code>、<code>server:beforeListen</code></td><td>可await</td><td>向调用者传播，阻止后续步骤</td></tr><tr><td><code>response:before</code>、<code>service:beforeCall</code></td><td>不允许</td><td>同步抛出，调用失败</td></tr><tr><td><code>request:start</code>（404的matched=false）、<code>route:notFound</code>、<code>validation:error</code>、<code>handler:after/error</code>、<code>fetch:after/error</code>、<code>proxy:after/error</code>、<code>routes:ready</code>、<code>app:ready/close</code></td><td>可await</td><td>safe：记录hook异常，继续原流程</td></tr><tr><td><code>response:after</code>、<code>error:beforeResponse/afterResponse</code>、<code>service:loaded/reloaded/afterCall/error</code>、<code>cache:*</code>、<code>plugin:afterSetup/error</code>、<code>openapi:*</code></td><td>不允许</td><td>safe同步：记录异常，继续原流程</td></tr></tbody></table></div>
 <p>表中使用<code>a/b</code>缩写表示分别的事件名，不能把缩写传给on。内置MonSQLize的plugin:beforeSetup由独立启动流程safe同步触发，不应套用用户插件的传播策略。</p>
 <p>所有标注同步的事件都是同步生命周期，不允许返回 Promise；部分公开泛型目前不能在 TypeScript 层阻止 async，运行时仍会按上述策略抛错或记录异常。检测到返回 Promise 不等于取消已开始的异步操作。safe 只表示监听器异常被记录，不代表异步 handler 不耗时、不被等待，也不保证业务本身成功。不要在 hook 中返回永不结束的 Promise。</p>
@@ -216,173 +186,10 @@
 <p>监听器按注册顺序执行，同一函数引用由Set去重。带返回值的事件取最后一个非undefined结果，<strong>不会合并多个监听器返回的patch</strong>，也不会将前一个返回值自动作为后一个payload。需要统一改data/status/headers时集中返回一个patch；不要假定两个返回不同字段的hook会累积生效。直接修改可变payload是另一种行为，应明确协作边界。</p>
 <p>OpenAPI支持同步返回<code>{ document }</code>或含openapi字段的完整文档；仅返回局部info对象不构成完整替换。钩子不会替代静态路由合同，更多字段见<a href="/zh/api/app.html#apphooks" class="rp-link">app.hooks API</a>。</p>
 <h2 class="rp-toc-include" id="可用-hook"><a href="#可用-hook" class="rp-header-anchor rp-link" aria-hidden="true">#</a>可用 Hook</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>名称</th><th>触发点</th></tr></thead><tbody><tr><td><code>request:start</code></td><td>全局 request-hook 位置（在请求元数据/requestId/认证上下文之后）；404 兜底也会触发，<code>matched=false</code></td></tr><tr><td><code>route:matched</code></td><td>adapter 匹配路由后、执行校验和 handler 前</td></tr><tr><td><code>route:notFound</code></td><td>没有路由匹配，404 响应发送前</td></tr><tr><td><code>validation:success</code></td><td>路由 <code>validate</code> 全部通过，<code>next()</code> 前</td></tr><tr><td><code>validation:error</code></td><td>路由 <code>validate</code> 失败，抛出 <code>VextValidationError</code> 前</td></tr><tr><td><code>handler:before</code></td><td>业务 handler 调用前</td></tr><tr><td><code>handler:after</code></td><td>handler 成功返回并等待框架记录的响应发送流程后；流响应会等待收束，不等于客户端确认接收</td></tr><tr><td><code>handler:error</code></td><td>handler内部抛错/reject后；不覆盖所有前置中间件/校验错误</td></tr><tr><td><code>response:before</code></td><td><code>json/rawJson/text/html/render/stream/download/redirect</code> 发送前，可同步 patch <code>data/status/headers</code></td></tr><tr><td><code>response:after</code></td><td>响应发送流程结束；stream/download等待流结束/关闭/错误收束，不等于客户端确认收到全部字节</td></tr><tr><td><code>error:beforeResponse</code></td><td><code>error-handler</code> 写 JSON 错误响应前，可同步 patch <code>body/status</code></td></tr><tr><td><code>error:afterResponse</code></td><td>错误响应发送后</td></tr><tr><td><code>fetch:before</code></td><td><code>app.fetch</code> 出站前，可修改 <code>Headers</code></td></tr><tr><td><code>fetch:after</code></td><td><code>app.fetch</code> 返回 <code>Response</code> 后</td></tr><tr><td><code>fetch:error</code></td><td>实际请求/重试流程因网络错误、超时或取消而终止时；HTTP 错误状态仍通过 <code>fetch:after</code> 通知</td></tr><tr><td><code>proxy:before</code></td><td><code>app.fetch.proxy</code> 解析上游请求后、发送前</td></tr><tr><td><code>proxy:after</code></td><td><code>app.fetch.proxy</code> 收到上游响应后、透传前</td></tr><tr><td><code>proxy:error</code></td><td><code>app.fetch.proxy</code> 本地错误、超时或上游网络失败时</td></tr><tr><td><code>service:loaded</code></td><td>service 冷启动加载并挂载后</td></tr><tr><td><code>service:reloaded</code></td><td>dev soft reload 重新实例化 service 后</td></tr><tr><td><code>service:beforeCall</code></td><td>service 方法调用前</td></tr><tr><td><code>service:afterCall</code></td><td>service 方法成功返回后</td></tr><tr><td><code>service:error</code></td><td>service 方法抛错或 reject 后</td></tr><tr><td><code>cache:hit</code>、<code>cache:miss</code>、<code>cache:write</code>、<code>cache:error</code></td><td>路由级响应缓存读写生命周期</td></tr><tr><td><code>plugin:beforeSetup</code>、<code>plugin:afterSetup</code>、<code>plugin:error</code></td><td>插件 <code>setup()</code> 前后和失败；插件不能观察自己的 <code>beforeSetup</code></td></tr><tr><td><code>routes:ready</code></td><td>路由扫描和注册完成后</td></tr><tr><td><code>openapi:beforeGenerate</code>、<code>openapi:afterGenerate</code></td><td>OpenAPI 文档生成前后；<code>afterGenerate</code> 可同步替换 document</td></tr><tr><td><code>server:beforeListen</code></td><td>HTTP server 开始监听前</td></tr><tr><td><code>app:ready</code></td><td><code>phase=before/after</code> 区分 onReady 执行前后；正常 CLI 启动在监听后触发</td></tr><tr><td><code>app:close</code></td><td><code>phase=before/after</code> 区分 shutdown 关闭处理前后；受整体关闭期限限制</td></tr></tbody></table></div>
 <p>监听器只能观察注册之后触发的事件。例如用户插件无法观察已经完成的内置 MonSQLize 初始化，也不能在 setup 内回看自己的 plugin:beforeSetup。<code>app:ready</code> / <code>app:close</code> 每次正常生命周期有 before 与 after 两个阶段，统计时按 phase 区分；在 onClose 中注销 app:close 监听器后，它不再接收随后触发的 after。</p>
+<p>启动及 Dev 路由重载时，每次成功完成文件路由加载都会触发一次 <code>routes:ready</code>。路由目录为空或不存在时，仍传入 <code>count: 0</code>、<code>routes: []</code> 以及本次加载的 collector。事件发生在生成 OpenAPI 和启用请求处理器之前。扫描或注册路由失败时不触发该事件。</p>
 <h2 class="rp-toc-include" id="排查与复验"><a href="#排查与复验" class="rp-header-anchor rp-link" aria-hidden="true">#</a>排查与复验</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>症状</th><th>判断与处理</th><th>复验</th></tr></thead><tbody><tr><td>validation成功计数少</td><td>检查是否有validate、是否被认证/缓存提前短路</td><td>对照hello与plain请求</td></tr><tr><td>must be synchronous</td><td>同步事件误用了async/Promise</td><td>改为同步处理后重试</td></tr><tr><td>patch只剩一部分</td><td>多监听器返回值不会自动合并</td><td>集中一个patch并检查实际响应</td></tr><tr><td>hook异常日志但请求成功</td><td>事件采用safe通知；检查原业务状态</td><td>用执行策略表与请求结果分别判断</td></tr><tr><td>监听重复/占用资源</td><td>闭包函数重复注册、缺少off/清理</td><td>关闭或注销后用has检查</td></tr></tbody></table></div>
 <h2 class="rp-toc-include" id="更多参考"><a href="#更多参考" class="rp-header-anchor rp-link" aria-hidden="true">#</a>更多参考</h2>
 <ul>
@@ -390,7 +197,7 @@
 <li><a href="/zh/guide/plugins.html" class="rp-link">插件中注册运行时 hooks</a></li>
 <li><a href="/zh/guide/fetch.html" class="rp-link">Fetch / Proxy hooks</a></li>
 <li><a href="/zh/guide/openapi.html" class="rp-link">OpenAPI hooks</a></li>
-</ul><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"><div class="rp-last-updated"><p>最后更新于<!-- -->: <span>2026/9/25 02:16:55</span></p></div></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><a href="/zh/guide/plugins.html" class="rp-prev-next-page__item rp-prev-next-page__prev rp-link"><span class="rp-prev-next-page__item__desc">上一页</span><span class="rp-prev-next-page__item__title"><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon rp-prev-next-page__rotate_180"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg><span>插件</span></span></a><a href="/zh/guide/request-context.html" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">下一页</span><span class="rp-prev-next-page__item__title"><span>请求上下文</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#三文件完整示例" class="rp-toc-item rp-link" title="三文件完整示例" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">三文件完整示例</span></a><a href="#注册与注销" class="rp-toc-item rp-link" title="注册与注销" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">注册与注销</span></a><a href="#常见场景" class="rp-toc-item rp-link" title="常见场景" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">常见场景</span></a><a href="#只记录校验通过的请求" class="rp-toc-item rp-link" title="只记录校验通过的请求" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">只记录校验通过的请求</span></a><a href="#响应发送前补-header" class="rp-toc-item rp-link" title="响应发送前补 header" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">响应发送前补 header</span></a><a href="#追踪-service-调用" class="rp-toc-item rp-link" title="追踪 service 调用" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">追踪 service 调用</span></a><a href="#监控出站请求和-proxy" class="rp-toc-item rp-link" title="监控出站请求和 proxy" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">监控出站请求和 proxy</span></a><a href="#修改-openapi-文档" class="rp-toc-item rp-link" title="修改 OpenAPI 文档" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">修改 OpenAPI 文档</span></a><a href="#执行策略" class="rp-toc-item rp-link" title="执行策略" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">执行策略</span></a><a href="#多监听器与patch" class="rp-toc-item rp-link" title="多监听器与patch" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">多监听器与patch</span></a><a href="#可用-hook" class="rp-toc-item rp-link" title="可用 Hook" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">可用 Hook</span></a><a href="#排查与复验" class="rp-toc-item rp-link" title="排查与复验" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">排查与复验</span></a><a href="#更多参考" class="rp-toc-item rp-link" title="更多参考" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">更多参考</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
+</ul><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"><div class="rp-last-updated"><p>最后更新于<!-- -->: <span>2026/12/22 10:00:00</span></p></div></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><a href="/zh/guide/plugins.html" class="rp-prev-next-page__item rp-prev-next-page__prev rp-link"><span class="rp-prev-next-page__item__desc">上一页</span><span class="rp-prev-next-page__item__title"><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon rp-prev-next-page__rotate_180"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg><span>插件</span></span></a><a href="/zh/guide/request-context.html" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">下一页</span><span class="rp-prev-next-page__item__title"><span>请求上下文</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#三文件完整示例" class="rp-toc-item rp-link" title="三文件完整示例" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">三文件完整示例</span></a><a href="#注册与注销" class="rp-toc-item rp-link" title="注册与注销" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">注册与注销</span></a><a href="#常见场景" class="rp-toc-item rp-link" title="常见场景" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">常见场景</span></a><a href="#只记录校验通过的请求" class="rp-toc-item rp-link" title="只记录校验通过的请求" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">只记录校验通过的请求</span></a><a href="#响应发送前补-header" class="rp-toc-item rp-link" title="响应发送前补 header" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">响应发送前补 header</span></a><a href="#追踪-service-调用" class="rp-toc-item rp-link" title="追踪 service 调用" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">追踪 service 调用</span></a><a href="#监控出站请求和-proxy" class="rp-toc-item rp-link" title="监控出站请求和 proxy" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">监控出站请求和 proxy</span></a><a href="#修改-openapi-文档" class="rp-toc-item rp-link" title="修改 OpenAPI 文档" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">修改 OpenAPI 文档</span></a><a href="#执行策略" class="rp-toc-item rp-link" title="执行策略" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">执行策略</span></a><a href="#多监听器与patch" class="rp-toc-item rp-link" title="多监听器与patch" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">多监听器与patch</span></a><a href="#可用-hook" class="rp-toc-item rp-link" title="可用 Hook" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">可用 Hook</span></a><a href="#排查与复验" class="rp-toc-item rp-link" title="排查与复验" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">排查与复验</span></a><a href="#更多参考" class="rp-toc-item rp-link" title="更多参考" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">更多参考</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
     <div id="__rspress_modal_container"></div>
   </body>
 </html>

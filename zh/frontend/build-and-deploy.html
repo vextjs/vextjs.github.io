@@ -5,12 +5,12 @@
 <title>构建与发布 - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-0162a849c2b3.74a45df652.js" as="script">
+<link rel="preload" href="/static/js/async/route-0162a849c2b3.7e15443d2b.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -63,35 +63,6 @@
 <h2 class="rp-toc-include" id="选择交付形态"><a href="#选择交付形态" class="rp-header-anchor rp-link" aria-hidden="true">#</a>选择交付形态</h2>
 <p>成功构建记录同时保存后端构建身份、profile、前端公开清单的 <code>buildId</code> 与字节摘要；只有公开清单和渲染清单都属于受管的同一代次，才提交成功位置。自动生成的部署清单携带同一前端 <code>buildId</code>，上传前校验代次与逐资源内容。手工清单未提供 <code>buildId</code> 时只能证明资源字节一致，不能证明构建代次。</p>
 <p><code>frontend.outDir</code> 和后端 <code>--outdir</code> 可显式指定服务目录外的独立输出，元数据使用规范化绝对路径；普通项目仍保存相对路径。框架拒绝与源码、其他服务或运行态重叠的目标，并保留产物文件名大小写。移动外部输出时需要重新构建记录；部署后的 Node 依赖必须能从实际输出目录按 Node 规则解析，框架不会把原开发机的依赖绝对路径写进生产包。</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>需求</th><th>默认值 / 配置</th><th>会发生什么</th><th>如何验证</th></tr></thead><tbody><tr><td>一个 Node 服务同时提供 HTML 和 assets</td><td>不设置 <code>assetBaseUrl</code></td><td><code>vext start</code> 同源提供公开清单内的文件</td><td>从应用 origin 请求页面和一个 hash asset</td></tr><tr><td>CDN 提供 immutable assets</td><td>设置绝对 <code>frontend.deploy.assetBaseUrl</code></td><td>生成的 JS/CSS URL 指向 CDN；HTML 与 SSR 仍由 Node runtime 负责</td><td>检查生成 HTML，再通过 CDN URL 请求资源</td></tr><tr><td>增量上传 assets</td><td><code>frontend.deploy.upload.enabled: true</code></td><td>由 <code>deploy-manifest.json</code> 按内容 hash 驱动上传</td><td>先执行 dry-run，再执行真实上传</td></tr></tbody></table></div>
 <p>第一行就是默认路径：可工作的全栈服务不需要 CDN，也不需要 upload adapter。</p>
 <h2 class="rp-toc-include" id="构建后启动"><a href="#构建后启动" class="rp-header-anchor rp-link" aria-hidden="true">#</a>构建后启动</h2>

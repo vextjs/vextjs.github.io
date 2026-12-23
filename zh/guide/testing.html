@@ -5,12 +5,12 @@
 <title>测试 - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-7af66bda62ab.4962f8724e.js" as="script">
+<link rel="preload" href="/static/js/async/route-7af66bda62ab.c4de94ead7.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -255,41 +255,6 @@
 <p>多值 Set-Cookie 用 <code>cookies</code> 或 <code>headerValues()</code> 读取，不要按逗号拆分。下一次请求需要手动 <code>.set(&quot;Cookie&quot;, ...)</code>；HEAD 的 <code>text</code> 为空，不能断言它与 GET 有相同正文。</p>
 <h2 class="rp-toc-include" id="测试模式特性"><a href="#测试模式特性" class="rp-header-anchor rp-link" aria-hidden="true">#</a>测试模式特性</h2>
 <p><code>createTestApp()</code> 创建的应用处于测试模式（<code>_testMode: true</code>），与生产模式有以下区别：</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>特性</th><th>测试模式</th><th>生产模式</th></tr></thead><tbody><tr><td>HTTP 监听</td><td>❌ 不启动</td><td>✅ 监听端口</td></tr><tr><td><code>process.exit()</code></td><td>❌ 不调用</td><td>✅ 关闭时调用</td></tr><tr><td>日志级别</td><td>默认 <code>silent</code></td><td>由配置决定</td></tr><tr><td>限流</td><td>默认禁用</td><td>由配置决定</td></tr><tr><td>关闭超时</td><td>默认 1 秒</td><td>由配置决定</td></tr></tbody></table></div>
 <p>helper 强制保留 <code>_testMode: true</code>，不会为应用注册生产进程信号/致命错误处理器。测试默认 accessLog 关闭；rateLimit 需显式启用才能覆盖 429。配置合并与 CLI 的文件加载、provider、校验和 preload 链不同，因此不能据本地 helper 通过就认定生产配置可用。</p>
 <h2 class="rp-toc-include" id="实战示例"><a href="#实战示例" class="rp-header-anchor rp-link" aria-hidden="true">#</a>实战示例</h2>
@@ -555,36 +520,6 @@
 <span class="line"><span style="color:var(--shiki-foreground)">}</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <h2 class="rp-toc-include" id="最佳实践"><a href="#最佳实践" class="rp-header-anchor rp-link" aria-hidden="true">#</a>最佳实践</h2>
 <h3 class="rp-toc-include" id="1-按测试对象选择层级"><a href="#1-按测试对象选择层级" class="rp-header-anchor rp-link" aria-hidden="true">#</a>1. 按测试对象选择层级</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>目标</th><th>使用方式</th><th>不能据此证明</th></tr></thead><tbody><tr><td>纯 Service 算法和状态</td><td>直接实例化，隔离数据</td><td>HTTP 与加载配置正确</td></tr><tr><td>路由、校验、错误、中间件</td><td>createTestApp + 明确夹具/mock</td><td>生产启动、外部依赖和网络链路正确</td></tr><tr><td>实际 Service 与插件组合</td><td>helper 显式加载并提供真实依赖</td><td>CLI config provider、preload、内置 DB 已执行</td></tr><tr><td>dev / build / start、数据库、上传/流式、SSR</td><td>真实 CLI + TCP/浏览器或部署环境</td><td>所有业务场景已覆盖</td></tr></tbody></table></div>
 <h3 class="rp-toc-include" id="2-关闭资源并隔离状态"><a href="#2-关闭资源并隔离状态" class="rp-header-anchor rp-link" aria-hidden="true">#</a>2. 关闭资源并隔离状态</h3>
 <p>默认日志已静默，无需每个用例重复配置。只读用例可 beforeAll 创建、afterAll 关闭；写入状态的用例优先 beforeEach / afterEach 或每次创建新 mock，避免依赖测试执行次序。每个 TestApp 注册的 onClose 负责释放其资源，超时默认 1 秒，长清理需显式调整。</p>

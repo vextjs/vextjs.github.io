@@ -5,12 +5,12 @@
 <title>Boundaries and Roadmap - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-c3aee94a9541.e2454e77ac.js" as="script">
+<link rel="preload" href="/static/js/async/route-c3aee94a9541.036785a368.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -54,46 +54,6 @@
 <li>route assets, code splitting, size reports, budgets, deploy manifest, SRI, incremental static upload, and local image/font media closure</li>
 </ul>
 <h3 class="rp-toc-include" id="conditions-and-exclusions"><a href="#conditions-and-exclusions" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Conditions and Exclusions</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Capability</th><th>Enablement and use</th><th>What it does not imply</th></tr></thead><tbody><tr><td>React SSR and hydration</td><td>Enable frontend and provide a page and render route</td><td>A page file does not automatically register a URL.</td></tr><tr><td>Document without hydration</td><td>Set <code>frontend.hydration: &quot;none&quot;</code> on a route with SSR enabled</td><td>This is not Islands or partial hydration; application-added scripts are not automatically removed.</td></tr><tr><td>Streaming SSR</td><td>Set <code>frontend.render.streaming: &quot;auto&quot;</code> with effective SSR and full hydration; buffered remains the default</td><td>This is not RSC or Server Actions; <code>hydration: &quot;none&quot;</code> uses the non-streaming document path.</td></tr><tr><td>Same-route client navigation</td><td>Use <code>Link</code>, <code>Form</code>, a compatible page protocol, and layouts</td><td>Navigation can fall back to a document request when the protocol cannot be satisfied.</td></tr><tr><td>Static, revalidate, and client-only freshness</td><td>Declare the route and produce the corresponding build/runtime artifacts</td><td>Arbitrary responses are not cached automatically; in-memory state is not shared across processes.</td></tr><tr><td>Image and font handling</td><td>Provide local inputs and explicit media/deploy configuration</td><td>Remote images and fonts are not downloaded by default.</td></tr></tbody></table></div>
 <p>Choose an implementation path with these verified behaviors and remaining boundaries in mind:</p>
 <ul>

@@ -5,12 +5,12 @@
 <title>Preload - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-4abe5d156f27.12501953bc.js" as="script">
+<link rel="preload" href="/static/js/async/route-4abe5d156f27.97f645d268.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -115,70 +115,11 @@
 <span class="line"><span>├── 02-bootstrap-verbose.mjs</span></span>
 <span class="line"><span>└── 03-polyfill.js</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p>First term rules:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Rules</th><th>Description</th></tr></thead><tbody><tr><td>Directory location</td><td>Fixed to canonical <code>src/preload/</code></td></tr><tr><td>Scan scope</td><td><strong>Non-recursive</strong>, only scan first-level files in the current directory</td></tr><tr><td>File order</td><td>Sort by filename using <code>localeCompare</code>; use numeric prefixes such as 01/02 for intentional order</td></tr><tr><td>Project level vs package level</td><td><strong>Project level preload is executed first</strong>, and package level <code>vext.preload</code> is executed later</td></tr><tr><td>Deduplication</td><td>Deduplication by absolute path</td></tr></tbody></table></div>
 <h4 class="rp-toc-include" id="legacy-root-directory-migration"><a href="#legacy-root-directory-migration" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Legacy root directory migration</h4>
 <p>Project-root <code>preload/</code> is supported only as a temporary migration fallback. If it contains a supported preload source, Vext emits a warning that names <code>src/preload/</code> as the target. Do not keep supported preload files in both directories: Vext fails fast instead of merging them, because a preload can initialize global instrumentation and must not run twice.</p>
 <h4 class="rp-toc-include" id="supported-file-types"><a href="#supported-file-types" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Supported file types</h4>
 <p>Subdirectories, non-regular files, and unsupported extensions are skipped with warnings. This directory does not share the plugins directory&#x27;s leading-underscore exclusion rule; do not rely on <code>_</code> to disable a preload.</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Type</th><th>Processing</th><th style="text-align:center">Recommendation</th></tr></thead><tbody><tr><td><code>.mjs</code></td><td>Direct injection</td><td style="text-align:center">✅ Recommended</td></tr><tr><td><code>.js</code></td><td>Inject directly under ESM project</td><td style="text-align:center">✅ Available</td></tr><tr><td><code>.ts</code></td><td>Compile to <code>.vext/preload/*.mjs</code> before starting and then inject</td><td style="text-align:center">✅ Available</td></tr><tr><td><code>.mts</code></td><td>Compile to <code>.vext/preload/*.mjs</code> before starting and then inject</td><td style="text-align:center">✅ Recommended</td></tr></tbody></table></div>
 <blockquote>
 <p>It is recommended to use <code>.mjs</code> / <code>.mts</code> first, which has the clearest semantics.</p>
@@ -209,26 +150,6 @@
 <span class="line"><span style="color:var(--shiki-foreground)">  }</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">}</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <h4 class="rp-toc-include" id="field-format"><a href="#field-format" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Field format</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Format</th><th>Example</th><th>Description</th></tr></thead><tbody><tr><td>String</td><td><code>&quot;./dist/init.js&quot;</code></td><td>Single preload script</td></tr><tr><td>Array</td><td><code>[&quot;./dist/a.js&quot;, &quot;./dist/b.js&quot;]</code></td><td>Multiple scripts, injected in array order</td></tr></tbody></table></div>
 <p>Paths are relative to the package root (<code>node_modules/&lt;package&gt;/</code>) and are automatically resolved to absolute paths by the CLI.</p>
 <h4 class="rp-toc-include" id="observability-sdk-integration-example"><a href="#observability-sdk-integration-example" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Observability SDK integration example</h4>
@@ -241,64 +162,9 @@
 <span class="line"><span style="color:var(--shiki-foreground)">}</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p>With a valid declaration and file, <code>vext start</code> / <code>vext dev</code> inject the script. Verify supported instrumentation modules and versions, SDK configuration, and actual reporting against that SDK; injection alone does not prove all database tracing works. See <a href="/examples/opentelemetry.html" class="rp-link">OpenTelemetry</a>.</p>
 <h2 class="rp-toc-include" id="applicable-scenarios"><a href="#applicable-scenarios" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Applicable scenarios</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Scenario</th><th>Description</th></tr></thead><tbody><tr><td><strong>OpenTelemetry SDK</strong></td><td>Must be initialized before module loading to monkey-patch HTTP/DB client</td></tr><tr><td><strong>APM Tools</strong></td><td>Datadog, New Relic and other APM agents are the same</td></tr><tr><td><strong>Global polyfill</strong></td><td>A global patch that needs to be injected before all code is executed</td></tr><tr><td><strong>Process-level configuration bridging</strong></td><td>For example, setting environment variables for the bootstrap provider to read during the configuration phase</td></tr></tbody></table></div>
 <h2 class="rp-toc-include" id="the-boundary-between-preload-and-bootstrap-config-provider"><a href="#the-boundary-between-preload-and-bootstrap-config-provider" class="rp-header-anchor rp-link" aria-hidden="true">#</a>The boundary between preload and bootstrap config provider</h2>
 <p><code>preload</code> and <code>src/config/bootstrap.ts</code> both occur before the application is fully started, but have different responsibilities:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>capabilities</th><th>preload</th><th>bootstrap config provider</th></tr></thead><tbody><tr><td>Execution timing</td><td>Before Node.js module is loaded (<code>--import</code>)</td><td>Before configuring merge / validate / freeze</td></tr><tr><td>Main responsibilities</td><td>SDK initialization, environment bridging, monkey patch, global polyfill</td><td>Return structured configuration patch</td></tr><tr><td>Whether to participate in the configuration priority chain</td><td>❌</td><td>✅</td></tr><tr><td>Is it suitable as the main path for remote database configuration</td><td>❌</td><td>✅</td></tr></tbody></table></div>
 <p>Recommended practices:</p>
 <ul>
@@ -308,31 +174,6 @@
 <li>The two can cooperate: preload first prepares the SDK, token cache or environment variables, and the provider then reads these statuses and outputs the patch.</li>
 </ul>
 <h2 class="rp-toc-include" id="three-startup-modes"><a href="#three-startup-modes" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Three startup modes</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>mode</th><th style="text-align:center">preload takes effect?</th><th>Description</th></tr></thead><tbody><tr><td><code>vext start</code> / <code>vext dev</code></td><td style="text-align:center">✅</td><td>CLI automatically discovers and injects <code>--import</code></td></tr><tr><td><code>node --import &lt;path&gt; ./entry.mjs</code></td><td style="text-align:center">✅</td><td>A custom application entry manually loads the script</td></tr><tr><td><code>node ./entry.mjs</code> (no preload configured)</td><td style="text-align:center">❌</td><td>Vext preload conventions are not scanned automatically</td></tr></tbody></table></div>
 <p>Use <code>vext start</code> / <code>vext dev</code> for automatic injection. Vext build output does not promise a directly executable <code>dist/server.js</code>; production applications should use <code>vext start</code> to select and verify build output. <code>vext build</code> compiles preloads but does not execute them as startup scripts, so source configuration should not require startup-only preload state to build successfully.</p>
 <h2 class="rp-toc-include" id="cluster-mode"><a href="#cluster-mode" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Cluster mode</h2>
@@ -394,46 +235,6 @@
 <span class="line"><span style="color:var(--shiki-foreground)">}</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p>The package author supplies <code>sdk.js</code> and the build process. After building, verify the declared target is included in the published package. A consuming project must declare and install the package as a direct dependency for <code>vext start</code> / <code>vext dev</code> to discover it; a transitive dependency alone is insufficient. An SDK required in production should not exist only in devDependencies omitted from deployment.</p>
 <h2 class="rp-toc-include" id="troubleshooting-and-recheck"><a href="#troubleshooting-and-recheck" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Troubleshooting and recheck</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Symptom</th><th>Cause and action</th><th>Recheck</th></tr></thead><tbody><tr><td>Script did not execute</td><td>Check startup command, direct dependency declaration/installation, extension, and target path</td><td>Read the actual value using <code>preload-info</code> above</td></tr><tr><td>Source edit has no production effect</td><td>Start reads the selected built preload</td><td>Rebuild, restart, and request again</td></tr><tr><td>Two source directories conflict</td><td>Both <code>src/preload</code> and legacy <code>preload</code> contain supported files</td><td>Consolidate in the canonical directory and start</td></tr><tr><td>TS compile or cache conflict</td><td>Inspect the named file and fix syntax or external edits; old cache does not prove the new version ran</td><td>Restart and check the new value</td></tr><tr><td>SDK initializes twice</td><td>Inspect manual arguments, <code>NODE_OPTIONS</code>, and multiple processes</td><td>Check initialization count for each PID</td></tr><tr><td>Port did not change</td><td>Check local/provider/CLI overrides and whether configuration reads the variable</td><td>Clear overrides and repeat the complete example</td></tr></tbody></table></div>
 <h2 class="rp-toc-include" id="next-step"><a href="#next-step" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Next step</h2>
 <ul>

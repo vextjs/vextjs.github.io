@@ -5,12 +5,12 @@
 <title>定时任务 API - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-bc9403e7495c.d4ba2d275b.js" as="script">
+<link rel="preload" href="/static/js/async/route-bc9403e7495c.982969b216.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -76,120 +76,10 @@
 <span class="line"><span style="color:var(--shiki-foreground)">  tags</span><span style="color:var(--shiki-token-keyword)">?:</span><span style="color:var(--shiki-token-constant)"> string</span><span style="color:var(--shiki-foreground)">[];</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">}</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p><a href="/" class="rp-link" id="job-options"></a></p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>字段</th><th>类型</th><th>必填</th><th>默认值</th><th>校验和结果</th></tr></thead><tbody><tr><td><code>name</code></td><td><code>string</code></td><td>否</td><td>默认任务文件的相对路径推导</td><td>非空 ASCII 字母、数字及 <code>_ . : -</code>；包括关闭定义在内，加载后的名称必须唯一</td></tr><tr><td><code>description</code></td><td><code>string</code></td><td>否</td><td>无</td><td>业务描述与文档回退值，不影响调度</td></tr><tr><td><code>tags</code></td><td><code>string[]</code></td><td>否</td><td>无</td><td>文档标签；每项必须是字符串</td></tr><tr><td><code>docs</code></td><td><code>VextJobDocsConfig</code></td><td>否</td><td>无</td><td>文档元数据对象，不能是 null 或数组；字段见<a href="#%E4%BB%BB%E5%8A%A1%E6%96%87%E6%A1%A3%E9%85%8D%E7%BD%AE" class="rp-link">任务文档配置</a></td></tr><tr><td><code>enabled</code></td><td><code>boolean</code></td><td>否</td><td><code>true</code></td><td>false 不调度，但模块仍导入，定义及名称仍校验</td></tr><tr><td><code>cron</code></td><td><code>string</code></td><td>是</td><td>无</td><td>合法非空 5/6/7 字段 Cron 或支持的宏；Date、ISO 日期、interval 拒绝</td></tr><tr><td><code>timezone</code></td><td><code>string</code></td><td>否</td><td><code>jobs.timezone</code> 或 <code>UTC</code></td><td>非空且被 <code>Intl.DateTimeFormat</code> 接受的时区，推荐 IANA 名称；Job.timezone &gt; jobs.timezone &gt; UTC</td></tr><tr><td><code>leaseTtl</code></td><td><code>number</code></td><td>否</td><td><code>jobs.redis.leaseTtl</code> 或 <code>30000</code></td><td>安全整数毫秒且至少 <code>1000</code>；Job.leaseTtl &gt; jobs.redis.leaseTtl &gt; 30000 ms；Local/IPC 不使用但仍校验</td></tr><tr><td><code>handler</code></td><td><code>VextJobHandler</code></td><td>是</td><td>无</td><td>函数，可返回任意值或 Promise；结果不保存，异常记录，无自动重试</td></tr></tbody></table></div>
 <p><code>defineJob()</code> 同步验证并返回带框架识别标记的任务定义，冻结顶层对象；不是对 <code>docs/tags</code> 的深冻结。未知顶层字段或显式无效值不会被默认值掩盖。<code>isVextJobDefinition()</code> 只作定义类型识别，不证明模块加载、静态声明合法、应用就绪或任务已执行。</p>
 <h3 class="rp-toc-include" id="handler-上下文"><a href="#handler-上下文" class="rp-header-anchor rp-link" aria-hidden="true">#</a>handler 上下文</h3>
 <p><a href="/" class="rp-link" id="job-context"></a></p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>字段</th><th>类型</th><th>契约</th></tr></thead><tbody><tr><td><code>app</code></td><td><code>VextApp</code></td><td>已就绪应用及其 Service/插件；不注入 HTTP 请求、响应或当前用户</td></tr><tr><td><code>name</code></td><td><code>string</code></td><td>加载后的有效名称</td></tr><tr><td><code>scheduledAt</code></td><td><code>Date</code></td><td>计划点，不是实际开始时间；可用于业务幂等或延迟监控</td></tr><tr><td><code>signal</code></td><td><code>AbortSignal</code></td><td>关闭、协调失效等情况下请求协作取消；业务需持续检查并传给支持它的 I/O</td></tr><tr><td><code>logger</code></td><td><code>VextApp[&quot;logger&quot;]</code></td><td>当前应用日志；框架另行输出计划时间、实际开始、状态与耗时</td></tr></tbody></table></div>
 <h2 class="rp-toc-include" id="定义规则"><a href="#定义规则" class="rp-header-anchor rp-link" aria-hidden="true">#</a>定义规则</h2>
 <p>默认递归发现 <code>src/jobs</code> 下 <code>.ts/.js/.mjs/.cjs/.mts/.cts</code> 模块。每个选中文件恰有一个有限的默认 SDK Job，CommonJS 等价为 <code>module.exports</code>。普通 helper、类型与常量导出允许，不能把命名 Job 当作新增任务注册入口。</p>
@@ -199,238 +89,23 @@
 <h2 class="rp-toc-include" id="vextjobsconfig"><a href="#vextjobsconfig" class="rp-header-anchor rp-link" aria-hidden="true">#</a>VextJobsConfig</h2>
 <p>写入已有 <code>src/config/default.ts</code> 或所选 profile 的 <code>jobs</code> 字段，遵循正常<a href="/zh/guide/configuration.html" class="rp-link">配置合并顺序</a>。以下全部可选：</p>
 <p><a href="/" class="rp-link" id="jobs-options"></a></p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>字段</th><th>类型</th><th>默认值</th><th>约束</th></tr></thead><tbody><tr><td><code>jobs.enabled</code></td><td><code>boolean</code></td><td><code>true</code></td><td>false 跳过发现和调度，不跳过配置结构校验</td></tr><tr><td><code>jobs.dir</code></td><td><code>string</code></td><td><code>&quot;jobs&quot;</code></td><td>相对 src 的项目目录；禁止绝对路径、<code>..</code> 或越界；生产映射到构建根，例如 dist/jobs</td></tr><tr><td><code>jobs.include</code></td><td><code>string[]</code></td><td><code>[&quot;**/*.{ts,js,mjs,cjs,mts,cts}&quot;]</code></td><td>替换默认包含规则，匹配实际文件；[] 无任务，不转换编译扩展</td></tr><tr><td><code>jobs.exclude</code></td><td><code>string[]</code></td><td><code>[]</code></td><td>追加内置忽略；不能重新纳入下划线文件名、声明和 test/spec 模块，下划线目录本身不忽略</td></tr><tr><td><code>jobs.timezone</code></td><td><code>string</code></td><td><code>&quot;UTC&quot;</code></td><td><code>Intl.DateTimeFormat</code> 可接受的时区，推荐 IANA 名称；被单任务覆盖</td></tr><tr><td><code>jobs.redis</code></td><td><code>object</code></td><td>不配置</td><td>配置对象显式启用 Redis 协调；无启用任务不建立 Jobs Redis 连接</td></tr></tbody></table></div>
 <p>未知配置字段拒绝。目录和数组等结构在全局关闭时仍须合法；全局关闭和单任务关闭的导入差异见上文。</p>
 <h2 class="rp-toc-include" id="redis-配置"><a href="#redis-配置" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Redis 配置</h2>
 <p>单进程或单个内置 Cluster 无需 Redis。独立应用需要共享协调时配置 <code>jobs.redis</code>；只有环境变量而没有这个对象，不启用 Redis。</p>
 <p><a href="/" class="rp-link" id="redis-options"></a></p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>字段</th><th>类型</th><th>默认值/优先级</th><th>约束与资源所有权</th></tr></thead><tbody><tr><td><code>jobs.redis.client</code></td><td><code>unknown</code>（ioredis 兼容对象）</td><td>无；优先于地址</td><td>具备兼容 ping/eval 能力；调用方负责连接选项、错误处理和关闭，Jobs 不关闭借入 client</td></tr><tr><td><code>jobs.redis.url</code></td><td><code>string</code></td><td>无；高于 uri/环境</td><td>Jobs 创建并管理连接；显式空 URL 不继续回退</td></tr><tr><td><code>jobs.redis.uri</code></td><td><code>string</code></td><td>无；低于 url</td><td>地址别名，通常只填一种</td></tr><tr><td><code>jobs.redis.namespace</code></td><td><code>string</code></td><td>包名、profile、运行模式自动组合</td><td>同域副本通常省略；显式值规范化后用于隔离</td></tr><tr><td><code>jobs.redis.keyPrefix</code></td><td><code>string</code></td><td>根据 namespace 生成</td><td>非空显式值覆盖逻辑前缀；去首尾空白、补末尾冒号；空白值按未覆盖处理</td></tr><tr><td><code>jobs.redis.leaseTtl</code></td><td><code>number</code></td><td><code>30000</code> 毫秒</td><td>安全整数且至少 <code>1000</code>，由 Job.leaseTtl 覆盖，不是 handler 超时</td></tr></tbody></table></div>
 <p>连接优先级为 <strong>client &gt; url &gt; uri &gt; VEXT_REDIS_URL &gt; REDIS_URL</strong>。无效 client（包括 null）不会回退 URL；地址按省略值回退，显式空 url 不回退。有启用任务时，连接或必要脚本能力初始化失败会拒绝启动；无启用任务不建立或检查多余连接，但配置结构和 TTL 仍校验。</p>
 <p>默认 namespace 由项目包名、<code>VEXT_CONFIG</code>（缺省 default）和 <code>NODE_ENV</code>（缺省 production）生成；包名不可读回退 <code>vextjs-app</code>。默认逻辑前缀为 <code>vext:&lt;namespace&gt;:job:</code>。namespace 去开头 <code>@</code>、将路径分隔符转点、将不支持字符转连字符、合并连续分隔符并去首尾分隔符；例如 <code>@team/my-app:production:production</code> 变为 <code>team.my-app:production:production</code>。规范化后为空则使用 <code>vextjs-app</code>。空白 keyPrefix 不会覆盖显式或自动 namespace。</p>
 <p>共享域需保持 Redis 目标、有效前缀、任务名和定义一致；改变名称/前缀会改变身份，TTL 不参与身份。Jobs 不借用 cache、Session 或限流的 Redis 配置。运行期间按每个 Job 的有效 TTL 续租；同名任务各副本保持一致 TTL。<code>shutdown.timeout</code> 以秒计，是整个应用共享的关闭预算。</p>
 <h2 class="rp-toc-include" id="任务文档配置"><a href="#任务文档配置" class="rp-header-anchor rp-link" aria-hidden="true">#</a>任务文档配置</h2>
 <p><a href="/" class="rp-link" id="job-docs"></a></p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>字段</th><th>类型</th><th>默认值</th><th>展示规则</th></tr></thead><tbody><tr><td><code>docs.summary</code></td><td><code>string</code></td><td>无</td><td>JSDoc 摘要优先，其后依次 docs.summary、docs.description、description、默认摘要</td></tr><tr><td><code>docs.description</code></td><td><code>string</code></td><td>无</td><td>JSDoc 描述优先，其后 docs.description、顶层 description</td></tr><tr><td><code>docs.tags</code></td><td><code>string[]</code></td><td>无</td><td>与顶层 tags 和 jobs 分类合并去重</td></tr></tbody></table></div>
 <h3 class="rp-toc-include" id="项目文档来源"><a href="#项目文档来源" class="rp-header-anchor rp-link" aria-hidden="true">#</a>项目文档来源</h3>
 <p>以下配置只影响静态文档，不影响任务发现、执行资格或实际调度：</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>参数</th><th>类型</th><th>默认值</th><th>作用</th></tr></thead><tbody><tr><td><code>openapi.docs.code.jobs</code></td><td>boolean 或对象</td><td>true</td><td>受整体 Docs 设置约束，false 只关闭 Jobs 文档来源</td></tr><tr><td><code>openapi.docs.code.jobs.enabled</code></td><td>boolean</td><td>true</td><td>对象形式的来源开关</td></tr><tr><td><code>openapi.docs.code.jobs.dir</code></td><td>string</td><td>继承 jobs.dir</td><td>只覆盖文档目录</td></tr><tr><td><code>openapi.docs.code.jobs.include</code></td><td>string[]</td><td>继承 jobs.include 或默认规则</td><td>只覆盖文档包含，[] 无匹配</td></tr><tr><td><code>openapi.docs.code.jobs.exclude</code></td><td>string[]</td><td>继承 jobs.exclude 或 []</td><td>只覆盖文档排除，内置忽略仍有效</td></tr><tr><td><code>openapi.docs.code.jobs.title</code></td><td>string（通用来源类型）</td><td>Jobs 来源不使用</td><td>不依赖此字段重命名 Jobs 分组或任务标题</td></tr></tbody></table></div>
 <p><code>dir/include/exclude</code> <strong>分别继承、分别覆盖</strong>；<code>openapi.docs.code.enabled: false</code> 关闭整体代码文档，但不停止任务。disabled 定义可以展示；无法静态证明的值保留 unknown/partial，<code>runtimeVerified: false</code> 不代表任务已启动或执行。默认查看步骤和可选覆盖见<a href="/zh/guide/jobs.html#%E6%9F%A5%E7%9C%8B%E4%BB%BB%E5%8A%A1%E6%96%87%E6%A1%A3" class="rp-link">指南</a>。</p>
 <h2 class="rp-toc-include" id="错误与执行边界"><a href="#错误与执行边界" class="rp-header-anchor rp-link" aria-hidden="true">#</a>错误与执行边界</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>触发条件</th><th>错误/可观察结果与处理</th></tr></thead><tbody><tr><td>defineJob 字段、Cron、时区或 handler 非法</td><td>同步抛 VextJobDefinitionError；按字段修正，禁用定义也需合法</td></tr><tr><td>加载名称冲突</td><td>抛 VextJobDuplicateNameError，含关闭定义；修改显式或推导名称</td></tr><tr><td>模块声明不支持或启用任务无未来点</td><td>准备/激活阶段拒绝；修正文件、Cron 或定义形式</td></tr><tr><td>必要 onReady 失败</td><td>有启用 Jobs 时拒绝并清理启动；无启用 Jobs 保持原有日志隔离，观察 app:ready 回调另按安全通知处理</td></tr><tr><td>内置 Cluster 未激活或清单冲突</td><td>未获激活的 Worker 不执行；初始冲突阻止激活，候选冲突拒绝替换并保留旧 Worker</td></tr><tr><td>Redis 初始化不可用</td><td>启动拒绝，不降级 Local</td></tr><tr><td>handler 异常、重叠或过期窗口</td><td>异常记录；重叠/旧点跳过，无重试、排队或补跑</td></tr><tr><td>Redis 失租</td><td>该 Worker 关闭全部新准入，Abort 在途任务并关闭/替换；重连不恢复资格</td></tr><tr><td>关闭</td><td>先停新任务、请求取消、共享预算等待，再清理协调器和依赖；无法强行中断任意 JS</td></tr></tbody></table></div>
 <p>执行资格去重不是业务副作用 Exactly Once。网络分区、状态丢失和忽略取消仍需业务幂等；详见<a href="/zh/specification/jobs.html" class="rp-link">行为契约</a>。</p>
 <h2 class="rp-toc-include" id="测试入口"><a href="#测试入口" class="rp-header-anchor rp-link" aria-hidden="true">#</a>测试入口</h2>

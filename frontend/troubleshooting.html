@@ -5,12 +5,12 @@
 <title>Troubleshooting - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-f490002a13bd.bb05203695.js" as="script">
+<link rel="preload" href="/static/js/async/route-f490002a13bd.c1b0bcdfd1.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -94,23 +94,6 @@
 <p><strong>Verify:</strong> Clear stale caches for the page, load it directly, then navigate and interact. Confirm there are no new hydration errors in the console and that server data matches the initial client render. See <a href="/frontend/hydration-validation.html" class="rp-link">Hydration Validation</a>.</p>
 <h2 class="rp-toc-include" id="static-asset-404"><a href="#static-asset-404" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Static Asset 404</h2>
 <p>Check how each asset is referenced:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>File</th><th>Reference</th></tr></thead><tbody><tr><td><code>public/logo.png</code></td><td><code>/logo.png</code> under the default publicPath; use the actual mounted base URL if customized</td></tr><tr><td><code>src/frontend/assets/logo.png</code></td><td>Direct imports are supported; check artifact URLs, inlineLimit, publicPath, and CDN prefix</td></tr></tbody></table></div>
 <p>Supported image/font imports share URLs in SSR and browser builds. Type declarations only help TypeScript; missing files, unsupported formats, and deployment URL errors still require repair. See <a href="/frontend/styles-and-assets.html#imported-assets" class="rp-link">Imported Assets</a>, <a href="/frontend/styles-and-assets.html#public-assets" class="rp-link">Public Assets</a>, and <a href="/frontend/static-assets-and-cdn.html" class="rp-link">Media Image</a>.</p>
 <p>If production CDN URLs are wrong, check <code>frontend.deploy.assetBaseUrl</code>, <code>publicPath</code>, and <code>deploy-manifest.json</code>.</p>

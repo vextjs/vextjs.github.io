@@ -5,12 +5,12 @@
 <title>中间件 - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-4a24c7970a10.bbd83e81ab.js" as="script">
+<link rel="preload" href="/static/js/async/route-4a24c7970a10.6631c481d6.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -58,27 +58,6 @@
 <span class="line"><span style="color:var(--shiki-foreground)">  res</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-function)"> VextResponse</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
 <span class="line"><span style="color:var(--shiki-token-function)">  next</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-foreground)"> () </span><span style="color:var(--shiki-token-keyword)">=&gt;</span><span style="color:var(--shiki-token-function)"> Promise</span><span style="color:var(--shiki-foreground)">&lt;</span><span style="color:var(--shiki-token-constant)">void</span><span style="color:var(--shiki-foreground)">&gt;</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">) </span><span style="color:var(--shiki-token-keyword)">=&gt;</span><span style="color:var(--shiki-token-function)"> Promise</span><span style="color:var(--shiki-foreground)">&lt;</span><span style="color:var(--shiki-token-constant)">void</span><span style="color:var(--shiki-foreground)">&gt; </span><span style="color:var(--shiki-token-keyword)">|</span><span style="color:var(--shiki-token-constant)"> void</span><span style="color:var(--shiki-foreground)">;</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>参数</th><th>说明</th></tr></thead><tbody><tr><td><code>req</code></td><td>框架统一的请求对象（与 Adapter 解耦）</td></tr><tr><td><code>res</code></td><td>框架统一的响应对象</td></tr><tr><td><code>next</code></td><td>调用下一个中间件；用 <code>await</code> 等待后置逻辑，或直接返回其 Promise</td></tr></tbody></table></div>
 <h2 class="rp-toc-include" id="定义中间件"><a href="#定义中间件" class="rp-header-anchor rp-link" aria-hidden="true">#</a>定义中间件</h2>
 <p>中间件文件放在 <code>src/middlewares/</code> 目录下，由 <code>middleware-loader</code> 按白名单查找。文件名对应中间件名称，仅放入文件并不会自动启用。</p>
@@ -159,26 +138,6 @@
 <p>保留项目原有配置，只把白名单合入 <code>src/config/default.ts</code>，然后在项目根目录运行 <code>npm run dev</code>。另开终端执行以下请求，端口以启动输出为准；Windows PowerShell使用 <code>curl.exe</code>：</p>
 <div class="rp-codeblock language-bash"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="bash"><code><span class="line"><span style="color:var(--shiki-token-function)">curl</span><span style="color:var(--shiki-token-string)"> -i</span><span style="color:var(--shiki-token-string)"> http://localhost:3000/middleware-demo</span></span>
 <span class="line"><span style="color:var(--shiki-token-function)">curl</span><span style="color:var(--shiki-token-string)"> -i</span><span style="color:var(--shiki-token-string)"> http://localhost:3000/middleware-demo/custom</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>请求</th><th>预期状态与响应头</th><th>说明</th></tr></thead><tbody><tr><td><code>/middleware-demo</code></td><td>200，<code>X-Audit: visited</code>，<code>X-Route-Label: configured</code></td><td>使用白名单中的工厂默认参数</td></tr><tr><td><code>/middleware-demo/custom</code></td><td>200，<code>X-Audit: visited</code>，<code>X-Route-Label: route</code></td><td>使用本路由的工厂参数</td></tr></tbody></table></div>
 <p>两次响应的默认包装中均有 <code>data.ok: true</code>，服务终端还会输出 <code>Request finished</code>。若配置了环境覆盖，先核对下文“环境级中间件配置覆盖”。</p>
 <p>再做一次失败验证：停止开发进程，从白名单删除 <code>response-label</code>，保留路由引用并重新运行 <code>npm run dev</code>。应出现包含 <code>response-label</code> 的未声明中间件诊断，路由加载失败。恢复白名单、重新启动，再执行上面的两条请求。不要把“文件已存在”当作“已在配置声明”。</p>
@@ -449,71 +408,6 @@ Vext 会为 RateLimit 创建一个共享 Redis store，并默认按项目、prof
 <span class="line"><span style="color:var(--shiki-foreground)">});</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <h2 class="rp-toc-include" id="内置中间件"><a href="#内置中间件" class="rp-header-anchor rp-link" aria-hidden="true">#</a>内置中间件</h2>
 <p>常用内置中间件及配置如下；完整装配顺序见上文，前端 renderer 仅在前端功能启用时安装：</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>中间件</th><th>配置项</th><th>说明</th></tr></thead><tbody><tr><td><strong>requestId</strong></td><td><code>config.requestId</code></td><td>生成/透传请求唯一标识</td></tr><tr><td><strong>authContext</strong></td><td><code>config.requestContext</code></td><td>同步认证上下文快照，不负责验证凭据</td></tr><tr><td><strong>securityHeaders</strong></td><td><code>config.securityHeaders</code></td><td>显式启用浏览器安全响应头</td></tr><tr><td><strong>cors</strong></td><td><code>config.cors</code></td><td>CORS 跨域处理</td></tr><tr><td><strong>bodyParser</strong></td><td><code>config.bodyParser</code></td><td>请求体解析（JSON / URL-encoded）</td></tr><tr><td><strong>rateLimit</strong></td><td><code>config.rateLimit</code></td><td>显式启用的全局限流；仅 <code>enabled: true</code> 时安装</td></tr><tr><td><strong>accessLog</strong></td><td><code>config.accessLog</code></td><td>访问日志（method / path / status / duration）</td></tr><tr><td><strong>responseWrapper</strong></td><td><code>config.response</code></td><td>响应出口包装 <code>{ code, data, requestId }</code></td></tr><tr><td><strong>session</strong></td><td><code>config.session</code></td><td>全局启用或由路由单独启用</td></tr><tr><td><strong>csrf</strong></td><td><code>config.csrf</code></td><td>显式启用 CSRF 防护</td></tr><tr><td><strong>errorHandler</strong></td><td>—</td><td>全局错误处理；暴露与日志行为由 response 配置控制</td></tr></tbody></table></div>
 <p>详见 <a href="/zh/guide/configuration.html" class="rp-link">配置</a> 章节了解各项配置选项。</p>
 <p><code>req.auth</code> 在适配器创建请求对象时已初始化为匿名上下文。<code>requestContext.enabled: false</code> 会跳过上表的 authContext 中间件及框架请求 ALS 作用域，不会删除 <code>req.auth</code>，也不会禁用显式注册的 <code>auth()</code> 认证或路由 guard。</p>

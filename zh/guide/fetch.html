@@ -5,12 +5,12 @@
 <title>内置 HTTP 客户端 (app.fetch) - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-3df1c77390ed.53a781c754.js" as="script">
+<link rel="preload" href="/static/js/async/route-3df1c77390ed.4078f2a1a0.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -37,43 +37,6 @@
 <h2 class="rp-toc-include" id="功能概览"><a href="#功能概览" class="rp-header-anchor rp-link" aria-hidden="true">#</a>功能概览</h2>
 <p>生产启动与开发启动都会在用户插件 <code>setup()</code>、服务构造函数和路由工厂执行前初始化 <code>app.fetch</code>。插件 <code>setup()</code>、服务构造函数及通过真实应用实例注册的 <code>onReady</code> 回调可以使用 <code>app.fetch.create()</code>；路由工厂参数存在下方说明的附加方法绑定限制，handler 内应使用 <code>req.app.fetch</code>。插件通过 <code>app.setLogger()</code> 设置的日志包装也会用于后续出站调用。</p>
 <p><code>req.signal</code> 在请求中断、连接提前关闭或路由超时时取消。完整接收 POST 请求体、正常发送响应不会取消此信号；<code>req.onClose()</code> 仍在响应结束或断连时执行清理。普通 <code>app.fetch()</code> 的 <code>timeout</code> 覆盖取得响应头的阶段，不表示随后的 <code>response.text()</code> / <code>response.json()</code> 也必须在该时限内完成；代理和流式调用需按各自的取消与超时约定使用。</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>能力</th><th>说明</th></tr></thead><tbody><tr><td><strong>requestId 传播</strong></td><td>自动从 <code>requestContext</code> 读取 <code>requestId</code>，注入到出站请求的 <code>x-request-id</code> 头，实现跨服务请求追踪</td></tr><tr><td><strong>超时控制</strong></td><td>基于 <code>AbortController</code> + <code>setTimeout</code>，支持全局默认 + 单次请求覆盖</td></tr><tr><td><strong>自动重试</strong></td><td>仅对幂等方法（GET/HEAD/OPTIONS/PUT/DELETE）在 5xx 或网络错误时自动重试</td></tr><tr><td><strong>结构化日志</strong></td><td>出站请求自动记录 method/url/status/duration/requestId，与 <code>app.logger</code> 统一</td></tr><tr><td><strong>快捷方法</strong></td><td><code>get</code> / <code>post</code> / <code>put</code> / <code>patch</code> / <code>delete</code> 快捷调用</td></tr><tr><td><strong>create() 工厂</strong></td><td>创建预配置的子客户端（固定 baseURL + 默认 headers），适合对接多个微服务</td></tr><tr><td><strong>proxy 代理</strong></td><td>通过 <code>config.fetch.proxy[]</code> 配置上游目标，路由中 <code>app.fetch.proxy.userService(req, res, options)</code> 直接透传响应</td></tr></tbody></table></div>
 <h2 class="rp-toc-include" id="基本用法"><a href="#基本用法" class="rp-header-anchor rp-link" aria-hidden="true">#</a>基本用法</h2>
 <p>前置：已有<a href="/zh/guide/quick-start.html" class="rp-link">快速开始</a>的 TypeScript API-only 项目。保留 package.json、tsconfig.json 和脚本，合并以下配置并新增路由。这里用同一进程的独立路由模拟上游，避免依赖外部测试 API；实际部署时把 <code>fetchDemoBaseURL</code> 换成内部服务地址。</p>
@@ -171,56 +134,6 @@
 <h3 class="rp-toc-include" id="delete"><a href="#delete" class="rp-header-anchor rp-link" aria-hidden="true">#</a>DELETE</h3>
 <div class="rp-codeblock language-typescript"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="typescript"><code><span class="line"><span style="color:var(--shiki-token-keyword)">const</span><span style="color:var(--shiki-token-constant)"> response</span><span style="color:var(--shiki-token-keyword)"> =</span><span style="color:var(--shiki-token-keyword)"> await</span><span style="color:var(--shiki-token-constant)"> app</span><span style="color:var(--shiki-token-function)">.</span><span style="color:var(--shiki-token-constant)">fetch</span><span style="color:var(--shiki-token-function)">.delete</span><span style="color:var(--shiki-foreground)">(</span><span style="color:var(--shiki-token-string-expression)">`https://api.example.com/users/</span><span style="color:var(--shiki-token-keyword)">${</span><span style="color:var(--shiki-foreground)">id</span><span style="color:var(--shiki-token-keyword)">}</span><span style="color:var(--shiki-token-string-expression)">`</span><span style="color:var(--shiki-foreground)">);</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <h3 class="rp-toc-include" id="方法签名一览"><a href="#方法签名一览" class="rp-header-anchor rp-link" aria-hidden="true">#</a>方法签名一览</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>方法</th><th>签名</th><th>说明</th></tr></thead><tbody><tr><td><code>app.fetch(input, init?)</code></td><td><code>(input: string | URL | Request, init?: VextFetchInit) =&gt; Promise&lt;Response&gt;</code></td><td>通用调用（与原生 fetch 兼容）</td></tr><tr><td><code>app.fetch.get(url, init?)</code></td><td><code>(url: string, init?: VextFetchInit) =&gt; Promise&lt;Response&gt;</code></td><td>GET 请求</td></tr><tr><td><code>app.fetch.post(url, body?, init?)</code></td><td><code>(url: string, body?: unknown, init?: VextFetchInit) =&gt; Promise&lt;Response&gt;</code></td><td>POST 请求，body 自动序列化</td></tr><tr><td><code>app.fetch.put(url, body?, init?)</code></td><td><code>(url: string, body?: unknown, init?: VextFetchInit) =&gt; Promise&lt;Response&gt;</code></td><td>PUT 请求，body 自动序列化</td></tr><tr><td><code>app.fetch.patch(url, body?, init?)</code></td><td><code>(url: string, body?: unknown, init?: VextFetchInit) =&gt; Promise&lt;Response&gt;</code></td><td>PATCH 请求，body 自动序列化</td></tr><tr><td><code>app.fetch.delete(url, init?)</code></td><td><code>(url: string, init?: VextFetchInit) =&gt; Promise&lt;Response&gt;</code></td><td>DELETE 请求</td></tr><tr><td><code>app.fetch.create(options)</code></td><td><code>(options: VextFetchClientOptions) =&gt; VextFetchClient</code></td><td>创建子客户端（无 proxy）</td></tr><tr><td><code>app.fetch.proxy.&lt;name&gt;(req,res,options)</code></td><td><code>(req, res, options) =&gt; Promise&lt;void&gt;</code></td><td>配置化请求代理并透传响应</td></tr></tbody></table></div>
 <h2 class="rp-toc-include" id="配置"><a href="#配置" class="rp-header-anchor rp-link" aria-hidden="true">#</a>配置</h2>
 <h3 class="rp-toc-include" id="全局配置configfetch"><a href="#全局配置configfetch" class="rp-header-anchor rp-link" aria-hidden="true">#</a>全局配置（config.fetch）</h3>
@@ -250,47 +163,6 @@
 <span class="line"><span style="color:var(--shiki-foreground)">    ]</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">  }</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">};</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>配置项</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead><tbody><tr><td><code>timeout</code></td><td><code>number</code></td><td><code>10000</code></td><td>全局默认请求超时（毫秒）</td></tr><tr><td><code>retry</code></td><td><code>number</code></td><td><code>0</code></td><td>默认重试次数（仅幂等方法生效）</td></tr><tr><td><code>retryDelay</code></td><td><code>number | (attempt) =&gt; number</code></td><td><code>1000</code></td><td>默认重试间隔（毫秒），支持函数形式</td></tr><tr><td><code>propagateHeaders</code></td><td><code>string[]</code></td><td><code>[]</code></td><td>需要从入站请求自动透传到出站请求的头名称列表</td></tr><tr><td><code>proxy</code></td><td><code>VextFetchProxyTargetConfig[]</code></td><td><code>[]</code></td><td><code>app.fetch.proxy.&lt;name&gt;()</code> 的上游目标列表</td></tr></tbody></table></div>
 <div class="rp-callout rp-callout--warning"><div class="rp-callout__title">计时器边界</div><div class="rp-callout__content"><p>
 <code>retry</code> 必须是非负整数，表示额外尝试次数；<code>timeout</code> 必须是大于 0 且不超过 <code>2147483647</code> 毫秒的有限数字；<code>retryDelay</code> 必须是 0 或正数且不超过 <code>2147483647</code> 毫秒。函数形式的 <code>retryDelay</code> 每次返回值也必须满足这个范围，否则框架会在进入原生 timer 前 fail fast。</p></div></div>
@@ -307,47 +179,6 @@
 <span class="line"><span style="color:var(--shiki-foreground)">});</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <h4 class="rp-toc-include" id="vextfetchinit-完整字段"><a href="#vextfetchinit-完整字段" class="rp-header-anchor rp-link" aria-hidden="true">#</a>VextFetchInit 完整字段</h4>
 <p><code>VextFetchInit</code> 继承自标准 <code>RequestInit</code>，额外扩展了以下字段：</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>字段</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead><tbody><tr><td><code>timeout</code></td><td><code>number</code></td><td>全局 <code>config.fetch.timeout</code></td><td>请求超时（毫秒）</td></tr><tr><td><code>retry</code></td><td><code>number</code></td><td>全局 <code>config.fetch.retry</code></td><td>重试次数（仅幂等方法）</td></tr><tr><td><code>retryDelay</code></td><td><code>number | (attempt: number) =&gt; number</code></td><td>全局 <code>config.fetch.retryDelay</code></td><td>重试间隔，支持函数形式实现指数退避</td></tr><tr><td><code>propagateRequestId</code></td><td><code>boolean</code></td><td><code>true</code></td><td>是否自动注入 <code>x-request-id</code> 头（禁用时仍会透传 <code>propagatedHeaders</code>）</td></tr><tr><td><code>propagateHeaders</code></td><td><code>string[]</code></td><td>—</td><td>类型保留字段；当前实现不读取此单次选项，不能用它增加或过滤传播头</td></tr></tbody></table></div>
 <div class="rp-callout rp-callout--tip"><div class="rp-callout__title">优先级</div><div class="rp-callout__content"><p>
 单次请求 <code>init.timeout</code> &gt; <code>create()</code> 的 <code>options.timeout</code> &gt; 全局 <code>config.fetch.timeout</code></p></div></div>
@@ -440,47 +271,6 @@
 <span class="line"><span style="color:var(--shiki-foreground)">});</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p>这些上游示例按未包装的 JSON（如 <code>{ id }</code>）读取；若上游启用 VextJS 响应包装，应读取其 <code>data</code>。插件中的 <code>serviceToken</code> 需由你的配置提供；<code>app.extend()</code> 扩展的类型声明方式见<a href="/zh/guide/plugins.html" class="rp-link">插件指南</a>。</p>
 <h3 class="rp-toc-include" id="vextfetchclientoptions"><a href="#vextfetchclientoptions" class="rp-header-anchor rp-link" aria-hidden="true">#</a>VextFetchClientOptions</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>字段</th><th>类型</th><th>必填</th><th>说明</th></tr></thead><tbody><tr><td><code>baseURL</code></td><td><code>string</code></td><td>✅</td><td>基础 URL，所有请求路径自动拼接</td></tr><tr><td><code>headers</code></td><td><code>Record&lt;string, string&gt;</code></td><td>❌</td><td>默认请求头（与单次请求 headers 合并）</td></tr><tr><td><code>timeout</code></td><td><code>number</code></td><td>❌</td><td>子客户端默认超时</td></tr><tr><td><code>retry</code></td><td><code>number</code></td><td>❌</td><td>子客户端默认重试次数</td></tr><tr><td><code>retryDelay</code></td><td><code>number | (attempt: number) =&gt; number</code></td><td>❌</td><td>子客户端默认重试间隔</td></tr></tbody></table></div>
 <div class="rp-callout rp-callout--info"><div class="rp-callout__title">嵌套 create</div><div class="rp-callout__content"><p>
 子客户端也支持再次调用 <code>create()</code>，但当前实现会复用创建它的父级工厂，不能假设自动继承该子客户端的 headers、timeout、retry 或 baseURL。需要保留的配置应显式再传入：</p><div class="rp-codeblock language-typescript"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="typescript"><code><span class="line"><span style="color:var(--shiki-token-keyword)">const</span><span style="color:var(--shiki-token-constant)"> apiClient</span><span style="color:var(--shiki-token-keyword)"> =</span><span style="color:var(--shiki-token-constant)"> app</span><span style="color:var(--shiki-token-function)">.</span><span style="color:var(--shiki-token-constant)">fetch</span><span style="color:var(--shiki-token-function)">.create</span><span style="color:var(--shiki-foreground)">({ baseURL</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;https://api.example.com&quot;</span><span style="color:var(--shiki-foreground)"> });</span></span>
@@ -592,88 +382,8 @@
 <p>重试需同时满足幂等方法（GET / HEAD / OPTIONS / PUT / DELETE）、请求体可重放且仍有次数。POST / PATCH 不重试；带原始 Request body 而未由 init 提供可重放 body，或使用流式 body 时也不重试。业务是否幂等仍由上游约定决定。</p>
 <h3 class="rp-toc-include" id="幂等方法清单"><a href="#幂等方法清单" class="rp-header-anchor rp-link" aria-hidden="true">#</a>幂等方法清单</h3>
 <p>以下方法被视为幂等方法，允许自动重试：</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>方法</th><th style="text-align:center">幂等</th><th style="text-align:center">可重试</th></tr></thead><tbody><tr><td>GET</td><td style="text-align:center">✅</td><td style="text-align:center">✅</td></tr><tr><td>HEAD</td><td style="text-align:center">✅</td><td style="text-align:center">✅</td></tr><tr><td>OPTIONS</td><td style="text-align:center">✅</td><td style="text-align:center">✅</td></tr><tr><td>PUT</td><td style="text-align:center">✅</td><td style="text-align:center">✅</td></tr><tr><td>DELETE</td><td style="text-align:center">✅</td><td style="text-align:center">✅</td></tr><tr><td>POST</td><td style="text-align:center">❌</td><td style="text-align:center">❌</td></tr><tr><td>PATCH</td><td style="text-align:center">❌</td><td style="text-align:center">❌</td></tr></tbody></table></div>
 <h3 class="rp-toc-include" id="触发条件"><a href="#触发条件" class="rp-header-anchor rp-link" aria-hidden="true">#</a>触发条件</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>条件</th><th style="text-align:center">是否重试</th><th>说明</th></tr></thead><tbody><tr><td>HTTP 5xx 响应</td><td style="text-align:center">✅</td><td>服务端错误，重试可能恢复</td></tr><tr><td>网络错误（连接失败、DNS 解析失败等）</td><td style="text-align:center">✅</td><td>瞬时网络问题，重试可能成功</td></tr><tr><td>HTTP 4xx 响应</td><td style="text-align:center">❌</td><td>客户端错误，重试无意义</td></tr><tr><td>内部超时（TimeoutError）</td><td style="text-align:center">❌</td><td>直接抛出 <code>Error</code>，不重试</td></tr><tr><td>非幂等方法（POST / PATCH）</td><td style="text-align:center">❌</td><td>任何错误都不重试，避免副作用重复</td></tr></tbody></table></div>
 <h3 class="rp-toc-include" id="重试决策流程"><a href="#重试决策流程" class="rp-header-anchor rp-link" aria-hidden="true">#</a>重试决策流程</h3>
 <div class="rp-codeblock language-txt"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="txt"><code><span class="line"><span>请求发出</span></span>
@@ -696,31 +406,6 @@
 <span class="line"><span>        └── 直接抛出 Error ❌（不重试）</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <h3 class="rp-toc-include" id="最终重试失败时的行为"><a href="#最终重试失败时的行为" class="rp-header-anchor rp-link" aria-hidden="true">#</a>最终重试失败时的行为</h3>
 <p><strong>HTTP 错误响应与请求执行异常需要分别处理</strong>：</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>场景</th><th>最终行为</th><th>说明</th></tr></thead><tbody><tr><td>5xx + 重试全部耗尽</td><td><strong>返回 Response</strong></td><td>调用方需自行检查 <code>response.ok</code> 或 <code>response.status</code> 处理错误</td></tr><tr><td>网络错误 + 重试全部耗尽</td><td><strong>抛出 Error</strong></td><td>调用方需 try/catch 捕获</td></tr><tr><td>超时</td><td><strong>抛出 Error</strong></td><td><code>[app.fetch] GET /api/xxx timed out after 10000ms</code></td></tr></tbody></table></div>
 <div class="rp-codeblock language-typescript"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="typescript"><code><span class="line"><span style="color:var(--shiki-token-comment)">// 5xx 最终失败 → 返回 Response（不抛出）</span></span>
 <span class="line"><span style="color:var(--shiki-token-keyword)">const</span><span style="color:var(--shiki-token-constant)"> response</span><span style="color:var(--shiki-token-keyword)"> =</span><span style="color:var(--shiki-token-keyword)"> await</span><span style="color:var(--shiki-token-constant)"> app</span><span style="color:var(--shiki-token-function)">.</span><span style="color:var(--shiki-token-constant)">fetch</span><span style="color:var(--shiki-token-function)">.get</span><span style="color:var(--shiki-foreground)">(</span><span style="color:var(--shiki-token-string-expression)">&quot;https://api.example.com/data&quot;</span><span style="color:var(--shiki-token-punctuation)">,</span><span style="color:var(--shiki-foreground)"> {</span></span>
@@ -758,78 +443,8 @@
 <p>默认 <code>retryDelay</code> 为固定 <code>1000ms</code>（1 秒）。</p>
 <h2 class="rp-toc-include" id="结构化日志"><a href="#结构化日志" class="rp-header-anchor rp-link" aria-hidden="true">#</a>结构化日志</h2>
 <p>实际发出的每次尝试会记录出站日志，重试等待另有 debug 日志；参数校验或 before hook 提前失败时不保证有此日志。字段如下：</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>字段</th><th>说明</th></tr></thead><tbody><tr><td><code>type</code></td><td>固定为 <code>&quot;outbound&quot;</code></td></tr><tr><td><code>method</code></td><td>HTTP 方法</td></tr><tr><td><code>url</code></td><td>请求 URL</td></tr><tr><td><code>status</code></td><td>响应状态码（成功时）</td></tr><tr><td><code>duration</code></td><td>耗时（毫秒）</td></tr><tr><td><code>requestId</code></td><td>当前请求的 requestId</td></tr><tr><td><code>error</code></td><td>错误信息（失败时）</td></tr><tr><td><code>attempt</code></td><td>当前重试次数（重试时）</td></tr></tbody></table></div>
 <p>日志级别根据响应状态自动调整：</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>条件</th><th>日志级别</th></tr></thead><tbody><tr><td>2xx（response.ok）</td><td><code>debug</code></td></tr><tr><td>3xx / 4xx</td><td><code>warn</code></td></tr><tr><td>5xx</td><td><code>error</code></td></tr><tr><td>网络错误 / 内部超时</td><td><code>error</code></td></tr><tr><td>调用方取消（请求中）</td><td><code>debug</code></td></tr></tbody></table></div>
 <p>日志输出示例：</p>
 <div class="rp-codeblock language-txt"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="txt"><code><span class="line"><span>[14:23:05.123] DEBUG → GET https://api.example.com/users 200 45ms</span></span>

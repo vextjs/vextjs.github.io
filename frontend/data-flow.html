@@ -5,12 +5,12 @@
 <title>Data Flow - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-8c12a53a5a5b.9037383d77.js" as="script">
+<link rel="preload" href="/static/js/async/route-8c12a53a5a5b.f6fe0e0785.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -140,74 +140,8 @@
 <p><code>useRouteData()</code> may return <code>undefined</code> on the server, where a browser runtime is not configured. Falling back to page props keeps first-screen content. <code>Link</code> accepts <code>prefetch=&quot;none&quot; | &quot;click&quot; | &quot;visible&quot;</code> and defaults to <code>&quot;click&quot;</code>. <code>Form</code> retains a native form; this GET example still submits a document request with JavaScript disabled. A mutation form needs a handler for its method and must meet its auth, CSRF, and validation requirements. <code>useFetcher()</code> uses the same route without changing browser history.</p>
 <h2 class="rp-toc-include" id="navigation-api"><a href="#navigation-api" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Navigation API Reference</h2>
 <p>Import these interfaces from <code>vextjs/frontend</code>. Components still produce native HTML during SSR; call programmatic navigation only in a browser initialized by the generated entry.</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Interface</th><th>Parameters, defaults, and results</th></tr></thead><tbody><tr><td><code>Link</code></td><td>Requires <code>href</code>; <code>prefetch</code> is <code>&quot;click&quot;</code> (default), <code>&quot;visible&quot;</code>, or <code>&quot;none&quot;</code>. Supports <code>replace</code>, <code>preserveScroll</code>, and native anchor attributes. Modifier keys, non-left clicks, other targets, and cross-origin links keep native navigation.</td></tr><tr><td><code>Form</code></td><td><code>action</code> is optional; <code>method</code> defaults to <code>&quot;post&quot;</code> and <code>navigate</code> to <code>true</code>. Supports <code>replace</code>, <code>preserveScroll</code>, and native form attributes. <code>navigate={false}</code> forces native submission. Ordinary writes use URLSearchParams and multipart writes use FormData; CSRF tokens are not generated or added automatically.</td></tr><tr><td><code>navigate(url, options?)</code></td><td><code>url: string | URL</code>; returns <code>Promise&lt;void&gt;</code>. Success commits the page and history; read failure state through <code>useNavigation()</code>. Hash-only changes do not request the page again.</td></tr><tr><td><code>prefetch(url, options?)</code></td><td>Returns a page result or <code>undefined</code>; only for same-origin GET, with no page or history change. Do not use it for writes. Failure, cancellation, cross-origin URLs, or data-saving conditions can skip it. The result is an internal page protocol that business code need not parse.</td></tr><tr><td><code>revalidate(target?)</code></td><td>Returns <code>Promise&lt;void&gt;</code>. Invalidates matching entries, then GETs the current page while preserving history and scroll. Keeps the previous page until the result is committed.</td></tr><tr><td><code>useNavigation()</code></td><td>Returns <code>{ phase, sequence, url, method, error? }</code>; see phase values below. Returns an idle snapshot during SSR or without a runtime.</td></tr><tr><td><code>useRouteData&lt;T&gt;()</code></td><td>Returns current page props; may be <code>undefined</code> during SSR or without a runtime. The generic does not validate data; fall back to component props for the first screen.</td></tr><tr><td><code>useFetcher&lt;T&gt;()</code></td><td>Returns <code>{ phase, data?, error?, load, submit }</code>. <code>load(url)</code> and <code>submit(url, options?)</code> return <code>Promise&lt;T | undefined&gt;</code>. T describes props in a page result, rather than an arbitrary JSON API response.</td></tr></tbody></table></div>
 <p>Optional parameters differ by entry point:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Options object</th><th>Fields and behavior</th></tr></thead><tbody><tr><td><code>VextNavigateOptions</code></td><td><code>replace?: boolean</code> replaces current history (default: append); <code>preserveScroll?: boolean</code> preserves position (default: restore by target hash/page); <code>state?: unknown</code> stores user state in history; <code>input?: &quot;keyboard&quot; | &quot;pointer&quot; | &quot;programmatic&quot; | &quot;popstate&quot;</code> identifies the source and can be omitted by normal applications.</td></tr><tr><td><code>VextPrefetchOptions</code></td><td><code>signal?: AbortSignal</code> cancels this prefetch; <code>intent?: &quot;click&quot; | &quot;visible&quot; | &quot;explicit&quot;</code> describes intent but does not currently change request method or scheduling in the fetch path.</td></tr><tr><td><code>VextRevalidateTarget</code></td><td><code>routeId?: string</code>, <code>path?: string</code>, <code>tags?: string[]</code>, <code>keys?: string[]</code>; omitting target invalidates entries in the current partition, then reloads the current page. It does not directly call server-side <code>app.cache.invalidate()</code>.</td></tr><tr><td><code>VextSubmitOptions</code></td><td><code>method?: string</code> (default: POST), <code>body?: RequestInit[&quot;body&quot;]</code>, <code>headers?: HeadersInit</code>. It inherits navigation option types, but fetcher submission forwards only method/body/headers. Use neither replace nor state to control history for local results.</td></tr></tbody></table></div>
 <p>A successful page result from <code>fetcher.submit</code> updates that fetcher&#x27;s data without replacing the entire page. Non-GET submissions also revalidate the current page, including failures returning <code>undefined</code>. Ordinary local loading does not change the address, but a redirect result starts page navigation and can change it. For a local submission that should stay on the page, return a page result with <code>res.render()</code> instead of a redirect.</p>
 <p>Read page errors through <code>useNavigation().error</code> or <code>fetcher.error</code>. <code>VextPageResultError</code> is exported from <code>vextjs/frontend</code> in both package and generated browser runtime, using the same class as navigation, so <code>instanceof</code> works and exposes <code>status</code>, optional <code>code</code>, and <code>requestId</code>. Network errors may still be ordinary Error instances; guard those separately.</p>
@@ -275,31 +209,6 @@
 <span class="line"><span style="color:var(--shiki-foreground)">}</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p>After obtaining the token in GET, save Session before placing the token in a hidden field. The full-stack template permits streaming SSR by default, and generating the token mutates Session; do not wait until streaming starts to save it. Browser submission also carries the associated Session Cookie. Form defaults to POST; the example has no hidden action registration or automatic token injection. Token responses must stay private and out of shared caches: this example disables route cache explicitly, and <code>req.csrfToken()</code> also sets no-store. See <a href="/guide/cookies-session.html" class="rp-link">Cookies and Sessions</a> for storage, production Cookies, and multi-instance configuration.</p>
 <p>Run <code>npm run build -- --typecheck</code>, then <code>npm start -- --port 3000</code>, and open <code>/preferences</code>. Verify in order:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Action</th><th>Expected result</th></tr></thead><tbody><tr><td>Change the name to Grace and submit</td><td>After successful POST, return to the same route and display <code>Saved: Grace</code>; refreshing preserves the value in this session.</td></tr><tr><td>Clear label and submit</td><td>The server returns 422, the error is displayed, and the saved value stays unchanged. The example omits HTML required to demonstrate this branch; client validation can supplement server validation.</td></tr><tr><td>Send POST with an invalid or missing token</td><td>HTTP 403 with CSRF_TOKEN_INVALID/CSRF_TOKEN_MISSING respectively; state stays unchanged. Check Network or an HTTP client, because enhanced navigation may fall back to document GET.</td></tr><tr><td>Disable JavaScript, reopen, and submit</td><td>Native POST carries the hidden token, returns 303, then GETs the page with the new value.</td></tr></tbody></table></div>
 <p>To verify rejection with an HTTP client, first GET the page and retain the same Cookie, then send form-urlencoded label and <code>_csrf</code> to <code>/preferences</code>. A token without its session also fails. Do not disable production CSRF to reproduce success. Stop the server afterward; default in-memory Session is not shared across restarts or Workers.</p>
 <h2 class="rp-toc-include" id="navigation-lifecycle"><a href="#navigation-lifecycle" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Navigation Lifecycle</h2>

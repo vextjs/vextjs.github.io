@@ -5,12 +5,12 @@
 <title>Introduction - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-85dbe7843ad0.b508fc2d26.js" as="script">
+<link rel="preload" href="/static/js/async/route-85dbe7843ad0.a2aa4793a0.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -54,47 +54,6 @@
 <h2 class="rp-toc-include" id="core-features"><a href="#core-features" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Core Features</h2>
 <h3 class="rp-toc-include" id="-adapter-architecture"><a href="#-adapter-architecture" class="rp-header-anchor rp-link" aria-hidden="true">#</a>🔌 Adapter architecture</h3>
 <p>VextJS has a replaceable HTTP layer with five built-in adapters:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Adapter</th><th>Underlying framework</th><th>Characteristics</th><th>Good starting point for</th></tr></thead><tbody><tr><td><strong>Native</strong> (default)</td><td><code>http.createServer</code> + <code>route-core</code></td><td>No third-party HTTP framework; default path</td><td>New projects and fewer dependencies</td></tr><tr><td><strong>Hono</strong></td><td>Hono + Vext&#x27;s <code>node:http</code> bridge</td><td>Web Standards APIs on Node.js</td><td>Node.js applications</td></tr><tr><td><strong>Fastify</strong></td><td>Fastify</td><td>Fastify through a Vext Adapter</td><td>Teams familiar with Fastify</td></tr><tr><td><strong>Express</strong></td><td>Express</td><td>Express 5 through a Vext Adapter</td><td>Teams familiar with Express</td></tr><tr><td><strong>Koa</strong></td><td>Koa</td><td>Koa 3 through a Vext Adapter</td><td>Teams familiar with Koa</td></tr></tbody></table></div>
 <p>Route handlers written against VextJS <code>req</code> / <code>res</code> generally need no rewrite when switching adapters. Adapter-specific middleware or plugins still need an integration review. Install the corresponding framework dependency before selecting a non-Native Adapter; see <a href="/guide/adapters.html" class="rp-link">Adapters</a>. Once installed, select it in configuration:</p>
 <div class="rp-codeblock language-typescript"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="typescript"><code><span class="line"><span style="color:var(--shiki-token-comment)">// src/config/default.ts</span></span>
@@ -195,46 +154,6 @@
 <p>Adapters unify the request and response contract, so business code written against Vext APIs can generally be reused. Code that uses native objects, adapter-specific plugins, or transport features still needs a compatibility check; arbitrary plugins cannot be assumed to switch without changes.</p>
 <h2 class="rp-toc-include" id="compare-with-other-frameworks"><a href="#compare-with-other-frameworks" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Compare with other frameworks</h2>
 <p>Compare concrete versions, plugins, and deployment tools. Do not label an entire ecosystem unsupported because one framework core does not ship a particular tool. Check these VextJS entry points and the application conditions you must verify:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Dimension</th><th>Current VextJS entry</th><th>Application condition to verify</th></tr></thead><tbody><tr><td>HTTP layer</td><td>Five adapters</td><td>Native plugins and transport feature compatibility</td></tr><tr><td>Routing and input</td><td>File routes and <code>validate</code></td><td>Whether existing URLs and schemas fit a static contract</td></tr><tr><td>OpenAPI and client</td><td>Route projection and typed client tools</td><td>Whether dynamic definitions can be analyzed completely</td></tr><tr><td>Development reload</td><td>Soft Reload and Cold Restart in <code>dev</code></td><td>Whether module changes require a cold restart</td></tr><tr><td>Multiple processes</td><td>Cluster and graceful shutdown</td><td>Whether in-process state needs external sharing</td></tr><tr><td>Dependencies and performance</td><td>Package declarations and reproducible benchmarks</td><td>Chosen adapter, plugins, and actual request workload</td></tr></tbody></table></div>
 <p>For migration examples, review <a href="/guide/routing.html" class="rp-link">Routing</a>, <a href="/guide/plugins.html" class="rp-link">Plugins</a>, and <a href="/guide/deployment.html" class="rp-link">Deployment</a>. Labels such as “lightweight” cannot replace measuring actual dependencies and operational cost.</p>
 <h2 class="rp-toc-include" id="environmental-requirements"><a href="#environmental-requirements" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Environmental requirements</h2>

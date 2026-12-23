@@ -5,12 +5,12 @@
 <title>校验与数据契约规范 - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-817e4355e848.f67218a499.js" as="script">
+<link rel="preload" href="/static/js/async/route-817e4355e848.165674ac9d.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -37,35 +37,6 @@
 <p><a href="/" class="rp-link" id="vext-contract-001"></a></p>
 <h3 class="rp-toc-include" id="vext-contract-001-must-not-不得把-schema-校验当作授权业务不变量或数据库约束"><a href="#vext-contract-001-must-not-不得把-schema-校验当作授权业务不变量或数据库约束" class="rp-header-anchor rp-link" aria-hidden="true">#</a>VEXT-CONTRACT-001 [MUST NOT] 不得把 Schema 校验当作授权、业务不变量或数据库约束</h3>
 <p>Schema 和 <code>VextValidator</code> 判断数据是否符合声明的结构与格式。校验通过不表示调用者有权限，也不表示库存充足、状态转换合法、记录不存在或数据库唯一约束已满足。</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>问题</th><th>应由谁决定</th></tr></thead><tbody><tr><td>输入字段、类型、长度和格式是否合法</td><td>输入 Schema 与当前校验引擎</td></tr><tr><td>当前用户是谁、能否访问接口或对象</td><td>Auth Provider / Guard 与应用授权逻辑</td></tr><tr><td>订单能否支付、当前状态能否转换</td><td>Service 或显式业务规则函数</td></tr><tr><td>并发写入能否保持唯一性、一致性</td><td>数据库约束、原子操作或相应事务设计</td></tr><tr><td>输出 JSON 对外暴露什么数据</td><td>Handler 返回值与 <code>RouteOptions.responses</code> 合同</td></tr></tbody></table></div>
 <p>例如“先查询邮箱不存在，再插入用户”仍可能在并发请求下发生竞争；输入校验和一次查询不能替代持久化层约束。授权和业务校验可能在多个入口被调用，不能只依赖 HTTP 路由的 <code>validate</code>。</p>
 <p><code>src/validators</code> 只是可选的普通模块目录，没有 <code>app.validators</code> 自动注入。<code>app.getValidator()</code> 返回 Schema 校验引擎，不会自动发现或执行该目录。见<a href="/zh/specification/architecture.html" class="rp-link">架构职责</a>。</p>

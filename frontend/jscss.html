@@ -5,12 +5,12 @@
 <title>Vext JSCSS - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-a0ce4c465b80.ccfeadf5cf.js" as="script">
+<link rel="preload" href="/static/js/async/route-a0ce4c465b80.1ed10f5067.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -45,31 +45,6 @@
 <h2 class="rp-toc-include" id="when-to-use-jscss"><a href="#when-to-use-jscss" class="rp-header-anchor rp-link" aria-hidden="true">#</a>When to use JSCSS</h2>
 <p>Vext JSCSS turns a TypeScript object into a generated CSS class at build time. Use it when a component needs named variants, semantic CSS variables, or nested rules while you still want the final browser to load CSS rather than a CSS-in-JS runtime.</p>
 <p>Choose the smallest tool that fits the job:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Need</th><th>Start with</th><th>Why</th></tr></thead><tbody><tr><td>Reset, typography, page-wide tokens</td><td>CSS file</td><td>One intentional global stylesheet is easiest to inspect.</td></tr><tr><td>A component with fixed local rules</td><td>CSS Modules, JSCSS, or plain CSS</td><td>CSS Modules share SSR/browser class names; static JSCSS can combine tokens and rules. See <a href="/frontend/styles-and-assets.html#css-modules" class="rp-link">Styles and Assets</a>.</td></tr><tr><td>A component with variants, CSS variables, or generated nested rules</td><td>Vext JSCSS</td><td>A typed rule object becomes extracted CSS and a class-name function.</td></tr></tbody></table></div>
 <p>Vext does not compile Sass or SCSS source files. If a team keeps Sass, compile it to CSS before Vext sees it. JSCSS is not a Sass replacement; it is the built-in path for typed, component-level generated CSS.</p>
 <h2 class="rp-toc-include" id="build-your-first-component-style"><a href="#build-your-first-component-style" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Build your first component style</h2>
@@ -187,79 +162,9 @@
 <p>Do not access the DOM at style-module scope or during SSR rendering. Setting the same variable on the root alone does not override the panel&#x27;s own declaration. For a global theme, define the variable on the root, let components inherit it, then change it with <code>document.documentElement.style.setProperty</code>. <code>createVar()</code> returns a variable descriptor: use it directly as a JSCSS property value, or use its <code>ref</code> when a string is needed. Do not interpolate the entire object into a CSS string.</p>
 <h2 class="rp-toc-include" id="configuration-choices"><a href="#configuration-choices" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Configuration choices</h2>
 <p>JSCSS is enabled by default. Only change its settings when you have a specific delivery constraint:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Setting</th><th>Default</th><th>Choose it when</th></tr></thead><tbody><tr><td><code>frontend.styles.jscss.enabled</code></td><td><code>true</code></td><td>Set <code>false</code> only when the project does not use JSCSS sources.</td></tr><tr><td><code>frontend.styles.jscss.files</code></td><td>JSCSS file globs</td><td>Extend it when your project intentionally uses another source suffix.</td></tr><tr><td><code>frontend.styles.jscss.runtimeAdapter</code></td><td><code>&quot;css-variables&quot;</code></td><td>Set <code>&quot;none&quot;</code> when CSS variables must resolve to their static fallbacks.</td></tr><tr><td><code>frontend.styles.jscss.dynamicVars</code></td><td><code>true</code></td><td>Set <code>false</code> when generated output must not include variable declarations or <code>var(...)</code> references.</td></tr><tr><td><code>frontend.styles.jscss.recipes</code></td><td><code>true</code></td><td>Set <code>false</code> when variant recipe classes are intentionally disabled.</td></tr></tbody></table></div>
 <p>See <a href="/frontend/configuration.html" class="rp-link">Frontend Configuration</a> for the complete field reference and defaults.</p>
 <h2 class="rp-toc-include" id="troubleshooting"><a href="#troubleshooting" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Troubleshooting</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Symptom</th><th>Check</th><th>Recovery</th></tr></thead><tbody><tr><td>No generated class CSS</td><td>The file is below <code>src/frontend/**</code> and matches <code>*.style.ts</code>, <code>*.style.js</code>, or <code>*.css.ts</code>.</td><td>Rename or move the file, then run <code>npm run build</code> again.</td></tr><tr><td><code>string</code> is not assignable to a JSCSS rule</td><td>A <code>style()</code> result was nested inside <code>recipe().base</code> or <code>recipe().variants</code>.</td><td>Pass raw rule objects to the recipe, as in the first example.</td></tr><tr><td>A theme change does nothing</td><td><code>setVar()</code> was treated as a DOM update, or only the root was changed while the element declares its own value.</td><td>Call <code>setProperty</code> on the actual target element in a browser event/effect; first choose a single declaration location for a global theme.</td></tr><tr><td>A style module fails during build</td><td>The module reads browser globals or request/server state at module scope.</td><td>Keep it declarative; move browser work to an effect or event handler.</td></tr><tr><td>You need Sass syntax</td><td>Vext has no first-class Sass/SCSS compiler.</td><td>Compile Sass externally to plain CSS, or use JSCSS; <a href="/frontend/styles-and-assets.html#css-modules" class="rp-link">CSS Modules</a> also work for local styles.</td></tr></tbody></table></div>
 <p>Next: compare <a href="/frontend/styles-and-assets.html" class="rp-link">Styles and Assets</a> for the other supported styling paths, or read <a href="/frontend/configuration.html" class="rp-link">Frontend Configuration</a> when you need to tune JSCSS extraction.</p>
 <h2 class="rp-toc-include" id="verify-the-example"><a href="#verify-the-example" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Verify the Example</h2>

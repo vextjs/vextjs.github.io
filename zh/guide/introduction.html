@@ -5,12 +5,12 @@
 <title>介绍 - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-5168cce28d1a.c67f7379f7.js" as="script">
+<link rel="preload" href="/static/js/async/route-5168cce28d1a.62bc43f9bd.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -54,47 +54,6 @@
 <h2 class="rp-toc-include" id="核心特性"><a href="#核心特性" class="rp-header-anchor rp-link" aria-hidden="true">#</a>核心特性</h2>
 <h3 class="rp-toc-include" id="-adapter-架构"><a href="#-adapter-架构" class="rp-header-anchor rp-link" aria-hidden="true">#</a>🔌 Adapter 架构</h3>
 <p>VextJS 的底层 HTTP 处理层是可替换的。内置 5 种 Adapter：</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Adapter</th><th>底层框架</th><th>特点</th><th>适用场景</th></tr></thead><tbody><tr><td><strong>Native</strong>（默认）</td><td><code>http.createServer</code> + <code>route-core</code></td><td>零第三方 HTTP 框架依赖，默认路径</td><td>新项目、希望减少依赖</td></tr><tr><td><strong>Hono</strong></td><td>Hono + Vext 的 <code>node:http</code> 桥接</td><td>Node.js 上的 Web Standards API</td><td>Node.js 应用</td></tr><tr><td><strong>Fastify</strong></td><td>Fastify</td><td>通过 Vext Adapter 接入 Fastify</td><td>已有 Fastify 使用经验</td></tr><tr><td><strong>Express</strong></td><td>Express</td><td>通过 Vext Adapter 接入 Express 5</td><td>已有 Express 使用经验</td></tr><tr><td><strong>Koa</strong></td><td>Koa</td><td>通过 Vext Adapter 接入 Koa 3</td><td>已有 Koa 使用经验</td></tr></tbody></table></div>
 <p>使用 VextJS <code>req</code> / <code>res</code> 编写的路由 handler 通常无需随 Adapter 改写；底层框架专属的中间件或插件仍需单独核对集成边界。选择非 Native Adapter 前，需要安装对应的框架依赖，见 <a href="/zh/guide/adapters.html" class="rp-link">Adapter 指南</a>。依赖就绪后，在配置中选择 Adapter：</p>
 <div class="rp-codeblock language-typescript"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="typescript"><code><span class="line"><span style="color:var(--shiki-token-comment)">// src/config/default.ts</span></span>
@@ -197,46 +156,6 @@
 <p>通过Adapter统一请求与响应合同，基于Vext API编写的业务代码通常可以复用。直接使用原生对象、底层插件或传输特性的代码仍须核对所选Adapter，不能据此保证任意插件都可无改动切换。</p>
 <h2 class="rp-toc-include" id="选型时如何比较"><a href="#选型时如何比较" class="rp-header-anchor rp-link" aria-hidden="true">#</a>选型时如何比较</h2>
 <p>比较框架时，应以具体版本、插件和部署工具组合为单位，不能把某个框架本体没有提供的工具直接写成整个生态“不支持”。VextJS的可核对边界如下：</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>比较维度</th><th>VextJS当前入口</th><th>需要验证的应用条件</th></tr></thead><tbody><tr><td>HTTP底层</td><td>五种Adapter</td><td>原生插件和传输特性兼容性</td></tr><tr><td>路由与输入</td><td>文件路由、validate</td><td>既有URL/Schema能否迁入静态合同</td></tr><tr><td>OpenAPI与客户端</td><td>路由投影、类型客户端工具</td><td>动态定义能否被完整分析</td></tr><tr><td>开发重载</td><td>dev的Soft Reload与Cold Restart</td><td>模块变更是否需要冷重启</td></tr><tr><td>多进程</td><td>Cluster与优雅关闭</td><td>进程内状态是否需要外部共享</td></tr><tr><td>依赖与性能</td><td>package声明和可复现基准</td><td>所选Adapter、插件与真实请求负载</td></tr></tbody></table></div>
 <p>迁移示例从<a href="/zh/guide/routing.html" class="rp-link">路由</a>、<a href="/zh/guide/plugins.html" class="rp-link">插件</a>及<a href="/zh/guide/deployment.html" class="rp-link">部署</a>核对，不以“轻量/重量”标签代替实际依赖与运维成本。</p>
 <h2 class="rp-toc-include" id="环境要求"><a href="#环境要求" class="rp-header-anchor rp-link" aria-hidden="true">#</a>环境要求</h2>

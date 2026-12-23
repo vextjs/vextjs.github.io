@@ -5,12 +5,12 @@
 <title>边界与路线图 - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-ca01ea737dc4.3fec779842.js" as="script">
+<link rel="preload" href="/static/js/async/route-ca01ea737dc4.512e6d7d44.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -54,46 +54,6 @@
 <li>route assets、代码拆分、size report、预算、deploy manifest、SRI、静态资源增量上传和本地图片/字体 media closure</li>
 </ul>
 <h3 class="rp-toc-include" id="使用条件与不包含的能力"><a href="#使用条件与不包含的能力" class="rp-header-anchor rp-link" aria-hidden="true">#</a>使用条件与不包含的能力</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>能力</th><th>启用和使用条件</th><th>不应推断出的承诺</th></tr></thead><tbody><tr><td>React SSR与hydration</td><td>启用前端、存在页面和render路由</td><td>页面文件不会自动注册URL</td></tr><tr><td>无hydration文档</td><td>路由 <code>frontend.hydration: &quot;none&quot;</code>，要求SSR开启</td><td>不等于Islands或局部hydration；应用自加脚本不会自动移除</td></tr><tr><td>Streaming SSR</td><td>配置 <code>frontend.render.streaming: &quot;auto&quot;</code>，要求有效SSR与完整hydration模式；默认buffered</td><td>不等于RSC/Server Actions；hydration:none走非streaming文档路径</td></tr><tr><td>同路由客户端导航</td><td>使用Link/Form及兼容的页面协议与layout</td><td>不满足协议时可以退回document导航</td></tr><tr><td>static/revalidate/client-only</td><td>路由声明和对应构建/运行产物</td><td>不是任意响应自动缓存，也不保证跨进程共享内存</td></tr><tr><td>图片/字体处理</td><td>本地输入和明确的media/deploy配置</td><td>不默认下载远程图片或字体</td></tr></tbody></table></div>
 <p>选择实现路径时，核对以下已验证行为与保留边界：</p>
 <ul>

@@ -5,12 +5,12 @@
 <title>Hydration - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-ff8495c02194.c09bf62a88.js" as="script">
+<link rel="preload" href="/static/js/async/route-ff8495c02194.92174a56df.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -48,81 +48,6 @@
 <li>build id 和 route assets</li>
 </ul>
 <h2 class="rp-toc-include" id="默认模式与-hydration-none-的对比"><a href="#默认模式与-hydration-none-的对比" class="rp-header-anchor rp-link" aria-hidden="true">#</a>默认模式与 <code>hydration: &quot;none&quot;</code> 的对比</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>项目</th><th>默认 hydration</th><th><code>hydration: &quot;none&quot;</code></th></tr></thead><tbody><tr><td>首次页面加载</td><td>SSR document 显示后加载浏览器 runtime 并 hydration。</td><td>完整 SSR document 正常显示；不加载 Vext/React browser runtime。</td></tr><tr><td>SSR HTML</td><td>返回。</td><td>仍返回完整页面 HTML。</td></tr><tr><td>CSS</td><td>返回并加载。</td><td>仍返回并加载。</td></tr><tr><td>SEO</td><td>SSR metadata 可用。</td><td>SSR metadata 仍可用。</td></tr><tr><td>React 事件</td><td>hydration 后可用。</td><td>不可用；<code>onClick</code> 等事件不会执行。</td></tr><tr><td>Vext Form 增强</td><td>可用。</td><td>不接管事件；渲染出的原生 form 仍按其 action/method 提交。</td></tr><tr><td>Vext fetcher</td><td>可用。</td><td>不可用。</td></tr><tr><td>Vext 客户端导航</td><td>可用。</td><td>不可用；需要完整 document navigation。</td></tr><tr><td>普通链接</td><td>可用。</td><td>仍可用，浏览器会执行普通 document navigation。</td></tr><tr><td>普通 HTML 表单</td><td>可用。</td><td>仍可用，浏览器会执行普通表单提交。</td></tr><tr><td>Vext browser entry</td><td>输出并加载。</td><td>不输出。</td></tr><tr><td><code>__VEXT_DATA__</code></td><td>输出供 client entry 复用。</td><td>不输出。</td></tr><tr><td>route JS preload</td><td>输出 route JS 的 preload。</td><td>不输出 route JS preload。</td></tr></tbody></table></div>
 <h2 class="rp-toc-include" id="适合与不适合使用"><a href="#适合与不适合使用" class="rp-header-anchor rp-link" aria-hidden="true">#</a>适合与不适合使用</h2>
 <h3 class="rp-toc-include" id="适合使用"><a href="#适合使用" class="rp-header-anchor rp-link" aria-hidden="true">#</a>适合使用</h3>
@@ -227,31 +152,6 @@
 <p>有限静态语法也接受同文件 <code>const</code> 对象与 TypeScript 静态包装。route options helper 调用会被拒绝，因为索引无法安全执行其函数体或确认最终合同；请内联最终对象，或直接传入保存最终对象的同文件 <code>const</code>。索引不会执行导入值、计算表达式或带插值的模板字符串；无法投影的 path 或被索引 schema 会携带 route 上下文失败，而不是静默遗漏。依赖请求数据的动态页面元数据继续放在 <code>res.render(..., { seo })</code>。</p>
 <h2 class="rp-toc-include" id="避免-mismatch"><a href="#避免-mismatch" class="rp-header-anchor rp-link" aria-hidden="true">#</a>避免 Mismatch</h2>
 <p>保持 SSR 与浏览器输出确定。关闭 SSR、<code>clientOnly: true</code> 或客户端 fallback 的空 shell 会使用 <code>createRoot</code>；完成 SSR 的页面使用 <code>hydrateRoot</code>，即使组件返回 null。模式验证见 <a href="/zh/frontend/csr-and-spa-fallback.html#%E7%A9%BA-shell-%E7%9A%84%E6%8C%82%E8%BD%BD%E8%A1%8C%E4%B8%BA" class="rp-link">CSR 挂载行为</a>。</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>风险</th><th>更好的做法</th></tr></thead><tbody><tr><td>render 中直接使用 <code>Date.now()</code></td><td>在 route handler 中传入时间。</td></tr><tr><td>组件 render 中生成随机 id</td><td>在 render 前生成稳定 id，或放到 effect 中。</td></tr><tr><td>SSR 阶段访问浏览器 API</td><td>放到 effect 或 client-only 分支。</td></tr><tr><td>locale 对象结构不同</td><td>每个 locale 文件都与默认 locale 对齐。</td></tr></tbody></table></div>
 <h2 class="rp-toc-include" id="hydration-标记"><a href="#hydration-标记" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Hydration 标记</h2>
 <p>Vext 提供低噪音诊断标记：</p>

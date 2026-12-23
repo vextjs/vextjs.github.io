@@ -5,12 +5,12 @@
 <title>部署与生产环境 - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-79abe72b25b8.c8ea8d62ee.js" as="script">
+<link rel="preload" href="/static/js/async/route-79abe72b25b8.a87936f41a.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -61,46 +61,6 @@
 <span class="line"><span>└── middlewares/              └── middlewares/</span></span>
 <span class="line"><span>    └── auth.ts         →         └── auth.js</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <h3 class="rp-toc-include" id="编译选项"><a href="#编译选项" class="rp-header-anchor rp-link" aria-hidden="true">#</a>编译选项</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>选项</th><th>默认值</th><th>说明</th></tr></thead><tbody><tr><td>Source Map</td><td>开启（外部 <code>.js.map</code>）</td><td>生成独立 map；自动关联限制见下文</td></tr><tr><td>Minify</td><td>默认开启</td><td>压缩后端产物；仅在本地诊断时使用 <code>--no-minify</code></td></tr><tr><td>Target</td><td><code>node20</code></td><td>与 <code>engines.node ^20.19.0 || &gt;=22.12.0</code> 对齐</td></tr><tr><td>Format</td><td>CJS</td><td>CommonJS 输出，Node.js 稳定运行</td></tr><tr><td>Tree Shaking</td><td>开启</td><td>消除可判定的死代码；保留独立模块导出</td></tr><tr><td>Keep Names</td><td>开启</td><td>保留函数/类名称（错误堆栈可读性）</td></tr></tbody></table></div>
 <p>本表描述后端编译器。前端产物采用独立的生产默认值：浏览器压缩开启、浏览器 source map 关闭，SSR renderer 压缩关闭，除非显式配置。</p>
 <h3 class="rp-toc-include" id="编译排除"><a href="#编译排除" class="rp-header-anchor rp-link" aria-hidden="true">#</a>编译排除</h3>
@@ -117,31 +77,6 @@
 <p><code>vext build</code> 的后端编译阶段基于 <a href="https://esbuild.github.io/" target="_blank" rel="noopener noreferrer" class="rp-link">esbuild</a> 实现。实际耗时取决于项目规模、插件转换、source map 配置、文件系统与硬件；制定部署预算时请测量自己的 CI 或发布构建。</p>
 <p>编译时会自动注入 <code>process.env.NODE_ENV = &quot;production&quot;</code>，因此 build 后用户源码中的环境分支会按 production 语义静态折叠；但运行时实际加载哪个配置 profile，仍按启动配置选择：显式 <code>--config</code>、<code>VEXT_CONFIG</code>、兼容的非标准 NODE_ENV 名，再到构建身份记录的 profile / production 默认值。编译后的文件必须实际存在，不能只在服务器上改一个 profile 名。</p>
 <h3 class="rp-toc-include" id="完整交付清单"><a href="#完整交付清单" class="rp-header-anchor rp-link" aria-hidden="true">#</a>完整交付清单</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>项目类型</th><th>需要交付</th></tr></thead><tbody><tr><td>TypeScript API-only</td><td>完整后端输出目录（含输出 package.json、构建身份、JSON 和 preload）、根 package.json / 锁文件、生产依赖</td></tr><tr><td>TypeScript + 前端</td><td>上述产物，加浏览器、SSR renderer 与全部 manifest；自定义输出目录也要复制</td></tr><tr><td>JavaScript API-only</td><td>源码、配置、项目 preload、根 package.json / 锁文件及生产依赖；不要求后端 build</td></tr><tr><td>JavaScript + 前端</td><td>JavaScript 源码与依赖，以及前端 build 的完整输出</td></tr></tbody></table></div>
 <p>输出目录按显式 <code>--outdir</code> → <code>VEXT_BUILD_OUTDIR</code> → 项目构建记录 → <code>dist</code> 选择。交付到没有本地记录的新环境时明确传入 <code>--outdir</code>。不要只挑选 routes/services 的 JS；外部模板、上传目录、配置文件和动态读取的资源按实际路径另行交付。保留目录权限和持久数据，确保运行用户能写 PID、上传和应用状态。</p>
 <p>后端不会打包 npm 依赖，<code>vextjs</code>、适配器及业务运行依赖须列入应用的 <code>dependencies</code>。TypeScript 的 <code>start</code> 不回退源码；JavaScript 项目仍需源码。更多边界见<a href="/zh/guide/build.html#%E9%83%A8%E7%BD%B2%E6%B8%85%E5%8D%95" class="rp-link">部署清单</a>。</p>
@@ -169,35 +104,6 @@
 <span class="line"><span style="color:var(--shiki-token-function)">npx</span><span style="color:var(--shiki-token-string)"> vextjs</span><span style="color:var(--shiki-token-string)"> start</span><span style="color:var(--shiki-token-string)"> --outdir</span><span style="color:var(--shiki-token-string)"> dist</span><span style="color:var(--shiki-token-string)"> --config</span><span style="color:var(--shiki-token-string)"> sg-sit</span><span style="color:var(--shiki-token-string)"> --port</span><span style="color:var(--shiki-token-constant)"> 3000</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p>TypeScript 项目要求有效且完整的构建产物；开发用 <code>vext dev</code>。不要通过上传源码或安装 tsx 掩盖生产产物缺失。部署时固定工作目录，PID 文件和相对路径均与它有关。</p>
 <h3 class="rp-toc-include" id="环境变量"><a href="#环境变量" class="rp-header-anchor rp-link" aria-hidden="true">#</a>环境变量</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>变量</th><th>用途</th></tr></thead><tbody><tr><td><code>NODE_ENV</code></td><td><code>start</code> 子进程设为 production，表示 runtime mode</td></tr><tr><td><code>VEXT_CONFIG</code></td><td>配置 profile，低于显式 <code>--config</code></td></tr><tr><td><code>VEXT_PORT</code> / <code>VEXT_HOST</code></td><td>覆盖监听地址；显式 <code>--port</code> / <code>--host</code> 优先</td></tr><tr><td><code>VEXT_BUILD_OUTDIR</code></td><td>指定构建输出目录；显式 <code>--outdir</code> 优先</td></tr><tr><td><code>PORT</code> / <code>HOST</code> / <code>MONGODB_URL</code></td><td>应用自定义变量，只有配置主动读取时才生效</td></tr></tbody></table></div>
 <h3 class="rp-toc-include" id="停止与超时预算"><a href="#停止与超时预算" class="rp-header-anchor rp-link" aria-hidden="true">#</a>停止与超时预算</h3>
 <p>正常关闭先停止接收新流量，再等待在途请求和 onClose 清理。单应用 <code>shutdown.timeout</code> 单位为<strong>秒</strong>，默认 10；Cluster 的 <code>reload.shutdownTimeout</code> 单位为<strong>毫秒</strong>，默认 10000，外部进程管理器还应留出额外时间。以内部 10 秒、容器/PM2 30 秒为起点，并按自己的请求与连接关闭耗时调整。</p>
@@ -637,100 +543,11 @@ VextJS 通过配置 <code>cluster.enabled: true</code> 或环境变量 <code>VEX
 <span class="line"><span style="color:var(--shiki-foreground)">  });</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">}</span><span style="color:var(--shiki-token-punctuation)">,</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <h3 class="rp-toc-include" id="注意事项"><a href="#注意事项" class="rp-header-anchor rp-link" aria-hidden="true">#</a>注意事项</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>项目</th><th>说明</th></tr></thead><tbody><tr><td><strong>超时保护</strong></td><td><code>onFatalError</code> 最多等待回调 10 秒，再进入 shutdown；不是总退出上限，也不自动取消回调中的网络请求</td></tr><tr><td><strong>错误隔离</strong></td><td>回调内部抛出的异常会被捕获并记录，不会阻止进程退出</td></tr><tr><td><strong>不可恢复</strong></td><td><code>uncaughtException</code> 后进程处于不确定状态，回调应尽量轻量（发通知即可）</td></tr><tr><td><strong>测试模式</strong></td><td><code>_testMode</code> 下不注册致命错误处理器，避免干扰测试</td></tr><tr><td><strong>配合 PM2</strong></td><td>PM2 自身也有重启通知能力（<code>pm2-slack</code> 等插件），可与 <code>onFatalError</code> 配合使用</td></tr></tbody></table></div>
 <div class="rp-callout rp-callout--tip"><div class="rp-callout__title">为什么不能用中间件实现？</div><div class="rp-callout__content"><p>
 <code>uncaughtException</code> 和 <code>unhandledRejection</code> 发生在 HTTP 中间件执行链之外（例如定时任务、事件监听器中的异常），中间件无法捕获这类错误。因此必须在框架 bootstrap 层注册 <code>process</code> 级事件监听器。</p></div></div>
 <h2 class="rp-toc-include" id="安全加固"><a href="#安全加固" class="rp-header-anchor rp-link" aria-hidden="true">#</a>安全加固</h2>
 <h3 class="rp-toc-include" id="生产环境清单"><a href="#生产环境清单" class="rp-header-anchor rp-link" aria-hidden="true">#</a>生产环境清单</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>#</th><th>检查项</th><th>说明</th></tr></thead><tbody><tr><td>1</td><td><strong>HTTPS</strong></td><td>按部署架构选择 Nginx/CDN 等 TLS 终结位置</td></tr><tr><td>2</td><td><strong>CORS</strong></td><td>配置 <code>config.cors</code> 限制允许的来源域名</td></tr><tr><td>3</td><td><strong>限流</strong></td><td>配置 <code>config.rateLimit</code>，对登录等敏感接口设更严格限流</td></tr><tr><td>4</td><td><strong>Security Headers</strong></td><td>配置 <code>config.securityHeaders</code>，启用低破坏默认头，并按需选择 strict/custom 浏览器安全响应头</td></tr><tr><td>5</td><td><strong>环境变量</strong></td><td>按项目策略选择环境变量、配置文件或密钥服务；确认实际注入来源</td></tr><tr><td>6</td><td><strong>config/local.ts</strong></td><td>确保 <code>.gitignore</code> 中包含 <code>config/local.*</code></td></tr><tr><td>7</td><td><strong>日志</strong></td><td>不输出敏感数据（密码、token 等）到日志</td></tr><tr><td>8</td><td><strong>依赖审计</strong></td><td>定期 <code>npm audit</code>，及时修复已知漏洞</td></tr><tr><td>9</td><td><strong>非 root</strong></td><td>Docker 容器中使用非 root 用户运行</td></tr><tr><td>10</td><td><strong>优雅关闭</strong></td><td>确保 <code>SIGTERM</code> 信号被正确处理（VextJS 内置支持）</td></tr></tbody></table></div>
 <h3 class="rp-toc-include" id="环境变量管理"><a href="#环境变量管理" class="rp-header-anchor rp-link" aria-hidden="true">#</a>环境变量管理</h3>
 <p>VextJS 不会自动解析 <code>.env</code> 文件，也不内置隐式 dotenv loader。代码通过
@@ -815,46 +632,6 @@ VextJS 通过配置 <code>cluster.enabled: true</code> 或环境变量 <code>VEX
 <h2 class="rp-toc-include" id="监控告警"><a href="#监控告警" class="rp-header-anchor rp-link" aria-hidden="true">#</a>监控告警</h2>
 <h3 class="rp-toc-include" id="关键监控指标"><a href="#关键监控指标" class="rp-header-anchor rp-link" aria-hidden="true">#</a>关键监控指标</h3>
 <p>下表仅是制定告警的起点，按业务 SLO、基线和资源限额调整；不是框架默认指标或性能保证。</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>指标</th><th>正常范围</th><th>告警条件</th></tr></thead><tbody><tr><td>响应时间 P99</td><td>&lt; 500ms</td><td>&gt; 1s 持续 5 分钟</td></tr><tr><td>错误率（5xx）</td><td>&lt; 0.1%</td><td>&gt; 1% 持续 1 分钟</td></tr><tr><td>内存使用</td><td>&lt; 80% limit</td><td>&gt; 90% 持续 5 分钟</td></tr><tr><td>CPU 使用</td><td>&lt; 70%</td><td>&gt; 90% 持续 5 分钟</td></tr><tr><td>活跃连接数</td><td>&lt; 1000</td><td>&gt; 5000</td></tr><tr><td>数据库连接池</td><td>无等待</td><td>等待时间 &gt; 1s</td></tr></tbody></table></div>
 <h3 class="rp-toc-include" id="prometheus-指标端点"><a href="#prometheus-指标端点" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Prometheus 指标端点</h3>
 <p>按 <a href="/zh/examples/opentelemetry.html" class="rp-link">OpenTelemetry 接入示例</a> 初始化真实 Prometheus Exporter，配置采集器访问它实际监听的端口与路径。普通 <code>res.json()</code> 响应不提供 Prometheus 指标，不能作为 exporter 的替代。</p>
@@ -906,29 +683,6 @@ VextJS 通过配置 <code>cluster.enabled: true</code> 或环境变量 <code>VEX
 <p>只有确认所有旧副本与相关任务已停止后，才通过项目运维流程清理精确旧键；框架没有内置历史或清理命令。不要删除仍在使用的协调状态。改任务名、namespace 或 keyPrefix 会创建新身份，混合部署可能两边都运行；删除状态也会丢失去重证据，不能保证业务恰好一次。</p>
 <h2 class="rp-toc-include" id="文档站发布"><a href="#文档站发布" class="rp-header-anchor rp-link" aria-hidden="true">#</a>文档站发布</h2>
 <p>维护 VextJS 仓库本身时，文档源保存在 <code>devcodex-labs/vextjs</code>，同一提交发布到两个文档站。它们与上文业务应用部署是两套流程。</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>站点</th><th>访问地址</th><th>base path</th><th>发布方式</th></tr></thead><tbody><tr><td>源码仓库文档站</td><td><a href="https://devcodex-labs.github.io/vextjs/" target="_blank" rel="noopener noreferrer" class="rp-link">https://devcodex-labs.github.io/vextjs/</a></td><td><code>/vextjs/</code></td><td>源码仓库的 GitHub Actions Pages 部署</td></tr><tr><td>组织文档站</td><td><a href="https://vextjs.github.io/" target="_blank" rel="noopener noreferrer" class="rp-link">https://vextjs.github.io/</a></td><td><code>/</code></td><td>推送到独立公开仓库 <code>vextjs/vextjs.github.io</code> 后，由该仓库的 Pages 发布</td></tr></tbody></table></div>
 <p>源码仓库的 <code>Settings → Pages → Source</code> 保持 <strong>GitHub Actions</strong>。新增组织站需要以下首次配置，之后不需要手动复制构建结果：</p>
 <ol>

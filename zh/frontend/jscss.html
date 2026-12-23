@@ -5,12 +5,12 @@
 <title>Vext JSCSS - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-349e90284b36.728866f1f0.js" as="script">
+<link rel="preload" href="/static/js/async/route-349e90284b36.a04d0da8dd.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -45,31 +45,6 @@
 <h2 class="rp-toc-include" id="何时使用-jscss"><a href="#何时使用-jscss" class="rp-header-anchor rp-link" aria-hidden="true">#</a>何时使用 JSCSS</h2>
 <p>Vext JSCSS 会在构建期把 TypeScript 对象转换为 CSS class。组件需要有名字的 variants、语义化 CSS variables 或嵌套规则，同时希望规则在构建期抽取为 CSS 时，可以使用它。客户端仍可能执行 class-name/variant 辅助函数，但不依赖第三方样式 runtime 注入 CSS。</p>
 <p>按需求选择最小的工具：</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>需求</th><th>优先使用</th><th>原因</th></tr></thead><tbody><tr><td>reset、排版、页面级 token</td><td>CSS 文件</td><td>有意维护的一份全局样式最容易检查。</td></tr><tr><td>规则固定的局部组件</td><td>CSS Modules、JSCSS 或普通 CSS</td><td>CSS Modules 共享 SSR/浏览器类名；静态 JSCSS 可统一 token 与规则组合，见<a href="/zh/frontend/styles-and-assets.html#css-modules" class="rp-link">样式与资源</a>。</td></tr><tr><td>有 variants、CSS variables 或生成嵌套规则的组件</td><td>Vext JSCSS</td><td>类型化 rule object 会生成 CSS 和 class-name 函数。</td></tr></tbody></table></div>
 <p>Vext 不会编译 Sass 或 SCSS 源文件。如果团队继续使用 Sass，请先在交给 Vext 前编译为 CSS。JSCSS 不是 Sass 的替代品；它是 Vext 内置的、面向组件的类型化生成 CSS 路径。</p>
 <h2 class="rp-toc-include" id="跑通第一个组件样式"><a href="#跑通第一个组件样式" class="rp-header-anchor rp-link" aria-hidden="true">#</a>跑通第一个组件样式</h2>
@@ -187,79 +162,9 @@
 <p>不能在样式模块顶层或 SSR render 中访问 DOM。仅设置根元素的同名变量，不会覆盖 panel 自身声明；全局主题应把变量定义移到根元素、组件通过继承读取，再用 <code>document.documentElement.style.setProperty</code> 改值。<code>createVar()</code> 返回变量描述对象；直接作为 JSCSS 属性值使用，若需要字符串形式，使用其 <code>ref</code>，不能把整个对象插值成 CSS 字符串。</p>
 <h2 class="rp-toc-include" id="配置怎么选"><a href="#配置怎么选" class="rp-header-anchor rp-link" aria-hidden="true">#</a>配置怎么选</h2>
 <p>JSCSS 默认已经启用。只有在明确的交付约束下才需要改变设置：</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>设置</th><th>默认值</th><th>什么时候改</th></tr></thead><tbody><tr><td><code>frontend.styles.jscss.enabled</code></td><td><code>true</code></td><td>只有项目完全不用 JSCSS source 时才设为 <code>false</code>。</td></tr><tr><td><code>frontend.styles.jscss.files</code></td><td>JSCSS file globs</td><td>项目确实需要另一种 source suffix 时再扩展。</td></tr><tr><td><code>frontend.styles.jscss.runtimeAdapter</code></td><td><code>&quot;css-variables&quot;</code></td><td>必须将 CSS variables 解析为静态 fallback 时设为 <code>&quot;none&quot;</code>。</td></tr><tr><td><code>frontend.styles.jscss.dynamicVars</code></td><td><code>true</code></td><td>生成产物不能包含变量声明或 <code>var(...)</code> 引用时设为 <code>false</code>。</td></tr><tr><td><code>frontend.styles.jscss.recipes</code></td><td><code>true</code></td><td>明确不需要 recipe variant class 时设为 <code>false</code>。</td></tr></tbody></table></div>
 <p>完整字段和默认值请查看 <a href="/zh/frontend/configuration.html" class="rp-link">前端配置</a>。</p>
 <h2 class="rp-toc-include" id="排错"><a href="#排错" class="rp-header-anchor rp-link" aria-hidden="true">#</a>排错</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>现象</th><th>先检查</th><th>恢复方式</th></tr></thead><tbody><tr><td>没有生成 class CSS</td><td>文件是否在 <code>src/frontend/**</code> 下，且匹配 <code>*.style.ts</code>、<code>*.style.js</code> 或 <code>*.css.ts</code>。</td><td>移动或改名后再次执行 <code>npm run build</code>。</td></tr><tr><td><code>string</code> 不能赋给 JSCSS rule</td><td>把 <code>style()</code> 返回值嵌进了 <code>recipe().base</code> 或 <code>recipe().variants</code>。</td><td>像第一个例子一样，向 recipe 传入原始 rule object。</td></tr><tr><td>修改主题没有效果</td><td>把 <code>setVar()</code> 当作 DOM 更新，或只改 root 但元素有自己的变量声明。</td><td>在浏览器事件/effect中对实际目标元素 setProperty；全局主题先统一变量定义位置。</td></tr><tr><td>样式模块在 build 时失败</td><td>模块顶层读取了浏览器全局变量或请求/server state。</td><td>保持声明式；将浏览器工作移入 effect 或事件处理器。</td></tr><tr><td>需要 Sass 语法</td><td>Vext 没有一等 Sass/SCSS compiler。</td><td>在外部将 Sass 编译为普通 CSS，或使用 JSCSS；局部样式也可使用 <a href="/zh/frontend/styles-and-assets.html#css-modules" class="rp-link">CSS Modules</a>。</td></tr></tbody></table></div>
 <p>下一步：对比 <a href="/zh/frontend/styles-and-assets.html" class="rp-link">样式与资源</a> 了解其它受支持的样式路径；需要调节 JSCSS 抽取时阅读 <a href="/zh/frontend/configuration.html" class="rp-link">前端配置</a>。</p>
 <h2 class="rp-toc-include" id="验证示例"><a href="#验证示例" class="rp-header-anchor rp-link" aria-hidden="true">#</a>验证示例</h2>

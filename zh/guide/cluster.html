@@ -5,12 +5,12 @@
 <title>Cluster 多进程 - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-4fd230095f86.ab5a6a343d.js" as="script">
+<link rel="preload" href="/static/js/async/route-4fd230095f86.9eeecd8f37.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -75,7 +75,7 @@
 <span class="line"><span style="color:var(--shiki-foreground)">npx vextjs start</span></span>
 <span class="line"><span style="color:var(--shiki-token-function)">Remove-Item</span><span style="color:var(--shiki-foreground)"> Env:VEXT_CLUSTER</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <div class="rp-callout rp-callout--tip"><div class="rp-callout__title">配置一致性</div><div class="rp-callout__content"><p>
-Master 先加载配置并进行端口预检，将本次 bootstrap config provider 的 patch 传给 Worker 复用。每个 Worker 仍执行自己的应用初始化；不要据此把插件副作用当作只执行一次。</p></div></div>
+Master 先求值 provider 并校验配置，再进行端口预检并启动 Worker。初始和替换的 Worker 都复用 Master 传入的本轮 patch（包括空 patch），并加载自己的本地配置、初始化应用和插件。完整重启 Master 时重新求值 provider。</p></div></div>
 <h2 class="rp-toc-include" id="架构概览"><a href="#架构概览" class="rp-header-anchor rp-link" aria-hidden="true">#</a>架构概览</h2>
 <div class="rp-codeblock language-txt"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="txt"><code><span class="line"><span>                    ┌──────────────────┐</span></span>
 <span class="line"><span>                    │  Master Process  │</span></span>
@@ -153,31 +153,6 @@ Master 先加载配置并进行端口预检，将本次 bootstrap config provide
 <span class="line"><span style="color:var(--shiki-foreground)">  }</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">} </span><span style="color:var(--shiki-token-keyword)">satisfies</span><span style="color:var(--shiki-token-function)"> VextConfigOverride</span><span style="color:var(--shiki-foreground)">;</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <h3 class="rp-toc-include" id="worker-数量策略"><a href="#worker-数量策略" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Worker 数量策略</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>值</th><th>实际规则</th><th>使用考虑</th></tr></thead><tbody><tr><td><code>&quot;auto&quot;</code></td><td>检测到的可用 CPU 数，最多 64</td><td>按实际容器与主机结果核实</td></tr><tr><td><code>&quot;auto-1&quot;</code></td><td>检测值减 1，至少 1</td><td>只减少数量，不做 CPU 核心绑定</td></tr><tr><td>正整数</td><td>数值限制在 1～64</td><td>双 Worker 验证可使用 2</td></tr></tbody></table></div>
 <p>请使用有效正整数，不依赖越界值兜底。CPU 检测先尝试 <code>os.availableParallelism()</code>，缺失、抛错或返回无效值时，才以 <code>os.cpus()</code> 为基础尝试 Linux cgroup v1 配额。有效配额会约束检测值；文件不存在、无法读取 cgroup 限制、内容无效或未设置有限配额时，回退值可能来自主机 CPU 数。不要认为自动值必然精确对应所有容器 CPU quota。</p>
 <p>容器中应先用本页的 worker-info 路由核对实际进程数量，再根据 CPU、内存和连接预算配置显式 <code>workers: 2</code> 等值。<code>&quot;auto-1&quot;</code> 只是将检测值减一，不能修复配额读取失败。</p>
@@ -311,35 +286,6 @@ Windows 不支持当前 <code>vext reload</code> 的信号操作，命令会失�
 <span class="line"><span>所有 Worker 退出后，Master 退出</span></span>
 <span class="line"><span>PID 文件自动删除</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="切换代码换行" aria-label="切换代码换行"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="复制代码"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p>超时有独立的两层，注意单位：</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>配置</th><th>单位</th><th>默认</th><th>控制范围</th></tr></thead><tbody><tr><td><code>shutdown.timeout</code></td><td><strong>秒</strong></td><td>10</td><td>Worker 应用内部关闭总预算</td></tr><tr><td><code>cluster.reload.shutdownTimeout</code></td><td><strong>毫秒</strong></td><td>10,000</td><td>Master 等待 Worker 退出的预算；整体关闭与滚动替换都会使用</td></tr><tr><td>CLI stop 等待</td><td>毫秒</td><td>30,000</td><td>控制命令等待 Master 退出的固定上限</td></tr></tbody></table></div>
 <p>Master 等待到期可能 SIGKILL Worker，应用清理不能保证继续执行。为内部清理留足外层时间，例如：</p>
 <div class="rp-codeblock language-typescript"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="typescript"><code><span class="line"><span style="color:var(--shiki-token-comment)">// 合并到已有生产配置</span></span>
@@ -384,62 +330,8 @@ Windows 不支持当前 <code>vext reload</code> 的信号操作，命令会失�
 <p>由 <code>vext start</code> 启动时，Windows CLI 会通过父子 IPC 向 Master 发送关闭请求；Master 将其交给同一优雅关闭流程，通知 Worker、等待退出并清理 PID 文件。操作系统外部直接终止进程与此流程不同，不保证执行关闭钩子。</p>
 <p>下表中的消息类型是 IPC payload 中 <code>type</code> 字段的精确字符串字面量，不包含方向前缀。</p>
 <h3 class="rp-toc-include" id="worker--master-消息"><a href="#worker--master-消息" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Worker → Master 消息</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>消息类型</th><th>说明</th></tr></thead><tbody><tr><td><code>ready</code></td><td>Worker 初始化完成，开始接受请求</td></tr><tr><td><code>heartbeat</code></td><td>心跳响应</td></tr><tr><td><code>stopping</code></td><td>Worker 开始自行关闭；停止分发新连接，退出后仍按 autoRestart 恢复</td></tr><tr><td><code>metrics</code></td><td>每 30 秒上报内存等快照；无请求指标提供者时计数为占位 0，并带 metricsUnavailable</td></tr><tr><td><code>request-restart</code></td><td>Worker 请求自身重启（如检测到内存泄漏）</td></tr></tbody></table></div>
 <h3 class="rp-toc-include" id="master--worker-消息"><a href="#master--worker-消息" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Master → Worker 消息</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>消息类型</th><th>说明</th></tr></thead><tbody><tr><td><code>set-title</code></td><td>设置 Worker 进程标题</td></tr><tr><td><code>shutdown</code></td><td>通知 Worker 优雅关闭</td></tr><tr><td><code>health-check</code></td><td>Worker 支持的即时心跳响应指令；当前定时检查依赖自发 heartbeat</td></tr><tr><td><code>broadcast</code></td><td>接收后当前仅打印 debug 日志，不自动触发业务事件或同步配置</td></tr></tbody></table></div>
 <p>这些消息由框架维护。请求指标占位不等于服务没有流量；生产监控应基于已接入的实际请求观测。</p>
 <p>排查内部进程通信时，消息形态例如：</p>
@@ -493,7 +385,7 @@ Windows 不支持当前 <code>vext reload</code> 的信号操作，命令会失�
 <li>查看 <a href="/zh/guide/configuration.html" class="rp-link">配置</a> 中 Cluster 的完整配置项</li>
 <li>学习 <a href="/zh/guide/hot-reload.html" class="rp-link">热重载</a> 与 Cluster 的关系</li>
 <li>探索 <a href="/zh/guide/testing.html" class="rp-link">测试</a> 中 Cluster 相关的测试方法</li>
-</ul><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"><div class="rp-last-updated"><p>最后更新于<!-- -->: <span>2026/10/23 08:36:01</span></p></div></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><a href="/zh/guide/preload.html" class="rp-prev-next-page__item rp-prev-next-page__prev rp-link"><span class="rp-prev-next-page__item__desc">上一页</span><span class="rp-prev-next-page__item__title"><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon rp-prev-next-page__rotate_180"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg><span>预加载 (Preload)</span></span></a><a href="/zh/guide/i18n.html" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">下一页</span><span class="rp-prev-next-page__item__title"><span>国际化 (i18n)</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#快速开始" class="rp-toc-item rp-link" title="快速开始" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">快速开始</span></a><a href="#通过配置启用" class="rp-toc-item rp-link" title="通过配置启用" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">通过配置启用</span></a><a href="#启动效果与请求验证" class="rp-toc-item rp-link" title="启动效果与请求验证" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">启动效果与请求验证</span></a><a href="#通过环境变量启用" class="rp-toc-item rp-link" title="通过环境变量启用" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">通过环境变量启用</span></a><a href="#架构概览" class="rp-toc-item rp-link" title="架构概览" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">架构概览</span></a><a href="#配置选项" class="rp-toc-item rp-link" title="配置选项" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">配置选项</span></a><a href="#worker-数量策略" class="rp-toc-item rp-link" title="Worker 数量策略" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Worker 数量策略</span></a><a href="#状态与多进程边界" class="rp-toc-item rp-link" title="状态与多进程边界" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">状态与多进程边界</span></a><a href="#源-ip-亲和性" class="rp-toc-item rp-link" title="源 IP 亲和性" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">源 IP 亲和性</span></a><a href="#cli-命令" class="rp-toc-item rp-link" title="CLI 命令" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">CLI 命令</span></a><a href="#vext-start--启动" class="rp-toc-item rp-link" title="vext start — 启动" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc"><code>vext start</code> — 启动</span></a><a href="#vext-stop--停止" class="rp-toc-item rp-link" title="vext stop — 停止" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc"><code>vext stop</code> — 停止</span></a><a href="#vext-reload--滚动重启" class="rp-toc-item rp-link" title="vext reload — 滚动重启" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc"><code>vext reload</code> — 滚动重启</span></a><a href="#vext-status--查看状态" class="rp-toc-item rp-link" title="vext status — 查看状态" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc"><code>vext status</code> — 查看状态</span></a><a href="#自动故障恢复" class="rp-toc-item rp-link" title="自动故障恢复" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">自动故障恢复</span></a><a href="#worker-崩溃重启" class="rp-toc-item rp-link" title="Worker 崩溃重启" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Worker 崩溃重启</span></a><a href="#指数退避" class="rp-toc-item rp-link" title="指数退避" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">指数退避</span></a><a href="#崩溃循环保护" class="rp-toc-item rp-link" title="崩溃循环保护" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">崩溃循环保护</span></a><a href="#心跳检测" class="rp-toc-item rp-link" title="心跳检测" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">心跳检测</span></a><a href="#内存阈值" class="rp-toc-item rp-link" title="内存阈值" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">内存阈值</span></a><a href="#pid-文件" class="rp-toc-item rp-link" title="PID 文件" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">PID 文件</span></a><a href="#与优雅关闭的配合" class="rp-toc-item rp-link" title="与优雅关闭的配合" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">与优雅关闭的配合</span></a><a href="#按环境配置" class="rp-toc-item rp-link" title="按环境配置" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">按环境配置</span></a><a href="#进程间通信" class="rp-toc-item rp-link" title="进程间通信" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">进程间通信</span></a><a href="#worker--master-消息" class="rp-toc-item rp-link" title="Worker → Master 消息" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Worker → Master 消息</span></a><a href="#master--worker-消息" class="rp-toc-item rp-link" title="Master → Worker 消息" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Master → Worker 消息</span></a><a href="#与-docker-部署" class="rp-toc-item rp-link" title="与 Docker 部署" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">与 Docker 部署</span></a><a href="#dockerfile-示例" class="rp-toc-item rp-link" title="Dockerfile 示例" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Dockerfile 示例</span></a><a href="#建议" class="rp-toc-item rp-link" title="建议" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">建议</span></a><a href="#jobs-与-cluster" class="rp-toc-item rp-link" title="Jobs 与 Cluster" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Jobs 与 Cluster</span></a><a href="#常见问题" class="rp-toc-item rp-link" title="常见问题" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">常见问题</span></a><a href="#cluster-模式下-websocket--sse-需要注意什么" class="rp-toc-item rp-link" title="Cluster 模式下 WebSocket / SSE 需要注意什么？" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Cluster 模式下 WebSocket / SSE 需要注意什么？</span></a><a href="#worker-数量设多少合适" class="rp-toc-item rp-link" title="Worker 数量设多少合适？" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Worker 数量设多少合适？</span></a><a href="#如何监控各-worker-的状态" class="rp-toc-item rp-link" title="如何监控各 Worker 的状态？" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">如何监控各 Worker 的状态？</span></a><a href="#与-pm2-有何区别" class="rp-toc-item rp-link" title="与 PM2 有何区别？" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">与 PM2 有何区别？</span></a><a href="#下一步" class="rp-toc-item rp-link" title="下一步" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">下一步</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
+</ul><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"><div class="rp-last-updated"><p>最后更新于<!-- -->: <span>2026/12/22 10:00:00</span></p></div></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><a href="/zh/guide/preload.html" class="rp-prev-next-page__item rp-prev-next-page__prev rp-link"><span class="rp-prev-next-page__item__desc">上一页</span><span class="rp-prev-next-page__item__title"><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon rp-prev-next-page__rotate_180"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg><span>预加载 (Preload)</span></span></a><a href="/zh/guide/i18n.html" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">下一页</span><span class="rp-prev-next-page__item__title"><span>国际化 (i18n)</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">目录<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#快速开始" class="rp-toc-item rp-link" title="快速开始" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">快速开始</span></a><a href="#通过配置启用" class="rp-toc-item rp-link" title="通过配置启用" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">通过配置启用</span></a><a href="#启动效果与请求验证" class="rp-toc-item rp-link" title="启动效果与请求验证" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">启动效果与请求验证</span></a><a href="#通过环境变量启用" class="rp-toc-item rp-link" title="通过环境变量启用" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">通过环境变量启用</span></a><a href="#架构概览" class="rp-toc-item rp-link" title="架构概览" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">架构概览</span></a><a href="#配置选项" class="rp-toc-item rp-link" title="配置选项" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">配置选项</span></a><a href="#worker-数量策略" class="rp-toc-item rp-link" title="Worker 数量策略" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Worker 数量策略</span></a><a href="#状态与多进程边界" class="rp-toc-item rp-link" title="状态与多进程边界" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">状态与多进程边界</span></a><a href="#源-ip-亲和性" class="rp-toc-item rp-link" title="源 IP 亲和性" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">源 IP 亲和性</span></a><a href="#cli-命令" class="rp-toc-item rp-link" title="CLI 命令" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">CLI 命令</span></a><a href="#vext-start--启动" class="rp-toc-item rp-link" title="vext start — 启动" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc"><code>vext start</code> — 启动</span></a><a href="#vext-stop--停止" class="rp-toc-item rp-link" title="vext stop — 停止" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc"><code>vext stop</code> — 停止</span></a><a href="#vext-reload--滚动重启" class="rp-toc-item rp-link" title="vext reload — 滚动重启" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc"><code>vext reload</code> — 滚动重启</span></a><a href="#vext-status--查看状态" class="rp-toc-item rp-link" title="vext status — 查看状态" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc"><code>vext status</code> — 查看状态</span></a><a href="#自动故障恢复" class="rp-toc-item rp-link" title="自动故障恢复" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">自动故障恢复</span></a><a href="#worker-崩溃重启" class="rp-toc-item rp-link" title="Worker 崩溃重启" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Worker 崩溃重启</span></a><a href="#指数退避" class="rp-toc-item rp-link" title="指数退避" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">指数退避</span></a><a href="#崩溃循环保护" class="rp-toc-item rp-link" title="崩溃循环保护" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">崩溃循环保护</span></a><a href="#心跳检测" class="rp-toc-item rp-link" title="心跳检测" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">心跳检测</span></a><a href="#内存阈值" class="rp-toc-item rp-link" title="内存阈值" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">内存阈值</span></a><a href="#pid-文件" class="rp-toc-item rp-link" title="PID 文件" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">PID 文件</span></a><a href="#与优雅关闭的配合" class="rp-toc-item rp-link" title="与优雅关闭的配合" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">与优雅关闭的配合</span></a><a href="#按环境配置" class="rp-toc-item rp-link" title="按环境配置" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">按环境配置</span></a><a href="#进程间通信" class="rp-toc-item rp-link" title="进程间通信" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">进程间通信</span></a><a href="#worker--master-消息" class="rp-toc-item rp-link" title="Worker → Master 消息" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Worker → Master 消息</span></a><a href="#master--worker-消息" class="rp-toc-item rp-link" title="Master → Worker 消息" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Master → Worker 消息</span></a><a href="#与-docker-部署" class="rp-toc-item rp-link" title="与 Docker 部署" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">与 Docker 部署</span></a><a href="#dockerfile-示例" class="rp-toc-item rp-link" title="Dockerfile 示例" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Dockerfile 示例</span></a><a href="#建议" class="rp-toc-item rp-link" title="建议" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">建议</span></a><a href="#jobs-与-cluster" class="rp-toc-item rp-link" title="Jobs 与 Cluster" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Jobs 与 Cluster</span></a><a href="#常见问题" class="rp-toc-item rp-link" title="常见问题" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">常见问题</span></a><a href="#cluster-模式下-websocket--sse-需要注意什么" class="rp-toc-item rp-link" title="Cluster 模式下 WebSocket / SSE 需要注意什么？" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Cluster 模式下 WebSocket / SSE 需要注意什么？</span></a><a href="#worker-数量设多少合适" class="rp-toc-item rp-link" title="Worker 数量设多少合适？" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Worker 数量设多少合适？</span></a><a href="#如何监控各-worker-的状态" class="rp-toc-item rp-link" title="如何监控各 Worker 的状态？" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">如何监控各 Worker 的状态？</span></a><a href="#与-pm2-有何区别" class="rp-toc-item rp-link" title="与 PM2 有何区别？" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">与 PM2 有何区别？</span></a><a href="#下一步" class="rp-toc-item rp-link" title="下一步" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">下一步</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
     <div id="__rspress_modal_container"></div>
   </body>
 </html>

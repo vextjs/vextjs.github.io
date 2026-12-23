@@ -5,12 +5,12 @@
 <title>Architecture and Responsibility Specifications - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-9b268ab9a069.e80940ac34.js" as="script">
+<link rel="preload" href="/static/js/async/route-9b268ab9a069.d46af51476.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -35,126 +35,11 @@
 <p>This page defines the responsibilities and actual loading boundaries of a VextJS application&#x27;s parts. It applies to the current framework&#x27;s development, production, and test entry points. Directory organization guidance uses <code>SHOULD</code>; loading contracts use <code>MUST</code>. Guidance does not mean the runtime automatically checks all business code.</p>
 <p>If you are creating a project for the first time, read <a href="/guide/project-structure.html" class="rp-link">Project Structure</a>. Rules for HTTP registration, request handling, and route options are in <a href="/specification/http-and-routing.html" class="rp-link">HTTP and Routing Specifications</a>.</p>
 <h2 class="rp-toc-include" id="responsibilities-by-part"><a href="#responsibilities-by-part" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Responsibilities by part</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Part</th><th>Responsibility</th><th>Invocation or loading</th></tr></thead><tbody><tr><td>Route</td><td>Declare the HTTP method, path, validation, and response contract; coordinate request handling in a handler</td><td><code>defineRoutes()</code> registers synchronously; the handler runs on request</td></tr><tr><td>Service</td><td>Reusable business use cases, data access composition, and business decisions</td><td>The loader instantiates default-exported constructors and attaches them to <code>app.services</code></td></tr><tr><td>Model / data access</td><td>Persistence, indexes, transactions, and other data consistency responsibilities</td><td>Use <code>app.db</code> after configuring the database; database integration loads Models</td></tr><tr><td>Schema</td><td>Describe the shape and format of input/output data</td><td>Ordinary import; <code>validate</code> consumes input schemas and the <code>responses</code> contract consumes JSON output schemas</td></tr><tr><td>Business validation function</td><td>Business decisions such as payment eligibility and state transitions</td><td>Business code calls it explicitly; there is no separately injected Domain Validator system</td></tr><tr><td>Middleware</td><td>Cross-cutting request lifecycle handling</td><td>A plugin registers global middleware, or a Route references declared middleware</td></tr><tr><td>Plugin</td><td>Initialize extensions and resources and manage their lifecycle</td><td><code>definePlugin()</code>; <code>setup()</code> runs in dependency order</td></tr><tr><td>Job</td><td>A non-HTTP task entry point and execution contract</td><td><code>defineJob()</code>; loaded at ordinary application startup, scheduled after readiness</td></tr><tr><td>Frontend</td><td>Pages, layouts, interactions, and browser assets</td><td>Frontend build and renderer; Route plus <code>res.render()</code> owns the page URL</td></tr><tr><td>Config</td><td>Startup options, resources, and environment-specific settings</td><td>Startup configuration merging, provider evaluation, and final configuration validation</td></tr></tbody></table></div>
 <h2 class="rp-toc-include" id="automatic-loading-and-directory-settings"><a href="#automatic-loading-and-directory-settings" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Automatic loading and directory settings</h2>
 <p><a href="/" class="rp-link" id="vext-arch-001"></a></p>
 <h3 class="rp-toc-include" id="vext-arch-001-must-automatic-entry-points-must-follow-their-actual-loader-contracts"><a href="#vext-arch-001-must-automatic-entry-points-must-follow-their-actual-loader-contracts" class="rp-header-anchor rp-link" aria-hidden="true">#</a>VEXT-ARCH-001 [MUST] Automatic entry points must follow their actual loader contracts</h3>
 <p>The ordinary CLI startup loads configuration and backend entry points from the project&#x27;s <code>src</code> directory or its resolved build output. The paths below are default application source locations; corresponding build artifacts provide runtime entry points after a build.</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Source role</th><th>Default source path</th><th>Current public path setting</th></tr></thead><tbody><tr><td>Configuration</td><td><code>src/config</code></td><td>A profile selects a configuration file; it does not rename the configuration directory</td></tr><tr><td>Routes</td><td><code>src/routes</code></td><td>There is no <code>config.routesDir</code></td></tr><tr><td>Services</td><td><code>src/services</code></td><td>There is no <code>config.servicesDir</code></td></tr><tr><td>User plugins</td><td><code>src/plugins</code></td><td>There is no <code>config.pluginsDir</code></td></tr><tr><td>Route middleware</td><td><code>src/middlewares</code></td><td>There is no <code>config.middlewaresDir</code>; <code>config.middlewares</code> is a declaration list</td></tr><tr><td>Data models</td><td><code>src/models</code></td><td><code>config.database.models.dir</code>, conditional on database enablement</td></tr><tr><td>Jobs</td><td><code>src/jobs</code></td><td><code>config.jobs.dir</code></td></tr><tr><td>Backend locale files</td><td><code>src/locales</code></td><td><code>config.locale.directory</code></td></tr><tr><td>Frontend</td><td><code>src/frontend</code></td><td><code>config.frontend.root</code>, <code>pages.dir</code>, and other frontend path options</td></tr></tbody></table></div>
 <p>Business implementations may live in project-specific directories when supported entry points explicitly import and delegate to them. Changing a directory description in tooling or creating a similarly named folder does not change the runtime loader. Check extensions, exclusion rules, export forms, and path resolution in the respective guides; do not infer that every role uses one scanning rule.</p>
 <p>Related guides: <a href="/guide/project-structure.html" class="rp-link">Project Structure</a>, <a href="/guide/configuration.html" class="rp-link">Configuration</a>, <a href="/frontend/configuration.html" class="rp-link">Frontend Configuration</a>, and <a href="/guide/jobs.html" class="rp-link">Jobs</a>.</p>

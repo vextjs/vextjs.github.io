@@ -5,12 +5,12 @@
 <title>Plugins - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-001e1c7152e2.e450fa5eb3.js" as="script">
+<link rel="preload" href="/static/js/async/route-001e1c7152e2.af2eb7abd4.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -547,21 +547,6 @@ If you want to automatically generate plugin extension declarations, export <cod
 <span class="line"><span style="color:var(--shiki-foreground)">});</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <h2 class="rp-toc-include" id="built-in-plug-ins"><a href="#built-in-plug-ins" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Built-in plug-ins</h2>
 <p>VextJS has the following built-in plugins:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Plug-in name</th><th>Description</th><th>Conditional loading</th></tr></thead><tbody><tr><td><strong>monsqlize</strong></td><td>MonSQLize database ORM integration</td><td>Initialize when <code>config.database</code> is a nonempty object; skip absent, null or empty config</td></tr></tbody></table></div>
 <p>The built-in plugin uses <code>shouldLoadMonSQLize()</code> to inspect database config and needs no manual registration. It skips absent config. If enabled but a runtime dependency is missing or config is invalid, fix the startup error rather than expecting a silent skip. See <a href="/guide/database.html" class="rp-link">Database</a>.</p>
 <p>There is no <code>database.enabled</code> off switch. <code>database: { enabled: false }</code> is still a nonempty object and enters initialization, then fails without <code>database.config</code>.</p>
@@ -626,41 +611,6 @@ If you want to automatically generate plugin extension declarations, export <cod
 <p>Use <code>multipart.enabled: true</code> for route-level opt-in when global parsing is disabled. When global parsing is enabled, a route can set <code>multipart.enabled: false</code> to skip built-in parsing. The <code>files</code> map also feeds OpenAPI <code>multipart/form-data</code> generation and required-file runtime checks.</p>
 <p>The filename prefix makes this route <code>/upload</code>. This snippet requires both <code>avatar</code> and <code>resume</code> multipart fields. MIME is supplied by the client, not content detection. A request rejected by global parsing cannot be restored by a route override. Non-multipart requests do not trigger <code>files.required</code>, so the handler still checks for a file. See <a href="/guide/uploads.html" class="rp-link">Uploads</a> for full config, curl and 413/415 checks.</p>
 <h3 class="rp-toc-include" id="parsedfile-structure"><a href="#parsedfile-structure" class="rp-header-anchor rp-link" aria-hidden="true">#</a>ParsedFile structure</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code>fieldname</code></td><td><code>string</code></td><td>Form field name (<code>avatar</code> of <code>&lt;input name=&quot;avatar&quot;&gt;</code>)</td></tr><tr><td><code>filename</code></td><td><code>string</code></td><td>Client original file name</td></tr><tr><td><code>mimetype</code></td><td><code>string</code></td><td>MIME type (such as <code>image/jpeg</code>)</td></tr><tr><td><code>buffer</code></td><td><code>Buffer</code></td><td>Complete binary content of file</td></tr><tr><td><code>size</code></td><td><code>number</code></td><td>File size (bytes)</td></tr></tbody></table></div>
 <div class="rp-callout rp-callout--tip"><div class="rp-callout__title">Fastify users</div><div class="rp-callout__content"><p>
 <code>multipart.maxFileSize</code> only limits the size of a single file; the total request body read limit is controlled by <code>bodyParser.maxBodySize</code>. When using Fastify, if adapter <code>bodyLimit</code> is additionally configured, the actual read boundary will be the smaller of the overall upper limit of adapter <code>bodyLimit</code> and body-parser.</p></div></div>
@@ -728,53 +678,6 @@ If you want to automatically generate plugin extension declarations, export <cod
 <div class="rp-callout rp-callout--tip"><div class="rp-callout__title">file size limit</div><div class="rp-callout__content"><p>
 <code>app.config.multipart.maxFileSize</code> is enforced only by the built-in parser. A custom parser must implement its own limits, truncated checks and error cleanup; the wiring above does not do so. Total body reading still obeys bodyParser and adapter limits. <code>maxFileSize</code> does not expand that total limit.</p></div></div>
 <h2 class="rp-toc-include" id="plug-ins-vs-middleware-vs-services"><a href="#plug-ins-vs-middleware-vs-services" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Plug-ins vs middleware vs services</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Aspects</th><th>Plugins</th><th>Middleware</th><th>Services</th></tr></thead><tbody><tr><td>Placement directory</td><td><code>src/plugins/</code></td><td><code>src/middlewares/</code></td><td><code>src/services/</code></td></tr><tr><td>Definition method</td><td><code>definePlugin()</code></td><td><code>defineMiddleware()</code></td><td><code>export default class</code></td></tr><tr><td>Execution time</td><td>At startup (one-time)</td><td>Each request</td><td>Each method call</td></tr><tr><td>Visit <code>app</code></td><td><code>setup(app)</code></td><td><code>req.app</code></td><td><code>constructor(app)</code></td></tr><tr><td>Main responsibilities</td><td>Extended framework capabilities</td><td>Request interception/processing</td><td>Business logic</td></tr><tr><td>Typical use cases</td><td>Database connection, caching, monitoring</td><td>Authentication, logging, current limiting</td><td>CRUD, calculation, external API</td></tr></tbody></table></div>
 <p><strong>Selection Guide:</strong></p>
 <ul>
@@ -858,46 +761,6 @@ If you want to automatically generate plugin extension declarations, export <cod
 <span class="line"><span style="color:var(--shiki-foreground)">  }</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">});</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <h2 class="rp-toc-include" id="troubleshooting-and-verification"><a href="#troubleshooting-and-verification" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Troubleshooting and verification</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Symptom</th><th>Fix</th><th>Verify</th></tr></thead><tbody><tr><td>Plugin did not load</td><td>Check the real <code>src</code> root, extension, exclusion rules and default export</td><td>Inspect startup logs and the <code>plugin-info</code> response</td></tr><tr><td>Already registered or missing dependency</td><td>Make <code>name</code> unique and use user-plugin names in <code>dependencies</code></td><td>Restart after correction</td></tr><tr><td><code>setup context is closed</code></td><td>Keep framework mutations within setup; capture external clients separately</td><td>Wait for the async task and inspect logs</td></tr><tr><td>Connection remains after timeout</td><td>Propagate the signal and close partial clients in <code>catch</code>/<code>finally</code></td><td>Confirm release after cancellation</td></tr><tr><td>Services unavailable in setup</td><td>Put later work in <code>onReady</code>; keep resource initialization in setup</td><td>Run after ready</td></tr><tr><td><code>extend</code> conflicts</td><td>Use an independent extension name or the setter for built-in capabilities</td><td>Verify startup and a call</td></tr></tbody></table></div>
 <h2 class="rp-toc-include" id="next-step"><a href="#next-step" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Next step</h2>
 <ul>

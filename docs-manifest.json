@@ -4,7 +4,7 @@
   "verification": {
     "scope": "stage"
   },
-  "documentationRevision": "08185766f087f6ace5caa9dda40a437d86f9fdb9887fda60181f8e2530dd9c69",
+  "documentationRevision": "6eb913c15bb70e7b2e5dc160d377b227b62db3abd2ed8d616bfb65c9628c2718",
   "frameworkVersion": "2.2.0",
   "channel": "stable",
   "stableVersion": "2.2.0",
@@ -264,7 +264,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/api/config.md",
-      "contentHash": "604e19b8703da65cc9d6f54d3e42c8bf62cf48de57d12cdc09b4657f3da85861",
+      "contentHash": "8ad4b388eb9c2cfbcbdc1ab83652264f87980c6f9d548cbad0b2fc44c8aaece1",
       "relatedDocuments": [
         {
           "docId": "api.app",
@@ -1009,8 +1009,8 @@
       "locale": "en",
       "route": "/examples/nacos-integration",
       "canonicalUrl": "https://vextjs.github.io/examples/nacos-integration",
-      "title": "Nacos access example",
-      "summary": "This example demonstrates how to integrate Nacos in VextJS to implement service registration and discovery, dynamic configuration during runtime, and remote configuration patch during startup.",
+      "title": "Nacos integration",
+      "summary": "Use @devcodex/nacos to load bootstrap config, subscribe to runtime config, or register and discover services in VextJS. These examples use plugin v0.3.0, verified with vextjs@2.2.1. Existing v0.2.12 projects can retain explicit Providers, explicit instance ...",
       "audience": [
         "developers"
       ],
@@ -1019,37 +1019,12 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/examples/nacos-integration.md",
-      "contentHash": "26415379b831ae0eed73413201bbe7309320624b59f87355de74b69c00f85dac",
+      "contentHash": "1e01556928e24f4c84c8dde7e5a1ca198248524325307295547181aa07fc3093",
       "relatedDocuments": [
-        {
-          "docId": "examples.opentelemetry",
-          "locale": "en",
-          "canonicalUrl": "https://vextjs.github.io/examples/opentelemetry"
-        },
-        {
-          "docId": "guide.configuration",
-          "locale": "en",
-          "canonicalUrl": "https://vextjs.github.io/guide/configuration"
-        },
         {
           "docId": "guide.deployment",
           "locale": "en",
           "canonicalUrl": "https://vextjs.github.io/guide/deployment"
-        },
-        {
-          "docId": "guide.fetch",
-          "locale": "en",
-          "canonicalUrl": "https://vextjs.github.io/guide/fetch"
-        },
-        {
-          "docId": "guide.plugins",
-          "locale": "en",
-          "canonicalUrl": "https://vextjs.github.io/guide/plugins"
-        },
-        {
-          "docId": "guide.quick-start",
-          "locale": "en",
-          "canonicalUrl": "https://vextjs.github.io/guide/quick-start"
         }
       ]
     },
@@ -1080,11 +1055,6 @@
           "docId": "api.config",
           "locale": "en",
           "canonicalUrl": "https://vextjs.github.io/api/config"
-        },
-        {
-          "docId": "examples.nacos-integration",
-          "locale": "en",
-          "canonicalUrl": "https://vextjs.github.io/examples/nacos-integration"
         },
         {
           "docId": "guide.deployment",
@@ -3659,7 +3629,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/guide/cli.md",
-      "contentHash": "f33a7a8f9a296802660646827f7c2ba72ac8f8857ab56036c40aaf36c78568e0",
+      "contentHash": "a7a61ff295e6d57ca32ed217d6e2f01754e75c81449b2c09caac649887dc6d09",
       "relatedDocuments": [
         {
           "docId": "frontend.dev-workflow",
@@ -3759,7 +3729,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/guide/cluster.md",
-      "contentHash": "666a56b4b45bb61915175fb152eb4c01f110661f78bb8eb4a02ac3881898a633",
+      "contentHash": "680e1ca3dd8ca98560a74a221a13696151bc2b59a730c774bac2ff9bdeb11284",
       "relatedDocuments": [
         {
           "docId": "api.config",
@@ -3844,7 +3814,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/guide/configuration.md",
-      "contentHash": "be2d46321f923931657c1f647e9b045372aa064c3e3d626d3a279bc8d8b891b6",
+      "contentHash": "dffbaa50eabb9350a2bf988ca5ebb1650350cdb6a051768e7832ebe0c05e54f2",
       "relatedDocuments": [
         {
           "docId": "api.access-log",
@@ -3875,11 +3845,6 @@
           "docId": "benchmark",
           "locale": "en",
           "canonicalUrl": "https://vextjs.github.io/benchmark"
-        },
-        {
-          "docId": "examples.nacos-integration",
-          "locale": "en",
-          "canonicalUrl": "https://vextjs.github.io/examples/nacos-integration"
         },
         {
           "docId": "frontend.configuration",
@@ -4422,11 +4387,6 @@
           "canonicalUrl": "https://vextjs.github.io/api/fetch"
         },
         {
-          "docId": "examples.nacos-integration",
-          "locale": "en",
-          "canonicalUrl": "https://vextjs.github.io/examples/nacos-integration"
-        },
-        {
           "docId": "guide.configuration",
           "locale": "en",
           "canonicalUrl": "https://vextjs.github.io/guide/configuration"
@@ -4559,7 +4519,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/guide/hooks.md",
-      "contentHash": "7cc862c346b862cef146913bfe7b19e30375525a9f7f921893932cac80157cd4",
+      "contentHash": "93189a121d5881715db1cd705e773970bd5680285774faf249da50915387e29a",
       "relatedDocuments": [
         {
           "docId": "api.app",
@@ -5292,11 +5252,6 @@
           "canonicalUrl": "https://vextjs.github.io/api/testing-api"
         },
         {
-          "docId": "examples.nacos-integration",
-          "locale": "en",
-          "canonicalUrl": "https://vextjs.github.io/examples/nacos-integration"
-        },
-        {
           "docId": "examples.opentelemetry",
           "locale": "en",
           "canonicalUrl": "https://vextjs.github.io/examples/opentelemetry"
@@ -5610,11 +5565,6 @@
           "docId": "examples.hello-world",
           "locale": "en",
           "canonicalUrl": "https://vextjs.github.io/examples/hello-world"
-        },
-        {
-          "docId": "examples.nacos-integration",
-          "locale": "en",
-          "canonicalUrl": "https://vextjs.github.io/examples/nacos-integration"
         },
         {
           "docId": "examples.opentelemetry",
@@ -7400,7 +7350,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/api/config.md",
-      "contentHash": "e6c8fa83c84b3d497dc8121e6df8b995cdf404b66978d847c4e0fe09b455b8ba",
+      "contentHash": "7edf1377f08cce661b765e539d5e1a6f290c9289642baf942ede927fe67d8fc8",
       "relatedDocuments": [
         {
           "docId": "api.access-log",
@@ -8171,7 +8121,7 @@
       "route": "/zh/examples/nacos-integration",
       "canonicalUrl": "https://vextjs.github.io/zh/examples/nacos-integration",
       "title": "Nacos 接入示例",
-      "summary": "本示例演示如何在 VextJS 中集成 Nacos，实现服务注册与发现、运行期动态配置，以及启动期远程配置补丁。",
+      "summary": "@devcodex/nacos 支持在 VextJS 中按需使用启动配置、运行期动态配置、服务注册与发现。本页使用插件 v0.3.0，验收基线为 vextjs@2.2.1。已有 v0.2.12 项目可以继续使用显式 Provider、显式实例端口和默认 setup 注册。",
       "audience": [
         "developers"
       ],
@@ -8180,37 +8130,12 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/examples/nacos-integration.md",
-      "contentHash": "b718301716dbe7fa4d8f3371016960ce5a19b41558696aa69404e0c0a4053f1e",
+      "contentHash": "02266cb8a7414bb798e322c92903d9ee463384a4277b6606f420edb4fe799a27",
       "relatedDocuments": [
-        {
-          "docId": "examples.opentelemetry",
-          "locale": "zh",
-          "canonicalUrl": "https://vextjs.github.io/zh/examples/opentelemetry"
-        },
-        {
-          "docId": "guide.configuration",
-          "locale": "zh",
-          "canonicalUrl": "https://vextjs.github.io/zh/guide/configuration"
-        },
         {
           "docId": "guide.deployment",
           "locale": "zh",
           "canonicalUrl": "https://vextjs.github.io/zh/guide/deployment"
-        },
-        {
-          "docId": "guide.fetch",
-          "locale": "zh",
-          "canonicalUrl": "https://vextjs.github.io/zh/guide/fetch"
-        },
-        {
-          "docId": "guide.plugins",
-          "locale": "zh",
-          "canonicalUrl": "https://vextjs.github.io/zh/guide/plugins"
-        },
-        {
-          "docId": "guide.quick-start",
-          "locale": "zh",
-          "canonicalUrl": "https://vextjs.github.io/zh/guide/quick-start"
         }
       ]
     },
@@ -8241,11 +8166,6 @@
           "docId": "api.config",
           "locale": "zh",
           "canonicalUrl": "https://vextjs.github.io/zh/api/config"
-        },
-        {
-          "docId": "examples.nacos-integration",
-          "locale": "zh",
-          "canonicalUrl": "https://vextjs.github.io/zh/examples/nacos-integration"
         },
         {
           "docId": "guide.deployment",
@@ -10830,7 +10750,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/guide/cli.md",
-      "contentHash": "27b4534c8dc55ef6d897274b8398c14cc73780eb4818aee909b58b2ddfa36505",
+      "contentHash": "96726721751e87900b85fde536a8d79fdcf9515bdf72d903aeb9cd3fc2820276",
       "relatedDocuments": [
         {
           "docId": "frontend.dev-workflow",
@@ -10930,7 +10850,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/guide/cluster.md",
-      "contentHash": "cb968c3543bad0bd332dde1aaf9de476c896d7e6f42c8169fb2efdfac63fbc67",
+      "contentHash": "cecf23b8aafd6daae7ef477af316b98239d07979e546392219bb021ee68307dd",
       "relatedDocuments": [
         {
           "docId": "api.config",
@@ -11015,7 +10935,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/guide/configuration.md",
-      "contentHash": "5f44cb2ca4921b09db6de2852920c775f3b140b1754a72ae69e8b4b904ec3073",
+      "contentHash": "a9452425422d1a0049737652a7a9e7054cbaeebbe67b91a9d41d170aa6a9330b",
       "relatedDocuments": [
         {
           "docId": "api.access-log",
@@ -11046,11 +10966,6 @@
           "docId": "benchmark",
           "locale": "zh",
           "canonicalUrl": "https://vextjs.github.io/zh/benchmark"
-        },
-        {
-          "docId": "examples.nacos-integration",
-          "locale": "zh",
-          "canonicalUrl": "https://vextjs.github.io/zh/examples/nacos-integration"
         },
         {
           "docId": "frontend.configuration",
@@ -11603,11 +11518,6 @@
           "canonicalUrl": "https://vextjs.github.io/zh/api/fetch"
         },
         {
-          "docId": "examples.nacos-integration",
-          "locale": "zh",
-          "canonicalUrl": "https://vextjs.github.io/zh/examples/nacos-integration"
-        },
-        {
           "docId": "guide.configuration",
           "locale": "zh",
           "canonicalUrl": "https://vextjs.github.io/zh/guide/configuration"
@@ -11740,7 +11650,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/guide/hooks.md",
-      "contentHash": "ee3181af9a2d0fe91c48deeb92148481fede26f04bda03a3dad43b8e0ad550ea",
+      "contentHash": "ef163ac04aac2ecc91744c434e6fc4a976abed187578cb3357d69098dded19c4",
       "relatedDocuments": [
         {
           "docId": "api.app",
@@ -12478,11 +12388,6 @@
           "canonicalUrl": "https://vextjs.github.io/zh/api/testing-api"
         },
         {
-          "docId": "examples.nacos-integration",
-          "locale": "zh",
-          "canonicalUrl": "https://vextjs.github.io/zh/examples/nacos-integration"
-        },
-        {
           "docId": "examples.opentelemetry",
           "locale": "zh",
           "canonicalUrl": "https://vextjs.github.io/zh/examples/opentelemetry"
@@ -12796,11 +12701,6 @@
           "docId": "examples.hello-world",
           "locale": "zh",
           "canonicalUrl": "https://vextjs.github.io/zh/examples/hello-world"
-        },
-        {
-          "docId": "examples.nacos-integration",
-          "locale": "zh",
-          "canonicalUrl": "https://vextjs.github.io/zh/examples/nacos-integration"
         },
         {
           "docId": "examples.opentelemetry",

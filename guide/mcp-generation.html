@@ -5,12 +5,12 @@
 <title>MCP generation and dependency knowledge - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-db830b42dff8.7cd62366dd.js" as="script">
+<link rel="preload" href="/static/js/async/route-db830b42dff8.73cd26b58c.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -62,81 +62,6 @@
 <p>When generation returns <code>status: &quot;ok&quot;</code> and <code>data.verdict: &quot;ready&quot;</code>, pass <code>data.changeSet</code> as <code>changeSet</code> to <code>vext_validate_changes</code> with the same <code>expectedIdentity</code> and <code>policyPatch</code>. A successful static check returns <code>data.verdict: &quot;valid&quot;</code> with <code>data.runtimeVerified: false</code>. Check actual paths, exports, and SHA values before the host applies the candidate. The host tests the returned export with <code>2 + 3 = 5</code> and rejection of a negative value. When a create-only target already exists, the candidate is rejected and the host handles edits to existing code incrementally.</p>
 <h2 class="rp-toc-include" id="default-roles-and-project-overrides"><a href="#default-roles-and-project-overrides" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Default roles and project overrides</h2>
 <p>Directories are selected by responsibility and created only when needed. <code>server</code> denotes a server-only boundary; <code>services</code> identifies service contracts within it. The default is <code>src/types/server/services/</code>, not a collection of unrelated types directly under <code>server/</code>.</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Role</th><th>Default location</th><th>Consumption</th></tr></thead><tbody><tr><td>routes / services</td><td><code>src/routes/</code> / <code>src/services/</code></td><td>Runtime loaders and actual service keys</td></tr><tr><td>models</td><td><code>src/models/</code></td><td>Model loader; subdirectories select database/pool</td></tr><tr><td>service-types</td><td><code>src/types/server/services/</code></td><td>Service input/output, TS import type or JS JSDoc imports</td></tr><tr><td>server-model-types</td><td><code>src/types/server/models/</code></td><td>Domain documents; native query generics</td></tr><tr><td>shared-types / frontend-types</td><td><code>src/types/shared/</code> / <code>src/types/frontend/</code></td><td>Imports within the declared consumer boundary</td></tr><tr><td>schemas / validators</td><td><code>src/schemas/</code> / <code>src/validators/</code></td><td>Explicit imports and validation activation</td></tr><tr><td>server-utils / shared-utils</td><td><code>src/utils/server/</code> / <code>src/utils/shared/</code></td><td>Reusable stateless operations, no automatic app injection</td></tr><tr><td>mock-data / mock-scenarios / mock-adapters</td><td><code>mocks/data/</code> / <code>mocks/scenarios/</code> / <code>mocks/adapters/</code></td><td>Separate data, scenarios, and explicit development/test adapters</td></tr><tr><td>fixtures / seeds</td><td><code>test/fixtures/</code> / <code>scripts/seeds/</code></td><td>Test inputs and explicit seed scripts, never implicit GET writes</td></tr><tr><td>frontend pages / components / layouts</td><td><code>src/frontend/pages/</code> / <code>components/</code> / <code>layouts/</code></td><td>Automatic page/layout entries versus imported components</td></tr><tr><td>locales / frontend-locales</td><td><code>src/locales/</code> / <code>src/frontend/locales/</code></td><td><code>&lt;module&gt;/&lt;submodule&gt;/&lt;locale&gt;.json</code></td></tr><tr><td>public</td><td><code>public/</code></td><td>Public static assets, not private source or data</td></tr><tr><td>generated-types / storage</td><td><code>src/types/generated/</code> / <code>storage/</code></td><td>Generated or runtime data, not normal business candidates</td></tr></tbody></table></div>
 <p>The effective roles returned by inspection are authoritative. Unambiguous existing layouts such as <code>src/mocks</code> and <code>tests</code> may be adopted. Explicit configuration and child-role overrides take precedence; parent overrides propagate to children without their own override.</p>
 <p>A project may place service contracts in <code>src/types/service/</code> by setting the following policyPatch content (or workspace policyDefaults):</p>
@@ -155,140 +80,12 @@
 <p>Backend locale files describe error keys with code, message, and HTTP status semantics. Frontend locale files describe user-facing copy, actions, and states. Mock data, scenarios, and adapters stay in mock-data/mock-scenarios/mock-adapters rather than service seed data.</p>
 <h2 class="rp-toc-include" id="recipe-inputs-and-integration"><a href="#recipe-inputs-and-integration" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Recipe inputs and integration</h2>
 <p>All 17 Recipes have independent options schemas in <code>vext://catalog/recipes</code>. Unknown fields and conflicting options are rejected.</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Recipe</th><th>Main inputs</th><th>Output and integration</th></tr></thead><tbody><tr><td>RCP-01 api-route</td><td>method/path, RouteOptions, validate/responses, handler or service</td><td>Route; custom results require responses</td></tr><tr><td>RCP-02 api-module</td><td>serviceMethod, input/output, body, RouteOptions, validate/responses</td><td>Route calls generated service; default input comes from <code>req.valid(&quot;body&quot;)</code></td></tr><tr><td>RCP-03 page-route</td><td>page/path, props, RouteOptions</td><td>Render route and matching page; serialize only authorized data</td></tr><tr><td>RCP-04 page-and-api</td><td>page/path, props, apiPath, routeOptions/apiRouteOptions</td><td>Real API request with loading/error/cancellation</td></tr><tr><td>RCP-05 service</td><td>body, input/output or parameters/imports</td><td>Use case and necessary contracts; declared input requires a body</td></tr><tr><td>RCP-06 model</td><td>collection/key, schema/document, indexes/connection</td><td>Native model definition; application-owned database setup</td></tr><tr><td>RCP-07 middleware</td><td>body, factory/options</td><td>Handler or factory; explicitly register it</td></tr><tr><td>RCP-08 plugin</td><td>setup/onReady/onClose, dependencies</td><td>Lifecycle; close only owned resources</td></tr><tr><td>RCP-09 locale</td><td>target, module/submodule, locale/messages</td><td>Module messages; verify loader use and missing locale keys</td></tr><tr><td>RCP-10 test</td><td>target/exportName, kind, cases</td><td>Unit/integration tests calling the real export, with at least two distinct expected outcomes or boundaries</td></tr><tr><td>RCP-11 type-contract</td><td>target, fields</td><td>Consumer-owned fields, reuse complex existing contracts</td></tr><tr><td>RCP-12 utility</td><td>description/body, parameters/returnType, target</td><td>Actual pure operation, no invented identity wrapper</td></tr><tr><td>RCP-13 frontend-component</td><td>title</td><td>Presentation scaffold; integrate real interaction, styles, and i18n</td></tr><tr><td>RCP-14 frontend-layout</td><td>page, reusable</td><td>Render children and connect reusable layouts to page entries</td></tr><tr><td>RCP-15 reusable-schema</td><td>fields, usage/consumer</td><td>Valid DSL/schema fields; attach to the real validation boundary</td></tr><tr><td>RCP-16 mock-scenario</td><td>data, scenarios, target</td><td>Separate data/scenarios and select an existing adapter</td></tr><tr><td>RCP-17 job-handler</td><td>cron, interval, timezone, enabled, handler</td><td>Schedules after readiness; replicas explicitly share Redis; no queue, retries or catch-up</td></tr></tbody></table></div>
 <p>api-module always calls its newly generated service; use api-route for an existing service or custom handler. Free-form parameters require serviceArgs. Explicit input requires validate.body unless serviceArgs selects another validated boundary. Standalone serviceArgs/serviceMethod require a target service.</p>
 <p>These generators have explicit boundaries: RCP-10 does not invent browser E2E flows, RCP-13 does not invent business interactions, and RCP-16 does not install or guess third-party adapters. Missing inputs produce <code>incomplete</code>; unsupported combinations produce <code>unsupported</code>. Host integration and behavior validation remain required.</p>
 <p><code>vext_project_check</code> and <code>vext_validate_changes</code> accept <code>configTarget: &quot;development&quot; | &quot;production&quot; | &quot;all&quot;</code>. Specify it when Redis, rateLimit, session, Job, cache, or production startup may differ; <code>all</code> checks development and production static config. <code>vext_capability_check</code> returns catalog status, framework support, MCP coverage, and current project state separately. Do not promote <code>partial</code>, <code>planned</code>, <code>unknown</code>, or <code>unverified</code> surfaces to supported.</p>
 <h2 class="rp-toc-include" id="versioned-dependency-evidence"><a href="#versioned-dependency-evidence" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Versioned dependency evidence</h2>
 <p>Knowledge is compiled into the framework package; project startup does not fetch the latest online documentation.</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Field or state</th><th>Meaning</th></tr></thead><tbody><tr><td>dependency.declaredRange</td><td>Declaration in the loaded framework manifest</td></tr><tr><td>reviewedVersions / reviewedOn</td><td>Exact reviewed versions and review date</td></tr><tr><td>applicability.owners</td><td>Separate service/framework declarations and resolved versions</td></tr><tr><td>reviewed-version</td><td>Documentation/type applicability, still requiring runtime checks</td></tr><tr><td>version-mismatch / unverified</td><td>Different or unresolved installation; review the exact official API first</td></tr><tr><td>evidence / examples / verification</td><td>Official references, package evidence, directly typechecked examples, and test index</td></tr></tbody></table></div>
 <p>Coverage includes schema-dsl, monSQLize, response-cache-kit, cache-hub, flex-rate-limit, esbuild, croner, ioredis, React/ReactDOM, MCP SDK, and Oxc. Official main-branch documentation is not evidence for a different installed version. Advanced upstream features are not automatically verified Vext features.</p>
 <p>Use native <code>app.db.model&lt;Document&gt;(key)</code> and <code>findPage({ query, ... })</code>. findPage returns items/pageInfo; findAndCount returns data/total. See <a href="/guide/database.html" class="rp-link">Database</a>. Response cache, database cache, rate limiting, Jobs, and session each own configuration and lifecycle; one Redis target does not enable or verify all consumers.</p>

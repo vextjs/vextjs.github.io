@@ -17,7 +17,7 @@
 - [Performance benchmarks](https://vextjs.github.io/benchmark): These benchmarks help you choose a Vext HTTP adapter. They keep the Vext application fixed and compare the five supported adapters under the same light Normal workload. They are an input to adapter selection—not a substitute for load-testing your applicatio...
 - [CRUD API](https://vextjs.github.io/examples/crud-api): The release contract for this page is the checked-in
 - [Hello World](https://vextjs.github.io/examples/hello-world): Run the repository's minimal example first to verify the service, HTTP, and
-- [Nacos access example](https://vextjs.github.io/examples/nacos-integration): This example demonstrates how to integrate Nacos in VextJS to implement service registration and discovery, dynamic configuration during runtime, and remote configuration patch during startup.
+- [Nacos integration](https://vextjs.github.io/examples/nacos-integration): Use @devcodex/nacos to load bootstrap config, subscribe to runtime config, or register and discover services in VextJS. These examples use plugin v0.3.0, verified with vextjs@2.2.1. Existing v0.2.12 projects can retain explicit Providers, explicit instance ...
 - [OpenTelemetry Observability](https://vextjs.github.io/examples/opentelemetry): This page covers VextJS OpenTelemetry integration: confirm the plugin works,
 - [permission-core Auth integration](https://vextjs.github.io/examples/permission-core-auth): This page explains how to bridge
 - [API Client and Contracts](https://vextjs.github.io/frontend/api-client-and-contracts): Vext pages do not need a generated API client for first-screen data. Use route handlers and res.render() for that.

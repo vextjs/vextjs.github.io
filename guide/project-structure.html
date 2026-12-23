@@ -5,12 +5,12 @@
 <title>Project structure - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-022f82888ab4.58e6b27ce9.js" as="script">
+<link rel="preload" href="/static/js/async/route-022f82888ab4.7758666706.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -132,51 +132,6 @@
 <h3 class="rp-toc-include" id="srcconfig--configuration-directory"><a href="#srcconfig--configuration-directory" class="rp-header-anchor rp-link" aria-hidden="true">#</a><code>src/config/</code> — Configuration directory</h3>
 <p>When the framework starts, <code>config-loader</code> loads configuration files and merges them deeply in the following order:</p>
 <div class="rp-codeblock language-txt"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="txt"><code><span class="line"><span>Framework built-in defaults → default.ts → {profile}.ts → local.ts (development/test runtime modes only) → bootstrap provider patch → CLI override</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>File</th><th>Purpose</th><th>Is it necessary</th></tr></thead><tbody><tr><td><code>default.ts</code></td><td>Basic configuration for all profiles</td><td>✅ Required</td></tr><tr><td><code>bootstrap.ts</code></td><td>Tracked startup-provider entry; the scaffold starts with <code>providers: []</code></td><td>Optional</td></tr><tr><td><code>development.ts</code></td><td>Default development profile coverage</td><td>Optional</td></tr><tr><td><code>production.ts</code></td><td>Default production profile coverage</td><td>Optional</td></tr><tr><td><code>test.ts</code></td><td>Default test profile coverage</td><td>Optional</td></tr><tr><td><code>sg-sit.ts</code></td><td>Custom profile coverage</td><td>Optional</td></tr><tr><td><code>local.ts</code></td><td>Empty local override generated at create time and excluded by the scaffold <code>.gitignore</code></td><td>Optional</td></tr></tbody></table></div>
 <p>Config profiles can be selected with <code>vext start --config &lt;name&gt;</code> or <code>VEXT_CONFIG=&lt;name&gt;</code>. For example, <code>vext start --config sg-sit</code> loads <code>sg-sit.ts</code>.</p>
 <div class="rp-callout rp-callout--info"><div class="rp-callout__title">Scaffolding Convention</div><div class="rp-callout__content"><p>
@@ -220,47 +175,6 @@ Configuration uses deep merge, you only need to declare the fields that need to 
 </ul>
 <h3 class="rp-toc-include" id="srcfrontend--frontend-directory"><a href="#srcfrontend--frontend-directory" class="rp-header-anchor rp-link" aria-hidden="true">#</a><code>src/frontend/</code> — Frontend directory</h3>
 <p>The default full-stack scaffold creates <code>src/frontend/</code> for React page source. URL entry still lives in <code>src/routes/**</code>, and a route handler renders a page with <code>res.render(page, props, options)</code>. Vext generates the browser entry and registries under <code>.vext/generated/frontend/</code>.</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Path</th><th>Purpose</th></tr></thead><tbody><tr><td><code>pages/index.tsx</code> / <code>pages/index.jsx</code></td><td>Default page, with page id <code>index</code></td></tr><tr><td><code>pages/layout.tsx</code> / <code>pages/layout.jsx</code></td><td>Directory layout, nestable and reusable</td></tr><tr><td><code>pages/error/default.tsx</code> / <code>pages/error/default.jsx</code></td><td>Default error page</td></tr><tr><td><code>pages/_document.html</code></td><td>HTML document using <code>{vext.root}</code>, <code>{vext.data}</code>, <code>{vext.entry}</code>, and <code>{vext.styles}</code></td></tr><tr><td><code>components/</code></td><td>Shared components, importable through <code>@components/...</code></td></tr><tr><td><code>styles/index.css</code></td><td>Global style entry</td></tr><tr><td><code>assets/</code></td><td>Images, fonts, and other assets imported from TSX/CSS</td></tr><tr><td><code>locales/</code></td><td>Frontend page copy used with <code>useVextI18n()</code></td></tr></tbody></table></div>
 <p>When <code>config.frontend.enabled</code> is true:</p>
 <ul>
@@ -307,41 +221,6 @@ under <code>src/config/</code>, not under any type directory.</p>
 <h3 class="rp-toc-include" id="srcroutes--routing-directory"><a href="#srcroutes--routing-directory" class="rp-header-anchor rp-link" aria-hidden="true">#</a><code>src/routes/</code> — Routing directory</h3>
 <p>Route files are automatically scanned by <code>router-loader</code>, and file paths are directly mapped to URL prefixes. Each file uses <code>defineRoutes()</code> to export route definitions.</p>
 <h4 class="rp-toc-include" id="path-mapping-rules"><a href="#path-mapping-rules" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Path mapping rules</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>File path</th><th>URL prefix</th><th>Description</th></tr></thead><tbody><tr><td><code>routes/index.ts</code></td><td><code>/</code></td><td>Root route</td></tr><tr><td><code>routes/users.ts</code></td><td><code>/users</code></td><td>First-level routing</td></tr><tr><td><code>routes/users/index.ts</code></td><td><code>/users</code></td><td>Equivalent to <code>users.ts</code></td></tr><tr><td><code>routes/users/[id].ts</code></td><td><code>/users/:id</code></td><td>Dynamic parameters</td></tr><tr><td><code>routes/admin/settings.ts</code></td><td><code>/admin/settings</code></td><td>Nested routes</td></tr></tbody></table></div>
 <h4 class="rp-toc-include" id="dynamic-parameters"><a href="#dynamic-parameters" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Dynamic parameters</h4>
 <p>Use <code>[paramName]</code> syntax to represent dynamic routing parameters, which are automatically converted to <code>:paramName</code> when loading:</p>
@@ -382,68 +261,9 @@ under <code>src/config/</code>, not under any type directory.</p>
 <h3 class="rp-toc-include" id="srcservices--services-directory"><a href="#srcservices--services-directory" class="rp-header-anchor rp-link" aria-hidden="true">#</a><code>src/services/</code> — Services directory</h3>
 <p><code>service-loader</code> scans service files. Each default export must be a class or constructor function that can be called with <code>new</code> and accepts <code>app</code>; instances are mounted on <code>app.services</code>. Prefer the class form below. An ordinary arrow factory does not satisfy this construction contract.</p>
 <h4 class="rp-toc-include" id="name-mapping-rules"><a href="#name-mapping-rules" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Name mapping rules</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>File path</th><th>Access method</th><th>Description</th></tr></thead><tbody><tr><td><code>services/user.ts</code></td><td><code>app.services.user</code></td><td>Flat naming</td></tr><tr><td><code>services/order.ts</code></td><td><code>app.services.order</code></td><td>Flat naming</td></tr><tr><td><code>services/payment/stripe.ts</code></td><td><code>app.services.payment.stripe</code></td><td>Nested naming</td></tr><tr><td><code>services/user-profile.ts</code></td><td><code>app.services.userProfile</code></td><td>kebab → camelCase</td></tr></tbody></table></div>
 <p>File names are automatically converted from <code>kebab-case</code> to <code>camelCase</code>. Subdirectories are mapped as nested objects.</p>
 <h4 class="rp-toc-include" id="service-support-code-ownership"><a href="#service-support-code-ownership" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Service support-code ownership</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Content</th><th>Recommended location</th></tr></thead><tbody><tr><td>Type/interface private to one service</td><td>In the service file or an owner-near type-only file</td></tr><tr><td>Type-only contract shared by backend services</td><td><code>src/types/server/services/&lt;domain&gt;.ts</code></td></tr><tr><td>DTO shared by server and browser code</td><td><code>src/types/shared/&lt;domain&gt;.ts</code></td></tr><tr><td>Runtime enum/constant private to one domain</td><td>Next to that domain owner</td></tr><tr><td>Runtime enum/constant shared by multiple services or modules</td><td><code>src/constants/services/&lt;domain&gt;.ts</code></td></tr></tbody></table></div>
 <p>Do not place support files under <code>src/services/_types</code> or
 <code>src/services/_enums</code>. Runtime loading, typegen, Code Docs, and reload tooling
@@ -658,51 +478,6 @@ browser-safe; do not expose Node-only utilities through a frontend entry.</p>
 <p>Schemas describe structure, format and input/output contracts. Validators implement business decisions such as stock or payment eligibility. Both use ordinary imports; there is no injected app.schemas or app.validators. Keep database, network and other side effects in an explicit service/plugin. Shared browser/server modules must satisfy browser dependency boundaries; a shared directory does not make Node APIs or server credentials browser-safe.</p>
 <p>Keep route registration in a synchronous defineRoutes factory and delegate from the handler to feature functions. Frontend page files are renderer entries; backend routes and res.render() still bind their URLs. Moving schemas to contracts/validation changes imports, without creating a new Loader configuration option.</p>
 <h3 class="rp-toc-include" id="actual-source-extensions-by-role"><a href="#actual-source-extensions-by-role" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Actual source extensions by role</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Role</th><th>Supported source</th><th>Discovery/call boundary</th></tr></thead><tbody><tr><td>routes</td><td>.ts, .js, .mjs</td><td>Recursive; .cjs is rejected; .mts/.cts are not route entries</td></tr><tr><td>services</td><td>.ts, .mts, .cts, .js, .mjs, .cjs</td><td>Recursive injection; index is an ordinary key segment; declarations/tests/private files excluded</td></tr><tr><td>config, middleware, plugin, model</td><td>.ts, .js, .mjs, .cjs</td><td>Config selected by name; middleware resolved by mounted name; plugins/models follow their own scanners</td></tr><tr><td>preload</td><td>.ts, .mts, .js, .mjs</td><td>Ordered top-level src/preload entries; two populated preload source locations cannot coexist</td></tr><tr><td>backend locales</td><td>.ts, .mts, .cts, .js, .mjs, .cjs, .json</td><td>Module/nested paths; duplicate final keys report both sources</td></tr><tr><td>frontend pages</td><td>Defaults: .tsx, .jsx, .ts, .js</td><td>pages.extensions is configurable; an extension still needs a supported compiler loader</td></tr><tr><td>types, schemas, validators, utils, modules</td><td>Consumer toolchain</td><td>Explicit imports; .d.ts/.d.mts/.d.cts are declarations only</td></tr></tbody></table></div>
 <p>A generic module loader supporting an extension does not make every role discover it. NodeNext service declarations reference .mts/.cts as .mjs/.cjs. The framework owns the different backend deployment output mapping.</p>
 <h3 class="rp-toc-include" id="monorepos-and-multiple-services"><a href="#monorepos-and-multiple-services" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Monorepos and multiple services</h3>

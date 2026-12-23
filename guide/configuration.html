@@ -5,12 +5,12 @@
 <title>Configuration - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-d13b059a911d.1adf2346e2.js" as="script">
+<link rel="preload" href="/static/js/async/route-d13b059a911d.289bf247df.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -117,46 +117,6 @@ overrides and built-in framework settings.</p>
 <p>Runtime merging lets later layers declare only the fields they override. TypeScript intentionally distinguishes the project base from those later patches: <code>default.ts</code> uses <code>VextUserConfig</code>, while environment profile and local config files use <code>VextConfigOverride</code>; <code>createTestApp()</code> applies the same override contract. Bootstrap providers keep their JSON-like <code>Record&lt;string, unknown&gt;</code> patch contract and runtime validation.</p>
 <p>When loading TypeScript config sources directly, the framework compiles them without requiring an additional TS loader. Modules execute in the current application process, support top-level <code>await</code>, and their exported provider functions retain access to that process&#x27;s state. Evaluation of the same TS config module is reused within one process. <code>import.meta.url</code> / <code>filename</code> / <code>dirname</code> identify the module&#x27;s source location. The framework manages temporary execution files and cleans them after successful or failed loading; externally modified files are preserved and reported as conflicts. Compiled production mode continues to load config artifacts from the selected build output.</p>
 <h3 class="rp-toc-include" id="configuration-file"><a href="#configuration-file" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Configuration file</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>File</th><th>Purpose</th><th>Is it necessary</th></tr></thead><tbody><tr><td><code>src/config/default.ts</code></td><td>Basic configuration for all environments</td><td>✅ Required</td></tr><tr><td><code>src/config/development.ts</code></td><td>Development profile override (<code>vext dev</code> default)</td><td>Optional</td></tr><tr><td><code>src/config/production.ts</code></td><td>Production profile override; build default, start fallback without build metadata</td><td>Optional</td></tr><tr><td><code>src/config/test.ts</code></td><td>Test profile override</td><td>Optional</td></tr><tr><td><code>src/config/local.ts</code></td><td>Local development coverage (should be added to <code>.gitignore</code>)</td><td>Optional</td></tr><tr><td><code>src/config/bootstrap.ts</code></td><td>Startup provider registration entrance</td><td>Optional</td></tr></tbody></table></div>
 <p>Explicit profile selection follows <code>--config &lt;name&gt;</code> → <code>VEXT_CONFIG=&lt;name&gt;</code> → the legacy nonstandard <code>NODE_ENV</code> value (with a warning). Without an explicit selection, <code>vext build</code> defaults to <code>production</code> and <code>vext dev</code> to <code>development</code>. <code>vext start</code> and <code>vext deploy assets</code> first inherit the profile recorded in the selected successful build output, falling back to <code>production</code> only when no profile is recorded.</p>
 <p>For example, after <code>npm run build -- --config sg-sit</code> in a clean terminal, <code>npm start</code> inherits <code>sg-sit</code> while still running in production mode. To use another profile, select it explicitly and confirm its configuration file is included in the output. See <a href="/guide/cli.html" class="rp-link">CLI</a> for commands and build identity checks.</p>
@@ -228,43 +188,6 @@ Do not pass a file path.</p>
 <span class="line"><span style="color:var(--shiki-foreground)">  ]</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">});</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p>Provider context fields:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Field</th><th>Description</th></tr></thead><tbody><tr><td><code>mode</code></td><td>Current runtime mode: development, production, or test.</td></tr><tr><td><code>configProfile</code></td><td>Selected config profile; it can differ from <code>mode</code>.</td></tr><tr><td><code>env</code></td><td>Deprecated compatibility alias; use <code>mode</code> or <code>configProfile</code> to express intent.</td></tr><tr><td><code>baseConfig</code></td><td>Read-only merged default/profile/local config available when computing a patch.</td></tr><tr><td><code>signal</code></td><td><code>AbortSignal</code> aborted on timeout or cancellation.</td></tr><tr><td><code>rootDir</code> / <code>configDir</code></td><td>Current project and config directory paths.</td></tr><tr><td><code>command</code> / <code>isBuilt</code></td><td>Current command and whether compiled output is in use.</td></tr></tbody></table></div>
 <p><code>dev</code> and <code>build</code> evaluate configuration once from <code>src/config</code> before backend compilation so custom frontend paths are known in advance. Their provider context uses the source configuration directory and <code>isBuilt=false</code>. Backend compilation, frontend builds, and development watching reuse that configuration instead of calling providers again for paths. A compiled <code>start</code> still uses the output configuration directory and <code>isBuilt=true</code>; <code>isBuilt</code> does not mean that the current command is <code>build</code>.</p>
 <p>Constraints:</p>
@@ -273,7 +196,7 @@ Do not pass a file path.</p>
 <li>patch only supports JSON-like structure; <strong>does not support</strong> functions, class instances, and adapter factory</li>
 <li>Default priority: <code>local &lt; provider &lt; CLI</code></li>
 <li>When <code>required</code> is not declared: <code>production</code> defaults to fail-fast, <code>development/test</code> defaults to continue after warning</li>
-<li>In Cluster mode, the Master will pass the current round of provider patches to the Worker for reuse to avoid configuration drift in the same startup cycle.</li>
+<li>Each production start evaluates providers once in the application process or Cluster Master. The Master passes the patch to initial and replacement Workers, including an empty patch. Workers load their local configuration and reuse that patch. A new Master evaluates the providers again.</li>
 </ul>
 <p>Timeout aborts the signal but cannot forcibly terminate arbitrary user async
 work. Pass that signal to network operations inside providers. Replace the
@@ -475,185 +398,6 @@ The <code>admin/app/shell</code> page must actually exist. To enable only defaul
 <span class="line"><span style="color:var(--shiki-foreground)">    }</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">  }</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">};</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Configuration item</th><th>Type</th><th>Default value</th><th>Description</th></tr></thead><tbody><tr><td><code>frontend.enabled</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Enable built-in frontend integration</td></tr><tr><td><code>frontend.framework</code></td><td><code>string</code></td><td><code>&#x27;react&#x27;</code></td><td>Frontend framework label</td></tr><tr><td><code>frontend.root</code></td><td><code>string</code></td><td><code>&#x27;src/frontend&#x27;</code></td><td>Frontend source directory</td></tr><tr><td><code>frontend.entry</code></td><td><code>string</code></td><td><code>&#x27;.vext/generated/frontend/browser-entry.tsx&#x27;</code></td><td>Generated browser entry; usually not written by hand</td></tr><tr><td><code>frontend.indexHtml</code></td><td><code>string</code></td><td><code>&#x27;src/frontend/pages/_document.html&#x27;</code></td><td>HTML document template</td></tr><tr><td><code>frontend.outDir</code></td><td><code>string</code></td><td><code>.vext/client</code> in dev, <code>dist/client</code> in production</td><td>Frontend output directory</td></tr><tr><td><code>frontend.styles.jscss</code></td><td><code>boolean | object</code></td><td><code>{ enabled: true }</code></td><td>Vext JSCSS build-time CSS extraction and dynamic CSS variables</td></tr><tr><td><code>frontend.publicDir</code></td><td><code>string</code></td><td><code>&#x27;public&#x27;</code></td><td>Static asset directory copied into output and deploy manifest</td></tr><tr><td><code>frontend.publicPath</code></td><td><code>string</code></td><td><code>&#x27;/&#x27;</code></td><td>Public asset path prefix</td></tr><tr><td><code>frontend.spaFallback</code></td><td><code>boolean | object</code></td><td><code>{ scopes: [] }</code></td><td>Serve fallback only for explicitly declared client-router sub-app scopes</td></tr><tr><td><code>frontend.apiClient</code></td><td><code>boolean | object</code></td><td><code>true</code></td><td>Generate client contract artifacts</td></tr><tr><td><code>frontend.build.target</code></td><td><code>string | string[]</code></td><td><code>&#x27;es2022&#x27;</code></td><td>Browser build target</td></tr><tr><td><code>frontend.build.minify</code></td><td><code>boolean</code></td><td>Production <code>true</code></td><td>Minify frontend output</td></tr><tr><td><code>frontend.build.sourcemap</code></td><td><code>boolean</code></td><td>Development <code>true</code></td><td>Generate frontend source maps</td></tr><tr><td><code>frontend.build.server.minify</code></td><td><code>boolean</code></td><td><code>false</code></td><td>SSR renderer minification; intentionally independent from browser output</td></tr><tr><td><code>frontend.build.server.sourcemap</code></td><td><code>boolean</code></td><td>Development <code>true</code></td><td>SSR renderer source-map setting</td></tr><tr><td><code>frontend.build.diagnostics.sizeReport</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Write <code>size-report.json</code> under the effective <code>frontend.outDir</code></td></tr><tr><td><code>frontend.build.client.external</code></td><td><code>string[]</code></td><td><code>[]</code></td><td>Browser bundle external modules</td></tr><tr><td><code>frontend.build.client.externalRuntime</code></td><td><code>object</code></td><td><code>{}</code></td><td>Import map URL mapping for externalized browser modules</td></tr><tr><td><code>frontend.build.vendorChunks</code></td><td><code>boolean | object</code></td><td><code>{ enabled: true }</code></td><td>Shared dependency chunk management</td></tr><tr><td><code>frontend.build.budgets</code></td><td><code>object</code></td><td>All <code>0</code></td><td>Build size budgets; <code>0</code> disables a budget</td></tr><tr><td><code>frontend.build.assets.inlineLimit</code></td><td><code>number</code></td><td><code>0</code></td><td>Imported image/font inline limit</td></tr><tr><td><code>frontend.build.css.modules</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Supports the <code>.module.css</code> CSS Modules convention</td></tr><tr><td><code>frontend.deploy.assetBaseUrl</code></td><td><code>string</code></td><td>None</td><td>Absolute CDN prefix for frontend static assets</td></tr><tr><td><code>frontend.deploy.integrity</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Inject SRI integrity for JS/CSS tags</td></tr><tr><td><code>frontend.deploy.upload</code></td><td><code>boolean | object</code></td><td><code>{ enabled: false, exclude: [&quot;**/*.map&quot;] }</code></td><td>Static asset upload and incremental deployment configuration</td></tr><tr><td><code>frontend.deploy.upload.adapter</code></td><td><code>string | object</code></td><td><code>&#x27;filesystem&#x27;</code></td><td>Built-in local staging adapter, <code>mock</code>, or an explicit custom adapter</td></tr><tr><td><code>frontend.deploy.upload.stateFile</code></td><td><code>string</code></td><td><code>.vext/deploy/frontend-assets-state.json</code></td><td>Incremental upload history; keep it outside <code>frontend.outDir</code></td></tr></tbody></table></div>
 <p>By default <code>spaFallback.scopes</code> is empty, so unknown HTML paths are not swallowed into the SPA. For mixed SSR + client-router sub-apps, declare each <code>basePath</code> in <code>scopes[]</code>. <code>spaFallback: true</code> is kept only as a compatibility shorthand and is not recommended for enterprise mixed projects.</p>
 <p>When <code>frontend.deploy.upload</code> is enabled, <code>vext deploy assets</code> reads the
@@ -671,47 +415,6 @@ Session/CSRF, and other nested options, use <a href="/api/config.html" class="rp
 as the complete reference. Setting an individual parameter does not
 necessarily enable its feature.</p>
 <h3 class="rp-toc-include" id="basic-configuration"><a href="#basic-configuration" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Basic configuration</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Configuration item</th><th>Type</th><th>Default value</th><th>Description</th></tr></thead><tbody><tr><td><code>port</code></td><td><code>number</code></td><td><code>3000</code></td><td>HTTP listening port</td></tr><tr><td><code>host</code></td><td><code>string</code></td><td><code>&#x27;0.0.0.0&#x27;</code></td><td>HTTP listening address</td></tr><tr><td><code>adapter</code></td><td><code>string | Function | VextAdapter</code></td><td><code>&#x27;native&#x27;</code></td><td>Low-level adapter</td></tr><tr><td><code>trustProxy</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether to trust the proxy (affects <code>req.ip</code> / <code>req.protocol</code>)</td></tr><tr><td><code>frontend</code></td><td><code>boolean | object</code></td><td><code>{ enabled: false }</code></td><td>Built-in frontend build and static serving configuration</td></tr></tbody></table></div>
 <div class="rp-codeblock language-typescript"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="typescript"><code><span class="line"><span style="color:var(--shiki-token-keyword)">export</span><span style="color:var(--shiki-token-keyword)"> default</span><span style="color:var(--shiki-foreground)"> {</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">  port</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> 3000</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
@@ -724,47 +427,6 @@ the ready log also displays <code>http://[::1]:PORT</code> and a bracketed IPv6
 network URL. A specific IPv6 host is shown as <code>http://[IPv6]:PORT</code>.</p>
 <p>Production or container deployments can use <code>host: &quot;0.0.0.0&quot;</code> for IPv4 all interfaces, or <code>host: &quot;::&quot;</code> for IPv6 all interfaces. When <code>host: &quot;::&quot;</code> is used, the ready log also prints <code>http://[::1]:PORT</code> and bracketed IPv6 Network URLs; explicit IPv6 hosts are printed as <code>http://[IPv6]:PORT</code>.</p>
 <h3 class="rp-toc-include" id="cors-configuration-cors"><a href="#cors-configuration-cors" class="rp-header-anchor rp-link" aria-hidden="true">#</a>CORS configuration (<code>cors</code>)</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Configuration item</th><th>Type</th><th>Default value</th><th>Description</th></tr></thead><tbody><tr><td><code>cors.enabled</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Whether to enable CORS middleware</td></tr><tr><td><code>cors.origins</code></td><td><code>string[]</code></td><td><code>[&#x27;*&#x27;]</code></td><td>List of allowed origins</td></tr><tr><td><code>cors.methods</code></td><td><code>string[]</code></td><td><code>[&#x27;GET&#x27;,&#x27;POST&#x27;,&#x27;PUT&#x27;,&#x27;PATCH&#x27;,&#x27;DELETE&#x27;,&#x27;HEAD&#x27;,&#x27;OPTIONS&#x27;]</code></td><td>Allowed HTTP methods</td></tr><tr><td><code>cors.headers</code></td><td><code>string[]</code></td><td><code>[&#x27;Content-Type&#x27;,&#x27;Authorization&#x27;,&#x27;X-Request-Id&#x27;]</code></td><td>Allowed request headers</td></tr><tr><td><code>cors.credentials</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether to allow carrying credentials</td></tr></tbody></table></div>
 <div class="rp-codeblock language-typescript"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="typescript"><code><span class="line"><span style="color:var(--shiki-token-keyword)">export</span><span style="color:var(--shiki-token-keyword)"> default</span><span style="color:var(--shiki-foreground)"> {</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">  cors</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-foreground)"> {</span></span>
@@ -774,53 +436,6 @@ network URL. A specific IPv6 host is shown as <code>http://[IPv6]:PORT</code>.</
 <span class="line"><span style="color:var(--shiki-foreground)">  }</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">};</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <h3 class="rp-toc-include" id="rate-limiting-configuration-ratelimit"><a href="#rate-limiting-configuration-ratelimit" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Rate limiting configuration (<code>rateLimit</code>)</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Configuration item</th><th>Type</th><th>Default value</th><th>Description</th></tr></thead><tbody><tr><td><code>rateLimit.enabled</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether to install global throttling</td></tr><tr><td><code>rateLimit.max</code></td><td><code>number</code></td><td><code>100</code></td><td>Maximum number of requests within the time window</td></tr><tr><td><code>rateLimit.window</code></td><td><code>number</code></td><td><code>60</code></td><td>Time window (seconds)</td></tr><tr><td><code>rateLimit.message</code></td><td><code>string</code></td><td><code>&#x27;Too Many Requests&#x27;</code></td><td>Rate limiting response message</td></tr><tr><td><code>rateLimit.keyBy</code></td><td><code>string | function</code></td><td><code>&#x27;ip&#x27;</code></td><td>Built-in dimension or synchronous request key function</td></tr><tr><td><code>rateLimit.store</code></td><td><code>string | object</code></td><td><code>&#x27;memory&#x27;</code></td><td>Memory or Redis store</td></tr></tbody></table></div>
 <div class="rp-codeblock language-typescript"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="typescript"><code><span class="line"><span style="color:var(--shiki-token-keyword)">export</span><span style="color:var(--shiki-token-keyword)"> default</span><span style="color:var(--shiki-foreground)"> {</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">  rateLimit</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-foreground)"> {</span></span>
@@ -861,59 +476,6 @@ With global rate limiting enabled, a route can set
 <span class="line"><span style="color:var(--shiki-foreground)">  handler</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">);</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div></div></div>
 <h3 class="rp-toc-include" id="security-headers-configuration-securityheaders"><a href="#security-headers-configuration-securityheaders" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Security Headers configuration (<code>securityHeaders</code>)</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Configuration item</th><th>Type</th><th>Default value</th><th>Description</th></tr></thead><tbody><tr><td><code>securityHeaders.enabled</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether to auto-register security headers</td></tr><tr><td><code>securityHeaders.preset</code></td><td><code>&quot;basic&quot; | &quot;strict&quot; | &quot;custom&quot;</code></td><td><code>&quot;basic&quot;</code></td><td>Header preset</td></tr><tr><td><code>securityHeaders.hsts</code></td><td><code>false | object</code></td><td><code>false</code> in basic</td><td>HTTPS-only HSTS configuration</td></tr><tr><td><code>securityHeaders.contentSecurityPolicy</code></td><td><code>false | string | object</code></td><td><code>false</code></td><td>CSP or CSP report-only configuration</td></tr><tr><td><code>securityHeaders.permissionsPolicy</code></td><td><code>false | string | object</code></td><td><code>false</code> in basic</td><td>Permissions-Policy configuration</td></tr><tr><td><code>securityHeaders.headers</code></td><td><code>Record&lt;string, string&gt;</code></td><td><code>{}</code></td><td>Custom headers merged after preset fields</td></tr><tr><td><code>securityHeaders.skipPaths</code></td><td><code>string[]</code></td><td><code>[]</code></td><td>Exact paths or trailing-<code>*</code> prefixes to skip</td></tr></tbody></table></div>
 <div class="rp-codeblock language-typescript"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="typescript"><code><span class="line"><span style="color:var(--shiki-token-keyword)">export</span><span style="color:var(--shiki-token-keyword)"> default</span><span style="color:var(--shiki-foreground)"> {</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">  securityHeaders</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-foreground)"> {</span></span>
@@ -926,41 +488,6 @@ With global rate limiting enabled, a route can set
 <span class="line"><span style="color:var(--shiki-foreground)">};</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p><code>basic</code> sends <code>X-Content-Type-Options</code>, <code>Referrer-Policy</code>, and <code>X-Frame-Options</code>. <code>strict</code> additionally enables HTTPS-only HSTS, minimal <code>Permissions-Policy</code>, COOP, and CORP; CSP and COEP remain explicit. Routes can opt out with <code>{ securityHeaders: false }</code>.</p>
 <h3 class="rp-toc-include" id="request-id-configuration-requestid"><a href="#request-id-configuration-requestid" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Request ID configuration (<code>requestId</code>)</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Configuration item</th><th>Type</th><th>Default value</th><th>Description</th></tr></thead><tbody><tr><td><code>requestId.enabled</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Whether to enable request ID</td></tr><tr><td><code>requestId.header</code></td><td><code>string</code></td><td><code>&#x27;x-request-id&#x27;</code></td><td>Header used to read a forwarded request ID</td></tr><tr><td><code>requestId.responseHeader</code></td><td><code>string</code></td><td><code>&#x27;x-request-id&#x27;</code></td><td>Header used to return the request ID</td></tr><tr><td><code>requestId.generate</code></td><td><code>() =&gt; string</code></td><td><code>crypto.randomUUID</code></td><td>Custom ID generation function</td></tr></tbody></table></div>
 <div class="rp-codeblock language-typescript"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="typescript"><code><span class="line"><span style="color:var(--shiki-token-keyword)">export</span><span style="color:var(--shiki-token-keyword)"> default</span><span style="color:var(--shiki-foreground)"> {</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">  requestId</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-foreground)"> {</span></span>
@@ -975,77 +502,6 @@ control characters or an error is thrown. For an array-valued header, only
 the first value is used. This correlates requests; it is not automatically
 a distributed tracing traceId.</p>
 <h3 class="rp-toc-include" id="log-configuration-logger"><a href="#log-configuration-logger" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Log configuration (<code>logger</code>)</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Configuration item</th><th>Type</th><th>Default value</th><th>Description</th></tr></thead><tbody><tr><td><code>logger.level</code></td><td><code>string</code></td><td><code>&#x27;info&#x27;</code></td><td>Log level</td></tr><tr><td><code>logger.lifecycleLevel</code></td><td><code>&#x27;concise&#x27; | &#x27;verbose&#x27;</code></td><td><code>&#x27;concise&#x27;</code></td><td>Framework life cycle log detail level: startup, loader, hot reload, cluster and other system logs</td></tr><tr><td><code>logger.pretty</code></td><td><code>boolean</code></td><td>Development environment <code>true</code></td><td>Whether to use the built-in pretty formatter to output a readable format; the production environment is turned off by default (output JSON)</td></tr><tr><td><code>logger.prettyColor</code></td><td><code>&#x27;auto&#x27; | &#x27;always&#x27; | &#x27;never&#x27;</code></td><td><code>&#x27;auto&#x27;</code></td><td>Whether to add ANSI to the level label in pretty mode; the production JSON does not contain ANSI</td></tr><tr><td><code>logger.prettySingleLine</code></td><td><code>boolean</code></td><td><code>true</code></td><td>In pretty mode, compress extra fields in JSON inline form into the same line of the message; <code>false</code> uses multi-line expansion format</td></tr><tr><td><code>logger.prettyIgnore</code></td><td><code>string</code></td><td><code>&#x27;pid,hostname,requestId&#x27;</code></td><td>Fields to ignore in pretty mode (comma separated); <code>requestId</code> is hidden by default to avoid mixin injected fields from expanding into multi-line noise</td></tr><tr><td><code>logger.redactKeys</code></td><td><code>string[]</code></td><td><code>[]</code></td><td>Desensitize structured log fields by exact key at any level</td></tr><tr><td><code>logger.redactPaths</code></td><td><code>string[]</code></td><td><code>[]</code></td><td>Desensitize structured log fields by dot notation exact path</td></tr><tr><td><code>logger.redactValue</code></td><td><code>string</code></td><td><code>&#x27;[Redacted]&#x27;</code></td><td>Desensitized replacement value</td></tr><tr><td><code>logger.mixin</code></td><td><code>function</code></td><td><code>undefined</code></td><td>Synchronously return custom structured fields; <code>requestId</code> cannot be overridden, <code>trace_id</code> / <code>span_id</code> can be overridden by user fields</td></tr></tbody></table></div>
 <p>Supported log levels (from low to high): <code>&#x27;trace&#x27;</code> → <code>&#x27;debug&#x27;</code> → <code>&#x27;info&#x27;</code> → <code>&#x27;warn&#x27;</code> → <code>&#x27;error&#x27;</code> → <code>&#x27;fatal&#x27;</code> → <code>&#x27;silent&#x27;</code></p>
 <div class="rp-codeblock language-typescript"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="typescript"><code><span class="line"><span style="color:var(--shiki-token-keyword)">export</span><span style="color:var(--shiki-token-keyword)"> default</span><span style="color:var(--shiki-foreground)"> {</span></span>
@@ -1063,23 +519,6 @@ a distributed tracing traceId.</p>
 <span class="line"><span style="color:var(--shiki-foreground)">};</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p>VextJS has a built-in logger kernel with zero runtime dependency, and the <code>pretty</code> mode uses the built-in formatter to output readable logs. The default logger supports <code>trace()</code>, <code>getLevel()</code> / <code>setLevel()</code> and exact key/path redaction; see <a href="/guide/logger.html" class="rp-link">Log Document</a> for complete description.</p>
 <h3 class="rp-toc-include" id="graceful-shutdown-configuration-shutdown"><a href="#graceful-shutdown-configuration-shutdown" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Graceful shutdown configuration (<code>shutdown</code>)</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Configuration item</th><th>Type</th><th>Default value</th><th>Description</th></tr></thead><tbody><tr><td><code>shutdown.timeout</code></td><td><code>number</code></td><td><code>10</code></td><td>Full-pipeline deadline (seconds); invoke remaining cleanup without further waiting after expiry</td></tr></tbody></table></div>
 <div class="rp-codeblock language-typescript"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="typescript"><code><span class="line"><span style="color:var(--shiki-token-keyword)">export</span><span style="color:var(--shiki-token-keyword)"> default</span><span style="color:var(--shiki-foreground)"> {</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">  shutdown</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-foreground)"> {</span></span>
@@ -1094,59 +533,6 @@ The test helper&#x27;s close does not call <code>process.exit</code>; an unfinis
 cleanup must not be reported as complete.</p>
 <h3 class="rp-toc-include" id="http-server-configuration-server"><a href="#http-server-configuration-server" class="rp-header-anchor rp-link" aria-hidden="true">#</a>HTTP Server Configuration (<code>server</code>)</h3>
 <p><code>server</code> controls the inbound Node.js HTTP server layer for the built-in Native, Hono, Fastify, Express, and Koa adapters, including the development server created by <code>vext dev</code>. Unconfigured fields retain the current Node.js defaults.</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Configuration item</th><th>Type</th><th>Default value</th><th>Description</th></tr></thead><tbody><tr><td><code>server.requestTimeout</code></td><td><code>number</code></td><td>Node.js default</td><td>Maximum time to receive a complete request; <code>0</code> disables it</td></tr><tr><td><code>server.headersTimeout</code></td><td><code>number</code></td><td>Node.js default</td><td>Maximum time to receive complete HTTP headers</td></tr><tr><td><code>server.keepAliveTimeout</code></td><td><code>number</code></td><td>Node.js default</td><td>Keep-alive idle wait after a response completes</td></tr><tr><td><code>server.socketTimeout</code></td><td><code>number</code></td><td>Node.js default</td><td>Socket inactivity timeout; <code>0</code> disables it</td></tr><tr><td><code>server.maxHeaderSize</code></td><td><code>number</code></td><td>Node.js default</td><td>Maximum request header size in bytes</td></tr><tr><td><code>server.maxRequestsPerSocket</code></td><td><code>number</code></td><td>Node.js default</td><td>Maximum requests per socket; <code>0</code> means unlimited</td></tr><tr><td><code>server.connectionsCheckingInterval</code></td><td><code>number</code></td><td>Node.js default</td><td>Outstanding-request timeout check interval</td></tr></tbody></table></div>
 <div class="rp-codeblock language-typescript"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="typescript"><code><span class="line"><span style="color:var(--shiki-token-keyword)">export</span><span style="color:var(--shiki-token-keyword)"> default</span><span style="color:var(--shiki-foreground)"> {</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">  server</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-foreground)"> {</span></span>
@@ -1162,47 +548,6 @@ cleanup must not be reported as complete.</p>
 <div class="rp-callout rp-callout--tip"><div class="rp-callout__title">Tip</div><div class="rp-callout__content"><p>
 <code>config.server</code> only affects inbound service requests; the timeout for outbound <code>app.fetch</code> / <code>app.fetch.proxy</code> is still controlled by <code>config.fetch.timeout</code> or options when calling.</p></div></div>
 <h3 class="rp-toc-include" id="response-configuration-response"><a href="#response-configuration-response" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Response configuration (<code>response</code>)</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Configuration item</th><th>Type</th><th>Default value</th><th>Description</th></tr></thead><tbody><tr><td><code>response.wrap</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Whether to enable export packaging (<code>res.json(data)</code> is automatically wrapped as <code>{ code, data, requestId }</code>)</td></tr><tr><td><code>response.hideInternalErrors</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Whether to hide 500 error details (it is recommended to enable it in production environment and not expose stack trace)</td></tr><tr><td><code>response.logErrors.unknownErrors</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Whether to log unknown 500 errors (including complete err object and stack trace)</td></tr><tr><td><code>response.logErrors.http5xx</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Whether to log HttpError 5xx (error level)</td></tr><tr><td><code>response.logErrors.http4xx</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether to log HttpError 4xx (warn level, it is recommended to turn it off in high traffic scenarios to reduce log noise)</td></tr></tbody></table></div>
 <div class="rp-codeblock language-typescript"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="typescript"><code><span class="line"><span style="color:var(--shiki-token-keyword)">export</span><span style="color:var(--shiki-token-keyword)"> default</span><span style="color:var(--shiki-foreground)"> {</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">  response</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-foreground)"> {</span></span>
@@ -1224,29 +569,6 @@ cleanup must not be reported as complete.</p>
 <span class="line"><span style="color:var(--shiki-foreground)">}</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p>Set <code>wrap: false</code> to turn off wrapping, and <code>res.json(data)</code> will output the original data directly.</p>
 <h3 class="rp-toc-include" id="body-parser-configuration-bodyparser"><a href="#body-parser-configuration-bodyparser" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Body Parser configuration (<code>bodyParser</code>)</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Configuration item</th><th>Type</th><th>Default value</th><th>Description</th></tr></thead><tbody><tr><td><code>bodyParser.enabled</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Whether to enable body parsing</td></tr><tr><td><code>bodyParser.maxBodySize</code></td><td><code>string | number</code></td><td><code>&#x27;1mb&#x27;</code></td><td>Maximum request body size</td></tr></tbody></table></div>
 <div class="rp-codeblock language-typescript"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="typescript"><code><span class="line"><span style="color:var(--shiki-token-keyword)">export</span><span style="color:var(--shiki-token-keyword)"> default</span><span style="color:var(--shiki-foreground)"> {</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">  bodyParser</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-foreground)"> {</span></span>
@@ -1259,41 +581,6 @@ bytes. This bounds the entire request and does not rise automatically when
 <code>multipart.maxFileSize</code> rises. An Adapter or reverse proxy may have a lower
 limit.</p>
 <h3 class="rp-toc-include" id="multipart--file-upload-configuration-multipart"><a href="#multipart--file-upload-configuration-multipart" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Multipart / File upload configuration (<code>multipart</code>)</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Configuration item</th><th>Type</th><th>Default value</th><th>Description</th></tr></thead><tbody><tr><td><code>multipart.enabled</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether to enable built-in multipart parsing (<code>req.files</code> will be automatically filled when enabled)</td></tr><tr><td><code>multipart.maxFileSize</code></td><td><code>number</code></td><td><code>10485760</code></td><td>Maximum size of a single file (bytes, default 10MB)</td></tr><tr><td><code>multipart.maxFiles</code></td><td><code>number</code></td><td><code>10</code></td><td>Maximum number of files in a single request</td></tr><tr><td><code>multipart.allowedMimeTypes</code></td><td><code>string[]</code></td><td><code>undefined</code></td><td>Whitelist of allowed MIME types (no restriction if not set)</td></tr></tbody></table></div>
 <div class="rp-codeblock language-typescript"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="typescript"><code><span class="line"><span style="color:var(--shiki-token-keyword)">export</span><span style="color:var(--shiki-token-keyword)"> default</span><span style="color:var(--shiki-foreground)"> {</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">  multipart</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-foreground)"> {</span></span>
@@ -1309,59 +596,6 @@ Ordinary multipart text fields do not automatically appear in <code>req.body</co
 and a route override cannot rescue a file rejected by the earlier global
 limit. See <a href="/guide/uploads.html" class="rp-link">File uploads</a> for a complete example and error
 checks.</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Configuration item</th><th>Type</th><th>Default value</th><th>Description</th></tr></thead><tbody><tr><td><code>accessLog.enabled</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Whether to enable access log</td></tr><tr><td><code>accessLog.level</code></td><td><code>string</code></td><td><code>&#x27;info&#x27;</code></td><td>Basic log level, only supports <code>&#x27;info&#x27;</code> or <code>&#x27;debug&#x27;</code></td></tr><tr><td><code>accessLog.skipPaths</code></td><td><code>string[]</code></td><td><code>[]</code></td><td>Exact match skipped path list</td></tr><tr><td><code>accessLog.skipPathPrefixes</code></td><td><code>string[]</code></td><td><code>[]</code></td><td>List of paths skipped by prefix matching</td></tr><tr><td><code>accessLog.slowThreshold</code></td><td><code>number</code></td><td><code>0</code></td><td>Slow request threshold, <code>0</code> means not enabled</td></tr><tr><td><code>accessLog.warnOn4xx</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether to promote 4xx responses to <code>warn</code></td></tr><tr><td><code>accessLog.logResponseSize</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether to append the response body size</td></tr></tbody></table></div>
 <div class="rp-codeblock language-typescript"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="typescript"><code><span class="line"><span style="color:var(--shiki-token-keyword)">export</span><span style="color:var(--shiki-token-keyword)"> default</span><span style="color:var(--shiki-foreground)"> {</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">  accessLog</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-foreground)"> {</span></span>
@@ -1378,179 +612,6 @@ checks.</p>
 path filters. This is an illustrative pretty-mode line:</p>
 <div class="rp-codeblock language-txt"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="txt"><code><span class="line"><span>GET /api/users 200 12ms | 127.0.0.1</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <h3 class="rp-toc-include" id="openapi-configuration-openapi"><a href="#openapi-configuration-openapi" class="rp-header-anchor rp-link" aria-hidden="true">#</a>OpenAPI configuration (<code>openapi</code>)</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Configuration item</th><th>Type</th><th>Default value</th><th>Description</th></tr></thead><tbody><tr><td><code>openapi.enabled</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether to enable OpenAPI documentation</td></tr><tr><td><code>openapi.title</code></td><td><code>string</code></td><td><code>&#x27;VextJS API&#x27;</code></td><td>OpenAPI spec <code>info.title</code>; <code>docs.ui.title</code> may set the UI title separately, and without either the UI uses Vext API Docs.</td></tr><tr><td><code>openapi.description</code></td><td><code>string</code></td><td><code>&#x27;&#x27;</code></td><td>Document description</td></tr><tr><td><code>openapi.version</code></td><td><code>string</code></td><td><code>&#x27;1.0.0&#x27;</code></td><td>API version number</td></tr><tr><td><code>openapi.docs.path</code></td><td><code>string</code></td><td><code>&#x27;/docs&#x27;</code></td><td>Vext Docs path</td></tr><tr><td><code>openapi.docs.assetsPath</code></td><td><code>string</code></td><td><code>&#x27;/_vext/docs&#x27;</code></td><td>Internal Vext route prefix for built-in docs assets and source-aware data endpoints, including app.js / style.css / favicon.svg</td></tr><tr><td><code>openapi.docs.assetsPublicPath</code></td><td><code>string</code></td><td>Same as <code>assetsPath</code></td><td>Browser-facing docs asset/data prefix. HTML uses this public prefix for app.js / style.css / favicon.svg; use it when a reverse proxy strips a public path prefix</td></tr><tr><td><code>openapi.docsPath</code></td><td><code>string</code></td><td><code>&#x27;/docs&#x27;</code></td><td>Compatibility field; prefer <code>openapi.docs.path</code> in new projects</td></tr><tr><td><code>openapi.jsonPath</code></td><td><code>string</code></td><td><code>&#x27;/openapi.json&#x27;</code></td><td>OpenAPI JSON endpoint path (vext internal route registration path)</td></tr><tr><td><code>openapi.jsonPublicPath</code></td><td><code>string</code></td><td>Same as <code>jsonPath</code></td><td>Public canonical spec path for links and external tools. Built-in source-aware docs data uses <code>openapi.docs.assetsPublicPath</code> / <code>assetsPath</code>; see <a href="/guide/openapi.html#reverse-proxy-path-prefix-scenario" class="rp-link">Reverse Proxy Deployment</a></td></tr><tr><td><code>openapi.docs.renderer</code></td><td><code>&#x27;vext&#x27;</code></td><td><code>&#x27;vext&#x27;</code></td><td>Built-in Vext Docs renderer. Third-party renderer objects are no longer supported; external tools should consume <code>/openapi.json</code></td></tr><tr><td><code>openapi.docs.code</code></td><td><code>object</code></td><td><code>{ enabled: &#x27;auto&#x27; }</code></td><td>services / utils / models / components / plugins / middlewares docs source configuration</td></tr><tr><td><code>openapi.docs.code.scan</code></td><td><code>&#x27;lazy&#x27; | &#x27;background&#x27;</code></td><td><code>&#x27;lazy&#x27;</code></td><td>Code docs scan lifecycle. <code>lazy</code> scans on each docs data request; <code>background</code> warms one in-process snapshot at docs registration and reuses it for later requests</td></tr><tr><td><code>openapi.docs.sources</code></td><td><code>Array</code></td><td><code>[]</code></td><td>Optional source surfaces for Public/Admin/Internal or versioned docs. Each source requires <code>match</code>; non-<code>All</code> code docs need explicit <code>code.include</code> / <code>code.exclude</code></td></tr><tr><td><code>openapi.docs.tryItOut.hookScript</code></td><td><code>string</code></td><td><code>undefined</code></td><td>Optional browser script loaded by Vext Docs before using <code>hookGlobal</code> for request/response hooks</td></tr><tr><td><code>openapi.docs.tryItOut.hookGlobal</code></td><td><code>string</code></td><td><code>&#x27;VextDocsHooks&#x27;</code></td><td>Browser global lookup name for Try it out <code>beforeRequest</code> / <code>afterResponse</code> hooks</td></tr><tr><td><code>openapi.docs.tryItOut.defaultServer</code></td><td><code>string</code></td><td><code>undefined</code></td><td>Initial Try it out server: <code>&quot;first&quot;</code>, <code>&quot;same-origin&quot;</code>, <code>&quot;custom&quot;</code>, or an exact OpenAPI server URL</td></tr><tr><td><code>openapi.docs.tryItOut.sameOrigin</code></td><td><code>boolean | &#x27;auto&#x27;</code></td><td><code>&#x27;auto&#x27;</code></td><td>Whether to show the Same origin server option. <code>auto</code> shows it only when no OpenAPI servers are configured</td></tr><tr><td><code>openapi.docs.tryItOut.customServer</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Whether visitors can temporarily enter a Try it out base URL in the browser</td></tr><tr><td><code>openapi.docs.tryItOut.customServerUrl</code></td><td><code>string</code></td><td><code>undefined</code></td><td>Optional default value for the Custom server input</td></tr><tr><td><code>openapi.docs.access.openapiJson</code></td><td><code>&#x27;filtered&#x27; | &#x27;public&#x27;</code></td><td><code>&#x27;filtered&#x27;</code></td><td>Whether canonical <code>/openapi.json</code> follows docs access filtering or stays public</td></tr><tr><td><code>openapi.scalar</code></td><td><code>object</code></td><td><code>undefined</code></td><td>Deprecated compatibility field. It only triggers a warning when explicitly configured and does not affect the built-in Vext Docs page</td></tr><tr><td><code>openapi.servers</code></td><td><code>Array</code></td><td><code>[]</code></td><td>List of API servers</td></tr><tr><td><code>openapi.tags</code></td><td><code>Array</code></td><td><code>[]</code></td><td>Tag definition</td></tr><tr><td><code>openapi.securitySchemes</code></td><td><code>object</code></td><td><code>{}</code></td><td>Security schemes</td></tr><tr><td><code>openapi.contact</code></td><td><code>object</code></td><td><code>{}</code></td><td>Contact information</td></tr><tr><td><code>openapi.license</code></td><td><code>object</code></td><td><code>{}</code></td><td>License information</td></tr></tbody></table></div>
 <p>Use <code>openapi.docs.code.models.parsers</code> to select static Models Docs sources. Omit it to retain the default monSQLize scan. An empty array selects none. See the <a href="/guide/openapi.html#static-models-documentation" class="rp-link">OpenAPI guide</a>.</p>
 <p><code>openapi.docs.access.cacheKey</code> is not supported in this release and is rejected by config validation. Add a resolver directly; a future docs caching layer should define its own explicit cache contract.</p>
@@ -1621,23 +682,6 @@ See the <a href="https://github.com/devcodex-labs/monSQLize/blob/v4.0.1/docs/en/
 for the full allowlist, ownership boundary, raw-instance API, Vector Search,
 and relation-protected deletion prerequisites.</p>
 <h3 class="rp-toc-include" id="request-context-configuration-requestcontext"><a href="#request-context-configuration-requestcontext" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Request context configuration (<code>requestContext</code>)</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Configuration item</th><th>Type</th><th>Default value</th><th>Description</th></tr></thead><tbody><tr><td><code>requestContext.enabled</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Whether to enable AsyncLocalStorage request context</td></tr></tbody></table></div>
 <div class="rp-codeblock language-typescript"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="typescript"><code><span class="line"><span style="color:var(--shiki-token-keyword)">export</span><span style="color:var(--shiki-token-keyword)"> default</span><span style="color:var(--shiki-foreground)"> {</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">  requestContext</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-foreground)"> {</span></span>
@@ -1651,119 +695,6 @@ Disabling <code>requestContext</code> removes request-context lifecycle capabili
 <li><code>app.fetch</code> automatically propagates <code>requestId</code></li>
 </ul><p>Consider disabling it only after confirming that these capabilities are unnecessary and application-level measurements show a benefit.</p></div></div>
 <h3 class="rp-toc-include" id="cluster-configuration-cluster"><a href="#cluster-configuration-cluster" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Cluster configuration (<code>cluster</code>)</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Configuration item</th><th>Type</th><th>Default value</th><th>Description</th></tr></thead><tbody><tr><td><code>cluster.enabled</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Whether to enable Cluster mode</td></tr><tr><td><code>cluster.workers</code></td><td><code>number | &#x27;auto&#x27; | &#x27;auto-1&#x27;</code></td><td><code>&#x27;auto&#x27;</code></td><td>Worker count; detect available CPUs, keep <code>auto-1</code> at least 1, and cap the count at 64</td></tr><tr><td><code>cluster.autoRestart</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Automatically restart Worker when it crashes</td></tr><tr><td><code>cluster.maxRestarts</code></td><td><code>number</code></td><td><code>5</code></td><td>Maximum number of restarts within the time window</td></tr><tr><td><code>cluster.restartWindow</code></td><td><code>number</code></td><td><code>60000</code></td><td>Restart count window (milliseconds)</td></tr><tr><td><code>cluster.restartBaseDelay</code></td><td><code>number</code></td><td><code>1000</code></td><td>Restart base delay (milliseconds)</td></tr><tr><td><code>cluster.restartMaxDelay</code></td><td><code>number</code></td><td><code>30000</code></td><td>Maximum restart delay (milliseconds)</td></tr><tr><td><code>cluster.memoryThreshold</code></td><td><code>number</code></td><td><code>1073741824</code></td><td>Worker heap threshold in bytes; a periodic breach asks Master for replacement</td></tr><tr><td><code>cluster.healthCheck.enabled</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Whether to enable Worker heartbeat detection</td></tr><tr><td><code>cluster.healthCheck.interval</code></td><td><code>number</code></td><td><code>15000</code></td><td>Heartbeat detection interval (milliseconds)</td></tr><tr><td><code>cluster.healthCheck.timeout</code></td><td><code>number</code></td><td><code>30000</code></td><td>Heartbeat timeout (milliseconds)</td></tr><tr><td><code>cluster.reload.workerDelay</code></td><td><code>number</code></td><td><code>2000</code></td><td>Time to wait before replacing the next Worker (milliseconds)</td></tr><tr><td><code>cluster.reload.readyTimeout</code></td><td><code>number</code></td><td><code>30000</code></td><td>Worker ready timeout (milliseconds)</td></tr><tr><td><code>cluster.reload.shutdownTimeout</code></td><td><code>number</code></td><td><code>10000</code></td><td>Worker shutdown timeout (milliseconds)</td></tr><tr><td><code>cluster.pidFile</code></td><td><code>string</code></td><td><code>&#x27;.vext.pid&#x27;</code></td><td>PID file path</td></tr><tr><td><code>cluster.titlePrefix</code></td><td><code>string</code></td><td><code>&#x27;vext&#x27;</code></td><td>Master / Worker process title prefix</td></tr><tr><td><code>cluster.sticky</code></td><td><code>&#x27;none&#x27; | &#x27;ip&#x27;</code></td><td><code>&#x27;none&#x27;</code></td><td><code>none</code> uses ordinary Cluster dispatch; <code>ip</code> routes TCP source IPs to stable Worker slots</td></tr></tbody></table></div>
 <div class="rp-codeblock language-typescript"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="typescript"><code><span class="line"><span style="color:var(--shiki-token-keyword)">export</span><span style="color:var(--shiki-token-keyword)"> default</span><span style="color:var(--shiki-foreground)"> {</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">  cluster</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-foreground)"> {</span></span>
@@ -1790,35 +721,6 @@ Disabling <code>requestContext</code> removes request-context lifecycle capabili
 <span class="line"><span style="color:var(--shiki-foreground)">};</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p>See <a href="/guide/jobs.html" class="rp-link">Jobs</a> and <a href="/api/jobs.html" class="rp-link">Jobs API</a>.</p>
 <h3 class="rp-toc-include" id="dev-mode-configuration-dev"><a href="#dev-mode-configuration-dev" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Dev mode configuration (<code>dev</code>)</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Configuration item</th><th>Type</th><th>Default value</th><th>Description</th></tr></thead><tbody><tr><td><code>dev.errorOverlay.enabled</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Whether to enable the Dev error overlay (the HTML error page will be displayed when the browser accesses the error route)</td></tr><tr><td><code>dev.errorOverlay.theme</code></td><td><code>&#x27;dark&#x27; | &#x27;light&#x27;</code></td><td><code>&#x27;dark&#x27;</code></td><td>Error overlay theme</td></tr><tr><td><code>dev.errorOverlay.maxFrames</code></td><td><code>number</code></td><td><code>25</code></td><td>The maximum number of stack frames to display</td></tr></tbody></table></div>
 <div class="rp-codeblock language-typescript"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="typescript"><code><span class="line"><span style="color:var(--shiki-token-keyword)">export</span><span style="color:var(--shiki-token-keyword)"> default</span><span style="color:var(--shiki-foreground)"> {</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">  dev</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-foreground)"> {</span></span>
@@ -1835,23 +737,6 @@ Disabling <code>requestContext</code> removes request-context lifecycle capabili
 <li><code>Accept: application/json</code> (frontend fetch / axios / curl) -&gt; always returns JSON.</li>
 </ul><p>Console logging is <strong>not affected by overlay</strong> - logging configured with <code>logErrors</code> behaves exactly the same whether the response returns HTML or JSON.</p></div></div>
 <h3 class="rp-toc-include" id="middleware-whitelist-middlewares"><a href="#middleware-whitelist-middlewares" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Middleware whitelist (<code>middlewares</code>)</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Configuration item</th><th>Type</th><th>Default value</th><th>Description</th></tr></thead><tbody><tr><td><code>middlewares</code></td><td><code>Array&lt;string | { name, options?, enabled? }&gt;</code></td><td><code>[]</code></td><td>Route-level middleware whitelist</td></tr></tbody></table></div>
 <div class="rp-codeblock language-typescript"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="typescript"><code><span class="line"><span style="color:var(--shiki-token-keyword)">export</span><span style="color:var(--shiki-token-keyword)"> default</span><span style="color:var(--shiki-foreground)"> {</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">  middlewares</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-foreground)"> [</span></span>
@@ -1944,47 +829,6 @@ mechanism does not freeze a Redis client&#x27;s internal state.</p></div></div>
 container/CI platform, secret manager, or a loader explicitly owned by the
 application. Use <code>--config</code> or <code>VEXT_CONFIG</code> to select a Vext config profile;
 an <code>.env</code> file is not another built-in Vext profile layer.</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Environment variables</th><th>Description</th></tr></thead><tbody><tr><td><code>VEXT_CONFIG</code></td><td>Select the config profile to load</td></tr><tr><td><code>NODE_ENV</code></td><td>Runtime mode; <code>vext start</code> runs as production</td></tr><tr><td><code>PORT</code></td><td>Can be referenced in <code>default.ts</code> as <code>process.env.PORT</code></td></tr><tr><td><code>VEXT_PORT</code></td><td>Internal pass variable of CLI <code>--port</code>, higher priority than provider patch</td></tr><tr><td><code>VEXT_HOST</code></td><td>CLI <code>--host</code> internal pass variable, higher priority than provider patch</td></tr><tr><td><code>VEXT_PORT_CONFLICT</code></td><td>Port conflict policy: <code>error</code> / <code>prompt</code> / <code>kill</code> / <code>next</code></td></tr><tr><td><code>VEXT_LIFECYCLE_LEVEL</code></td><td>Lifecycle log level: <code>concise</code> / <code>verbose</code></td></tr><tr><td><code>VEXT_CLUSTER</code></td><td>Enables Cluster mode when set to <code>1</code></td></tr></tbody></table></div>
 <div class="rp-codeblock language-typescript"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="typescript"><code><span class="line"><span style="color:var(--shiki-token-comment)">// src/config/default.ts — use environment variables</span></span>
 <span class="line"><span style="color:var(--shiki-token-keyword)">export</span><span style="color:var(--shiki-token-keyword)"> default</span><span style="color:var(--shiki-foreground)"> {</span></span>
@@ -2041,41 +885,6 @@ check custom fields, external service availability, and business constraints
 outside those validators. Successful config loading alone does not prove the
 application works.</p>
 <h2 class="rp-toc-include" id="troubleshooting-and-verification"><a href="#troubleshooting-and-verification" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Troubleshooting and verification</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Symptom</th><th>What to check</th><th>Verification</th></tr></thead><tbody><tr><td>Profile seems ineffective</td><td>Compare CLI/env selection, profile filename, and actual build output. A missing optional profile provides no patch.</td><td>Use the diagnostic fields above.</td></tr><tr><td>Local values appear in production</td><td>Distinguish environment variables, providers, and the local layer; a custom profile does not change runtime mode.</td><td>Retry build/start in a clean environment.</td></tr><tr><td>Middleware options are missing fields</td><td>Same-name <code>options</code> replace the whole value rather than deep-merging it.</td><td>Inspect effective config and request the route.</td></tr><tr><td>Startup fails after a provider timeout</td><td>Production is required by default; check the remote dependency and signal handling.</td><td>Restart after restoring the dependency.</td></tr><tr><td>Modifying config throws <code>TypeError</code></td><td>Plain config was frozen; edit source config and restart as needed.</td><td>Read effective values in a new process.</td></tr></tbody></table></div>
 <h2 class="rp-toc-include" id="next-step"><a href="#next-step" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Next step</h2>
 <ul>
@@ -2083,7 +892,7 @@ application works.</p>
 <li>Learn how to configure whitelist in <a href="/guide/middleware.html" class="rp-link">Middleware</a></li>
 <li>See <a href="/guide/openapi.html" class="rp-link">OpenAPI Documentation</a> for advanced configuration</li>
 <li>Explore configuration options for <a href="/guide/cluster.html" class="rp-link">Cluster Multiprocess</a></li>
-</ul><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"><div class="rp-last-updated"><p>Last Updated<!-- -->: <span>12/21/2026, 1:11:51 AM</span></p></div></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><a href="/guide/request-context.html" class="rp-prev-next-page__item rp-prev-next-page__prev rp-link"><span class="rp-prev-next-page__item__desc">Previous page</span><span class="rp-prev-next-page__item__title"><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon rp-prev-next-page__rotate_180"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg><span>Request Context</span></span></a><a href="/guide/adapters.html" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">Next page</span><span class="rp-prev-next-page__item__title"><span>Adapter Architecture</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">ON THIS PAGE<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#complete-example" class="rp-toc-item rp-link" title="Complete example" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Complete example</span></a><a href="#configuration-loading-mechanism" class="rp-toc-item rp-link" title="Configuration loading mechanism" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Configuration loading mechanism</span></a><a href="#configuration-file" class="rp-toc-item rp-link" title="Configuration file" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Configuration file</span></a><a href="#merge-rules" class="rp-toc-item rp-link" title="Merge rules" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Merge rules</span></a><a href="#typescript-base-and-override-layers" class="rp-toc-item rp-link" title="TypeScript base and override layers" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">TypeScript base and override layers</span></a><a href="#bootstrap-config-provider" class="rp-toc-item rp-link" title="Bootstrap Config Provider" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Bootstrap Config Provider</span></a><a href="#configuration-file-format" class="rp-toc-item rp-link" title="Configuration file format" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Configuration file format</span></a><a href="#middlewares-patch-strategy" class="rp-toc-item rp-link" title="Middlewares Patch Strategy" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Middlewares Patch Strategy</span></a><a href="#use-adapter" class="rp-toc-item rp-link" title="Use Adapter" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Use Adapter</span></a><a href="#frontend-configuration-frontend" class="rp-toc-item rp-link" title="Frontend configuration (frontend)" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Frontend configuration (<code>frontend</code>)</span></a><a href="#complete-configuration-item-reference" class="rp-toc-item rp-link" title="Complete configuration item reference" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Complete configuration item reference</span></a><a href="#basic-configuration" class="rp-toc-item rp-link" title="Basic configuration" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Basic configuration</span></a><a href="#cors-configuration-cors" class="rp-toc-item rp-link" title="CORS configuration (cors)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">CORS configuration (<code>cors</code>)</span></a><a href="#rate-limiting-configuration-ratelimit" class="rp-toc-item rp-link" title="Rate limiting configuration (rateLimit)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Rate limiting configuration (<code>rateLimit</code>)</span></a><a href="#security-headers-configuration-securityheaders" class="rp-toc-item rp-link" title="Security Headers configuration (securityHeaders)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Security Headers configuration (<code>securityHeaders</code>)</span></a><a href="#request-id-configuration-requestid" class="rp-toc-item rp-link" title="Request ID configuration (requestId)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Request ID configuration (<code>requestId</code>)</span></a><a href="#log-configuration-logger" class="rp-toc-item rp-link" title="Log configuration (logger)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Log configuration (<code>logger</code>)</span></a><a href="#graceful-shutdown-configuration-shutdown" class="rp-toc-item rp-link" title="Graceful shutdown configuration (shutdown)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Graceful shutdown configuration (<code>shutdown</code>)</span></a><a href="#http-server-configuration-server" class="rp-toc-item rp-link" title="HTTP Server Configuration (server)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">HTTP Server Configuration (<code>server</code>)</span></a><a href="#response-configuration-response" class="rp-toc-item rp-link" title="Response configuration (response)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Response configuration (<code>response</code>)</span></a><a href="#body-parser-configuration-bodyparser" class="rp-toc-item rp-link" title="Body Parser configuration (bodyParser)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Body Parser configuration (<code>bodyParser</code>)</span></a><a href="#multipart--file-upload-configuration-multipart" class="rp-toc-item rp-link" title="Multipart / File upload configuration (multipart)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Multipart / File upload configuration (<code>multipart</code>)</span></a><a href="#access-log-configuration-accesslog" class="rp-toc-item rp-link" title="Access Log Configuration (accessLog)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Access Log Configuration (<code>accessLog</code>)</span></a><a href="#openapi-configuration-openapi" class="rp-toc-item rp-link" title="OpenAPI configuration (openapi)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">OpenAPI configuration (<code>openapi</code>)</span></a><a href="#database-configuration-database" class="rp-toc-item rp-link" title="Database configuration (database)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Database configuration (<code>database</code>)</span></a><a href="#request-context-configuration-requestcontext" class="rp-toc-item rp-link" title="Request context configuration (requestContext)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Request context configuration (<code>requestContext</code>)</span></a><a href="#cluster-configuration-cluster" class="rp-toc-item rp-link" title="Cluster configuration (cluster)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Cluster configuration (<code>cluster</code>)</span></a><a href="#jobs-configuration" class="rp-toc-item rp-link" title="Jobs configuration" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Jobs configuration</span></a><a href="#dev-mode-configuration-dev" class="rp-toc-item rp-link" title="Dev mode configuration (dev)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Dev mode configuration (<code>dev</code>)</span></a><a href="#middleware-whitelist-middlewares" class="rp-toc-item rp-link" title="Middleware whitelist (middlewares)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Middleware whitelist (<code>middlewares</code>)</span></a><a href="#access-configuration-in-code" class="rp-toc-item rp-link" title="Access configuration in code" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Access configuration in code</span></a><a href="#routing" class="rp-toc-item rp-link" title="Routing" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Routing</span></a><a href="#in-service" class="rp-toc-item rp-link" title="In service" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">In service</span></a><a href="#in-plug-in" class="rp-toc-item rp-link" title="In plug-in" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">In plug-in</span></a><a href="#custom-configuration-fields" class="rp-toc-item rp-link" title="Custom configuration fields" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Custom configuration fields</span></a><a href="#environment-variables" class="rp-toc-item rp-link" title="Environment variables" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Environment variables</span></a><a href="#configuration-verification" class="rp-toc-item rp-link" title="Configuration verification" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Configuration verification</span></a><a href="#troubleshooting-and-verification" class="rp-toc-item rp-link" title="Troubleshooting and verification" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Troubleshooting and verification</span></a><a href="#next-step" class="rp-toc-item rp-link" title="Next step" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Next step</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
+</ul><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"><div class="rp-last-updated"><p>Last Updated<!-- -->: <span>12/22/2026, 10:00:00 AM</span></p></div></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><a href="/guide/request-context.html" class="rp-prev-next-page__item rp-prev-next-page__prev rp-link"><span class="rp-prev-next-page__item__desc">Previous page</span><span class="rp-prev-next-page__item__title"><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon rp-prev-next-page__rotate_180"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg><span>Request Context</span></span></a><a href="/guide/adapters.html" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">Next page</span><span class="rp-prev-next-page__item__title"><span>Adapter Architecture</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">ON THIS PAGE<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#complete-example" class="rp-toc-item rp-link" title="Complete example" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Complete example</span></a><a href="#configuration-loading-mechanism" class="rp-toc-item rp-link" title="Configuration loading mechanism" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Configuration loading mechanism</span></a><a href="#configuration-file" class="rp-toc-item rp-link" title="Configuration file" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Configuration file</span></a><a href="#merge-rules" class="rp-toc-item rp-link" title="Merge rules" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Merge rules</span></a><a href="#typescript-base-and-override-layers" class="rp-toc-item rp-link" title="TypeScript base and override layers" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">TypeScript base and override layers</span></a><a href="#bootstrap-config-provider" class="rp-toc-item rp-link" title="Bootstrap Config Provider" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Bootstrap Config Provider</span></a><a href="#configuration-file-format" class="rp-toc-item rp-link" title="Configuration file format" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Configuration file format</span></a><a href="#middlewares-patch-strategy" class="rp-toc-item rp-link" title="Middlewares Patch Strategy" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Middlewares Patch Strategy</span></a><a href="#use-adapter" class="rp-toc-item rp-link" title="Use Adapter" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Use Adapter</span></a><a href="#frontend-configuration-frontend" class="rp-toc-item rp-link" title="Frontend configuration (frontend)" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Frontend configuration (<code>frontend</code>)</span></a><a href="#complete-configuration-item-reference" class="rp-toc-item rp-link" title="Complete configuration item reference" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Complete configuration item reference</span></a><a href="#basic-configuration" class="rp-toc-item rp-link" title="Basic configuration" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Basic configuration</span></a><a href="#cors-configuration-cors" class="rp-toc-item rp-link" title="CORS configuration (cors)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">CORS configuration (<code>cors</code>)</span></a><a href="#rate-limiting-configuration-ratelimit" class="rp-toc-item rp-link" title="Rate limiting configuration (rateLimit)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Rate limiting configuration (<code>rateLimit</code>)</span></a><a href="#security-headers-configuration-securityheaders" class="rp-toc-item rp-link" title="Security Headers configuration (securityHeaders)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Security Headers configuration (<code>securityHeaders</code>)</span></a><a href="#request-id-configuration-requestid" class="rp-toc-item rp-link" title="Request ID configuration (requestId)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Request ID configuration (<code>requestId</code>)</span></a><a href="#log-configuration-logger" class="rp-toc-item rp-link" title="Log configuration (logger)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Log configuration (<code>logger</code>)</span></a><a href="#graceful-shutdown-configuration-shutdown" class="rp-toc-item rp-link" title="Graceful shutdown configuration (shutdown)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Graceful shutdown configuration (<code>shutdown</code>)</span></a><a href="#http-server-configuration-server" class="rp-toc-item rp-link" title="HTTP Server Configuration (server)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">HTTP Server Configuration (<code>server</code>)</span></a><a href="#response-configuration-response" class="rp-toc-item rp-link" title="Response configuration (response)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Response configuration (<code>response</code>)</span></a><a href="#body-parser-configuration-bodyparser" class="rp-toc-item rp-link" title="Body Parser configuration (bodyParser)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Body Parser configuration (<code>bodyParser</code>)</span></a><a href="#multipart--file-upload-configuration-multipart" class="rp-toc-item rp-link" title="Multipart / File upload configuration (multipart)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Multipart / File upload configuration (<code>multipart</code>)</span></a><a href="#access-log-configuration-accesslog" class="rp-toc-item rp-link" title="Access Log Configuration (accessLog)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Access Log Configuration (<code>accessLog</code>)</span></a><a href="#openapi-configuration-openapi" class="rp-toc-item rp-link" title="OpenAPI configuration (openapi)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">OpenAPI configuration (<code>openapi</code>)</span></a><a href="#database-configuration-database" class="rp-toc-item rp-link" title="Database configuration (database)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Database configuration (<code>database</code>)</span></a><a href="#request-context-configuration-requestcontext" class="rp-toc-item rp-link" title="Request context configuration (requestContext)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Request context configuration (<code>requestContext</code>)</span></a><a href="#cluster-configuration-cluster" class="rp-toc-item rp-link" title="Cluster configuration (cluster)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Cluster configuration (<code>cluster</code>)</span></a><a href="#jobs-configuration" class="rp-toc-item rp-link" title="Jobs configuration" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Jobs configuration</span></a><a href="#dev-mode-configuration-dev" class="rp-toc-item rp-link" title="Dev mode configuration (dev)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Dev mode configuration (<code>dev</code>)</span></a><a href="#middleware-whitelist-middlewares" class="rp-toc-item rp-link" title="Middleware whitelist (middlewares)" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Middleware whitelist (<code>middlewares</code>)</span></a><a href="#access-configuration-in-code" class="rp-toc-item rp-link" title="Access configuration in code" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Access configuration in code</span></a><a href="#routing" class="rp-toc-item rp-link" title="Routing" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Routing</span></a><a href="#in-service" class="rp-toc-item rp-link" title="In service" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">In service</span></a><a href="#in-plug-in" class="rp-toc-item rp-link" title="In plug-in" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">In plug-in</span></a><a href="#custom-configuration-fields" class="rp-toc-item rp-link" title="Custom configuration fields" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Custom configuration fields</span></a><a href="#environment-variables" class="rp-toc-item rp-link" title="Environment variables" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Environment variables</span></a><a href="#configuration-verification" class="rp-toc-item rp-link" title="Configuration verification" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Configuration verification</span></a><a href="#troubleshooting-and-verification" class="rp-toc-item rp-link" title="Troubleshooting and verification" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Troubleshooting and verification</span></a><a href="#next-step" class="rp-toc-item rp-link" title="Next step" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Next step</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
     <div id="__rspress_modal_container"></div>
   </body>
 </html>

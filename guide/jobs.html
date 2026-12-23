@@ -5,12 +5,12 @@
 <title>Scheduled Jobs - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-e35761f0a06d.b0e60d30af.js" as="script">
+<link rel="preload" href="/static/js/async/route-e35761f0a06d.161b2090df.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -83,112 +83,8 @@
 <p>Checking <code>signal</code> once at entry only cancels work that has not started. Long handlers must keep checking between batches and asynchronous steps, and pass it to I/O that supports cancellation. For other drivers, use their native cancellation facilities. The framework cannot interrupt an uncooperative function or undo completed side effects.</p>
 <h2 class="rp-toc-include" id="complete-job-configuration"><a href="#complete-job-configuration" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Complete Job configuration</h2>
 <p><a href="/" class="rp-link" id="job-options"></a></p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Default</th><th>Purpose and when to configure</th></tr></thead><tbody><tr><td><code>name</code></td><td><code>string</code></td><td>No</td><td>Derived from the relative task path</td><td>Stable identity; an explicit name avoids Redis identity changes when moving files</td></tr><tr><td><code>description</code></td><td><code>string</code></td><td>No</td><td>Absent</td><td>Business purpose and documentation summary/description fallback</td></tr><tr><td><code>tags</code></td><td><code>string[]</code></td><td>No</td><td>Absent</td><td>Documentation classification/search, merged with docs.tags</td></tr><tr><td><code>docs</code></td><td><code>object</code></td><td>No</td><td>Absent</td><td>Documentation metadata below; no scheduling effect</td></tr><tr><td><code>enabled</code></td><td><code>boolean</code></td><td>No</td><td><code>true</code></td><td>Per-task switch; disabled modules are still imported and definitions/names validated</td></tr><tr><td><code>cron</code></td><td><code>string</code></td><td>Yes</td><td>None</td><td>Explicit five/six/seven-field expression or supported macro; no implicit schedule</td></tr><tr><td><code>timezone</code></td><td><code>string</code></td><td>No</td><td>jobs.timezone or UTC</td><td>Task business timezone accepted by <code>Intl.DateTimeFormat</code>; IANA names recommended</td></tr><tr><td><code>leaseTtl</code></td><td><code>number</code></td><td>No</td><td>jobs.redis.leaseTtl or <code>30000</code></td><td>Redis lease in milliseconds, a safe integer at least <code>1000</code>; unused but validated in Local/IPC</td></tr><tr><td><code>handler</code></td><td><code>function</code></td><td>Yes</td><td>None</td><td>Sync/async business entry; return value is not stored; errors are logged without retry</td></tr></tbody></table></div>
 <p><a href="/" class="rp-link" id="job-docs"></a></p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Field</th><th>Type</th><th>Default</th><th>Documentation purpose</th></tr></thead><tbody><tr><td><code>docs.summary</code></td><td><code>string</code></td><td>Absent</td><td>Summary fallback, below JSDoc summary</td></tr><tr><td><code>docs.description</code></td><td><code>string</code></td><td>Absent</td><td>Overrides top-level description, below JSDoc description</td></tr><tr><td><code>docs.tags</code></td><td><code>string[]</code></td><td>Absent</td><td>Merged and deduplicated with top-level tags and the jobs category</td></tr></tbody></table></div>
 <p>This complete definition <strong>replaces the task file above</strong>; do not append a second Job to that file. It requires the registered <code>order</code> Service:</p>
 <div class="rp-codeblock language-typescript"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="typescript"><code><span class="line"><span style="color:var(--shiki-token-comment)">// src/jobs/order/cleanup.ts</span></span>
@@ -214,73 +110,9 @@
 <p><code>leaseTtl</code> is not a handler timeout. Redis renews the lease during execution, so a task may run longer than its TTL. A task override replaces the global Redis default; set one only when its lease policy needs to differ.</p>
 <h3 class="rp-toc-include" id="handler-context"><a href="#handler-context" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Handler context</h3>
 <p><a href="/" class="rp-link" id="job-context"></a></p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Field</th><th>Meaning and use</th></tr></thead><tbody><tr><td><code>app</code></td><td>Ready application, Services and plugin extensions; no HTTP req/res or current user</td></tr><tr><td><code>name</code></td><td>Effective loaded task name, useful for logs or business identity</td></tr><tr><td><code>scheduledAt</code></td><td>Planned point as a Date, not actual start time; useful for delay monitoring or a business idempotency key</td></tr><tr><td><code>signal</code></td><td>Requests cooperative cancellation on shutdown or coordination loss; long handlers keep checking</td></tr><tr><td><code>logger</code></td><td>Application logger; the framework also records task status and duration</td></tr></tbody></table></div>
 <h2 class="rp-toc-include" id="cron-and-timezone"><a href="#cron-and-timezone" class="rp-header-anchor rp-link" aria-hidden="true">#</a>cron and timezone</h2>
 <h3 class="rp-toc-include" id="cron-expressions"><a href="#cron-expressions" class="rp-header-anchor rp-link" aria-hidden="true">#</a>cron expressions</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Format</th><th>Field order</th><th>Example and meaning</th></tr></thead><tbody><tr><td>Five fields</td><td>Minute, hour, day, month, weekday</td><td><code>0 3 * * *</code>: daily at 03:00; <code>*/5 * * * *</code>: every five minutes</td></tr><tr><td>Every minute</td><td>Five fields</td><td><code>* * * * *</code>: second 0 of every minute</td></tr><tr><td>Six fields</td><td>Second, minute, hour, day, month, weekday</td><td><code>*/5 * * * * *</code>: every five seconds; <code>0 */5 * * * *</code>: second 0 every five minutes</td></tr><tr><td>Seven fields</td><td>Second, minute, hour, day, month, weekday, year</td><td><code>0 0 9 1 1 * 2027</code>: 09:00 on January 1, 2027</td></tr><tr><td>Weekdays</td><td>Five fields, weekday 1–5</td><td><code>0 9 * * 1-5</code>: Monday–Friday at 09:00</td></tr></tbody></table></div>
 <p>Supported macros: <code>@yearly</code>, <code>@annually</code>, <code>@monthly</code>, <code>@weekly</code>, <code>@daily</code>, <code>@midnight</code>, <code>@hourly</code>. <code>@daily</code> means midnight in the effective timezone. The installed Croner parses calendar extensions such as <code>0 0 L * *</code> (last day of the month), <code>0 0 1W * *</code> (weekday nearest the first), and <code>0 9 * * MON#2</code> (second Monday). Weekday expressions are not a public-holiday calendar.</p>
 <p><strong>Day-of-month and weekday use OR by default.</strong> <code>0 0 1 * MON</code> matches the first of the month or Monday; <code>0 0 1 * +MON</code> uses explicit <code>+</code> for AND. From January 2, 2026 in UTC, their next points are January 5 and June 1 respectively.</p>
@@ -322,53 +154,6 @@
 <p><code>dir</code> is relative to <code>src</code>, so this selects <code>src/tasks/**</code> and the corresponding <code>tasks</code> folder under the compiled root. Do not use <code>src/tasks</code>, absolute paths or <code>..</code>. <code>include</code> <strong>replaces</strong> the default; <code>exclude</code> <strong>adds</strong> to built-in ignores. Globs match actual filenames and do not rewrite <code>**/*.ts</code> to production <code>.js</code>. Include both source/output extensions when needed. <code>include: []</code> discovers nothing.</p>
 <h2 class="rp-toc-include" id="environment-switches-and-global-configuration"><a href="#environment-switches-and-global-configuration" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Environment switches and global configuration</h2>
 <p><a href="/" class="rp-link" id="jobs-options"></a></p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Field</th><th>Type</th><th>Default</th><th>Purpose</th></tr></thead><tbody><tr><td><code>jobs.enabled</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Disable all discovery and scheduling; configuration structure still validates</td></tr><tr><td><code>jobs.dir</code></td><td><code>string</code></td><td><code>&quot;jobs&quot;</code></td><td>Recursive task directory relative to src; cannot escape the project boundary</td></tr><tr><td><code>jobs.include</code></td><td><code>string[]</code></td><td><code>[&quot;**/*.{ts,js,mjs,cjs,mts,cts}&quot;]</code></td><td>Replace include globs; account for emitted extensions; [] selects nothing</td></tr><tr><td><code>jobs.exclude</code></td><td><code>string[]</code></td><td><code>[]</code></td><td>Additional excludes; cannot re-enable built-in ignored files</td></tr><tr><td><code>jobs.timezone</code></td><td><code>string</code></td><td><code>&quot;UTC&quot;</code></td><td>Shared timezone accepted by <code>Intl.DateTimeFormat</code> (IANA names recommended), overridden per task</td></tr><tr><td><code>jobs.redis</code></td><td><code>object</code></td><td>Absent</td><td>Explicit shared Redis coordination; otherwise deployment selects Local/IPC</td></tr></tbody></table></div>
 <p>A full <strong>configuration fragment</strong> can look like this; merge into existing config and normally set only values that differ from defaults:</p>
 <div class="rp-codeblock language-typescript"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="typescript"><code><span class="line"><span style="color:var(--shiki-token-comment)">// src/config/default.ts</span></span>
@@ -386,31 +171,6 @@
 <span class="line"><span style="color:var(--shiki-token-keyword)">export</span><span style="color:var(--shiki-token-keyword)"> default</span><span style="color:var(--shiki-foreground)"> { jobs</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-foreground)"> { enabled</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-constant)"> false</span><span style="color:var(--shiki-foreground)"> } };</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p>Disable one task with its own <code>enabled: false</code>. Global disable skips discovery and imports; per-task disable still imports the module and validates definitions, TTL and names. Neither bypasses configuration validation. The normal <a href="/guide/configuration.html" class="rp-link">profile merge rules</a> apply; a development override does not automatically disable production tasks.</p>
 <h2 class="rp-toc-include" id="cluster-and-multiple-replicas"><a href="#cluster-and-multiple-replicas" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Cluster and multiple replicas</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Deployment</th><th>Minimum configuration</th><th>Coordination scope</th></tr></thead><tbody><tr><td>One application process</td><td>No Redis</td><td>Current process, skipping same-name overlap</td></tr><tr><td>One built-in Cluster</td><td>Configure cluster only</td><td>Workers managed by the current Master, using Master IPC</td></tr><tr><td>Independent processes, PM2 applications, containers or hosts</td><td>Explicit Jobs Redis in every replica when shared coordination is needed</td><td>Same Redis target, effective prefix and task identity</td></tr></tbody></table></div>
 <p>For example, one built-in Cluster with four Workers:</p>
 <div class="rp-codeblock language-typescript"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="typescript"><code><span class="line"><span style="color:var(--shiki-token-comment)">// src/config/production.ts — merge into existing configuration</span></span>
@@ -430,53 +190,6 @@
 <p>Set <code>VEXT_REDIS_URL</code> in every startup environment to the same real shared service, for example <code>redis://redis.internal:6379/0</code>. Replace the illustrative <code>redis.internal</code> hostname. Loopback <code>127.0.0.1</code> is for testing on one machine, not sharing Redis across hosts. An environment URL alone does not activate coordination; <code>jobs.redis</code> must exist. With an environment URL, this is sufficient:</p>
 <div class="rp-codeblock language-typescript"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="typescript"><code><span class="line"><span style="color:var(--shiki-token-keyword)">export</span><span style="color:var(--shiki-token-keyword)"> default</span><span style="color:var(--shiki-foreground)"> { jobs</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-foreground)"> { redis</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-foreground)"> {} } };</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p><a href="/" class="rp-link" id="redis-options"></a></p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Field</th><th>Type</th><th>Default/precedence</th><th>Purpose and scope</th></tr></thead><tbody><tr><td><code>jobs.redis.client</code></td><td>ioredis-compatible object</td><td>Absent; ahead of addresses</td><td>Borrow a caller-managed client; caller owns connection options, errors and shutdown</td></tr><tr><td><code>jobs.redis.url</code></td><td><code>string</code></td><td>Absent; ahead of uri/environment</td><td>Common URL configuration; Jobs owns and closes its connection</td></tr><tr><td><code>jobs.redis.uri</code></td><td><code>string</code></td><td>Absent; below url</td><td>URL alias; normally choose one</td></tr><tr><td><code>jobs.redis.namespace</code></td><td><code>string</code></td><td>Project package name, profile and runtime mode</td><td>Usually omit for replicas of one app; set for deliberate business isolation</td></tr><tr><td><code>jobs.redis.keyPrefix</code></td><td><code>string</code></td><td>Derived from namespace</td><td>Full logical-prefix override, ahead of namespace; usually unnecessary</td></tr><tr><td><code>jobs.redis.leaseTtl</code></td><td><code>number</code></td><td><code>30000</code> milliseconds</td><td>Default Redis running lease, overridden per task; safe integer at least <code>1000</code></td></tr></tbody></table></div>
 <p>Connection precedence is <strong>client &gt; url &gt; uri &gt; VEXT_REDIS_URL &gt; REDIS_URL</strong>. Invalid clients do not fall back to a URL. An explicitly empty url does not fall through to the environment. With active tasks, a missing usable Redis target or failed initialization rejects startup.</p>
 <p><a href="/" class="rp-link" id="automatic-namespace"></a></p>
@@ -499,43 +212,6 @@
 <p>Effective lease precedence is <strong>Job.leaseTtl &gt; jobs.redis.leaseTtl &gt; 30000 ms</strong>. Set <code>leaseTtl: 60_000</code> in an existing definition to override the 30-second global example; other tasks keep inheriting it. Changing TTL does not require a new task name or prefix.</p>
 <p>Execution renews the lease, so long tasks need not set TTL to their total duration. Local/IPC does not use Redis TTL but still validates it. TTL cannot force-stop a handler. <code>shutdown.timeout</code> is in <strong>seconds</strong>, shared across the whole application&#x27;s shutdown, not a separate timeout for each Job.</p>
 <h2 class="rp-toc-include" id="overlap-failure-and-shutdown"><a href="#overlap-failure-and-shutdown" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Overlap, failure and shutdown</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Situation</th><th>Framework behavior and business action</th></tr></thead><tbody><tr><td>Previous same-name task is still running</td><td>Skip this point without queuing; other tasks may run concurrently</td></tr><tr><td>Handler throws</td><td>Log failure; later future periods continue without retry</td></tr><tr><td>Cross-period delay or downtime</td><td>Skip old points, without catch-up</td></tr><tr><td>Redis claim fails</td><td>Skip the point without fallback; healthy instances that have not lost a lease may try future points</td></tr><tr><td>Renewal fails, arrives late or expires</td><td>Quarantine all new admissions in that Worker, request cancellation and shut down/replace; reconnect cannot restore eligibility</td></tr><tr><td>Application shutdown</td><td>Stop triggers/admissions, request cancellation, wait within one shared budget, then clean coordinator and business dependencies</td></tr><tr><td>Built-in Master channel disconnects</td><td>Stop new tasks, request cancellation and close; no Local fallback</td></tr></tbody></table></div>
 <p>In a healthy coordination domain, a same-name task receives at most one execution qualification per scheduled point. A crash after acceptance can lose work. Quick completion or lease expiry does not make a consumed point reclaimable. IPC state does not persist across a new Master. Network partitions, lost Redis state and handlers ignoring cancellation cannot promise exactly-once side effects. Use business unique keys/transactions for idempotency; reliable delivery, history and progress belong in business storage or a separate queue.</p>
 <p>With enabled Jobs, necessary onReady failure rejects and cleans up startup so tasks cannot use unready dependencies. With no active Jobs, existing logged isolation remains. Observational app:ready callbacks are not necessary initialization. Development changes to task files or already loaded dependencies cold-restart the application after the old scheduler closes, including custom directories.</p>
@@ -584,51 +260,6 @@
 <p>Then verify at least one future point through real application startup. Built-in IPC requires real Master/Worker tests; independent replicas require real shared Redis tests. The helper cannot replace either. Use real scheduled time with real Redis, rather than a controlled 1970 timestamp.</p>
 <p>Startup logs include discovered/enabled/disabled counts and mode. Execution logs include name, scheduledAt, PID/Worker, startedAt, duration, status and skipReason. nextRunAt is only the next calculated point, never a promise of successful execution. Redis clock-skew diagnostics report RTT and an offset interval without adjusting system clocks; keep replica clocks synchronized.</p>
 <h2 class="rp-toc-include" id="troubleshooting"><a href="#troubleshooting" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Troubleshooting</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Symptom</th><th>Checks and action</th></tr></thead><tbody><tr><td>No tasks discovered</td><td>Check jobs.enabled, the src-relative directory, include/exclude and actual emitted extensions</td></tr><tr><td>Tasks found but not running</td><td>Check per-task switch, Cron/timezone, next future point, necessary initialization and activation errors</td></tr><tr><td>One built-in Cluster appears to need Redis</td><td>Jobs does not require it; check explicit jobs.redis or whether there are independent applications</td></tr><tr><td>Independent replicas execute duplicates</td><td>Check shared Redis/effective prefix, stable task names, profile/mode and mixed old definitions</td></tr><tr><td>Long task misses some points</td><td>Same-name overlap skips points; TTL renews and is not a handler deadline</td></tr><tr><td>Worker remains ineligible after Redis recovery</td><td>A Worker that lost a lease needs shutdown/replacement or restart; reconnection alone cannot revive it</td></tr><tr><td>Static Docs/MCP reports unknown</td><td>Use a recognizable default definition and check dependencies/dynamic fields; unknown proves neither live failure nor success</td></tr><tr><td>Changes still use old task logic</td><td>Check completion of development cold restart; rebuild and replace production processes</td></tr><tr><td>Need to run a task manually</td><td>Run-now is not supported; keep the handler thin and call a Service method, then invoke that Service directly from an admin route or script</td></tr></tbody></table></div>
 <p>Continue with the <a href="/api/jobs.html" class="rp-link">API</a>, <a href="/specification/jobs.html" class="rp-link">execution contract</a>, <a href="/guide/deployment.html" class="rp-link">deployment</a> and <a href="/guide/testing.html#testing-jobs" class="rp-link">testing</a>.</p><!--/$--></div><footer class="rp-doc-footer"><div class="rp-doc-footer__edit"><div class="rp-last-updated"><p>Last Updated<!-- -->: <span>10/23/2026, 9:48:50 AM</span></p></div></div><div class="rp-doc-footer__divider"></div><div class="rp-prev-next-page"><a href="/guide/services.html" class="rp-prev-next-page__item rp-prev-next-page__prev rp-link"><span class="rp-prev-next-page__item__desc">Previous page</span><span class="rp-prev-next-page__item__title"><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon rp-prev-next-page__rotate_180"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg><span>Services</span></span></a><a href="/guide/middleware.html" class="rp-prev-next-page__item rp-prev-next-page__next rp-link"><span class="rp-prev-next-page__item__desc">Next page</span><span class="rp-prev-next-page__item__title"><span>Middleware</span><svg width="1em" height="1em" viewBox="0 0 32 32" class="rp-prev-next-page__icon"><path fill="currentColor" d="M22 16 12 26l-1.4-1.4 8.6-8.6-8.6-8.6L12 6z"></path></svg></span></a></div></footer></main></div><aside class="rp-doc-layout__outline rp-scrollbar"><div class="rp-outline"><div class="rp-outline__title">ON THIS PAGE<svg width="14" height="14" class="rp-progress-circle"><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-divider-light)" stroke-width="2"></circle><circle cx="7" cy="7" r="6" stroke-linecap="round" fill="none" stroke="var(--rp-c-brand)" stroke-width="2" stroke-dasharray="37.69911184307752" stroke-dashoffset="37.69911184307752" transform="rotate(-90 7 7)" style="transition:stroke-dashoffset 0.3s"></circle></svg></div><nav class="rp-outline__toc rp-scrollbar"><a href="#create-your-first-task" class="rp-toc-item rp-link" title="Create your first task" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Create your first task</span></a><a href="#calling-services-and-cooperative-cancellation" class="rp-toc-item rp-link" title="Calling Services and cooperative cancellation" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Calling Services and cooperative cancellation</span></a><a href="#complete-job-configuration" class="rp-toc-item rp-link" title="Complete Job configuration" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Complete Job configuration</span></a><a href="#handler-context" class="rp-toc-item rp-link" title="Handler context" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Handler context</span></a><a href="#cron-and-timezone" class="rp-toc-item rp-link" title="cron and timezone" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">cron and timezone</span></a><a href="#cron-expressions" class="rp-toc-item rp-link" title="cron expressions" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">cron expressions</span></a><a href="#schedule-category-and-future-points" class="rp-toc-item rp-link" title="Schedule category and future points" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Schedule category and future points</span></a><a href="#discovery-exports-and-names" class="rp-toc-item rp-link" title="Discovery, exports and names" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Discovery, exports and names</span></a><a href="#custom-directory-and-filters" class="rp-toc-item rp-link" title="Custom directory and filters" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Custom directory and filters</span></a><a href="#environment-switches-and-global-configuration" class="rp-toc-item rp-link" title="Environment switches and global configuration" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Environment switches and global configuration</span></a><a href="#cluster-and-multiple-replicas" class="rp-toc-item rp-link" title="Cluster and multiple replicas" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Cluster and multiple replicas</span></a><a href="#independent-replicas-sharing-redis" class="rp-toc-item rp-link" title="Independent replicas sharing Redis" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Independent replicas sharing Redis</span></a><a href="#per-task-lease-overrides" class="rp-toc-item rp-link" title="Per-task lease overrides" style="padding-left:12px" data-depth="1"><span class="rp-toc-item__text rp-doc">Per-task lease overrides</span></a><a href="#overlap-failure-and-shutdown" class="rp-toc-item rp-link" title="Overlap, failure and shutdown" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Overlap, failure and shutdown</span></a><a href="#documentation-and-mcp" class="rp-toc-item rp-link" title="Documentation and MCP" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Documentation and MCP</span></a><a href="#testing-and-acceptance" class="rp-toc-item rp-link" title="Testing and acceptance" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Testing and acceptance</span></a><a href="#troubleshooting" class="rp-toc-item rp-link" title="Troubleshooting" style="padding-left:0" data-depth="0"><span class="rp-toc-item__text rp-doc">Troubleshooting</span></a></nav><div class="rp-outline__divider"></div><div class="rp-outline__bottom"></div></div></aside></div></div>
     <div id="__rspress_modal_container"></div>

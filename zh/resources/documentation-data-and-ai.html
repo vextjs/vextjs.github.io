@@ -5,12 +5,12 @@
 <title>文档数据与 AI - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-f1d03d1f17d6.adec5b520d.js" as="script">
+<link rel="preload" href="/static/js/async/route-f1d03d1f17d6.53a2e2a2b0.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -37,51 +37,6 @@
 <p>本页面向搜索、AI 回答和未来知识图谱的开发者。先选资产，再按身份与快照读取，最后验证回答边界。当前交付文档侧合同，不表示已经实现 Capability Graph 或项目合规检查。</p>
 <h2 class="rp-toc-include" id="公开机器可读资产"><a href="#公开机器可读资产" class="rp-header-anchor rp-link" aria-hidden="true">#</a>公开机器可读资产</h2>
 <p>以下链接为正式站点地址。中文预览阶段应读取对应本地构建中的文件，不假定线上已部署当前改造；接入时先检查实际 schemaVersion、rollout 与 verification。</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>资产</th><th>用途</th></tr></thead><tbody><tr><td><a href="https://devcodex-labs.github.io/vextjs/docs-manifest.json" target="_blank" rel="noopener noreferrer" class="rp-link"><code>docs-manifest.json</code></a></td><td>vext.docs-manifest/v2；文档身份、角色、语言、URL、源文件 hash 与关系索引。</td></tr><tr><td><a href="https://devcodex-labs.github.io/vextjs/capabilities.json" target="_blank" rel="noopener noreferrer" class="rp-link"><code>capabilities.json</code></a></td><td>既有 v1 能力摘要与 non-goal；非完整能力定义或图谱，需再读对应细节和运行限制。</td></tr><tr><td><a href="https://devcodex-labs.github.io/vextjs/ai-gold-questions.json" target="_blank" rel="noopener noreferrer" class="rp-link"><code>ai-gold-questions.json</code></a></td><td>问题及所需文档/路由、禁止声称的边界；用于回答回归，结构校验不等于语义正确。</td></tr><tr><td><a href="https://devcodex-labs.github.io/vextjs/zh/llms.txt" target="_blank" rel="noopener noreferrer" class="rp-link"><code>zh/llms.txt</code></a></td><td>面向语言模型和文档工具的简体中文精选入口；它是索引，不是 crawler 控制文件。</td></tr><tr><td><a href="https://devcodex-labs.github.io/vextjs/zh/llms-full.txt" target="_blank" rel="noopener noreferrer" class="rp-link"><code>zh/llms-full.txt</code></a></td><td>完整简体中文 URL 与摘要索引：每个公开中文文档页只出现一次。</td></tr><tr><td><a href="https://devcodex-labs.github.io/vextjs/llms.txt" target="_blank" rel="noopener noreferrer" class="rp-link"><code>llms.txt</code></a></td><td>默认英文精选入口，与简体中文内容隔离。</td></tr><tr><td><a href="https://devcodex-labs.github.io/vextjs/llms-full.txt" target="_blank" rel="noopener noreferrer" class="rp-link"><code>llms-full.txt</code></a></td><td>完整英文 URL 与摘要索引：每个公开英文文档页只出现一次。</td></tr><tr><td><a href="https://devcodex-labs.github.io/vextjs/docs-events.schema.json" target="_blank" rel="noopener noreferrer" class="rp-link"><code>docs-events.schema.json</code></a></td><td>可选的隐私保护事件合同；VextJS 没有启用 collector。</td></tr><tr><td><a href="https://devcodex-labs.github.io/vextjs/docs-dashboard-definition.json" target="_blank" rel="noopener noreferrer" class="rp-link"><code>docs-dashboard-definition.json</code></a></td><td>供未来自行选择合规 collector 的站点所有者使用的指标定义和采集边界。</td></tr></tbody></table></div>
 <p>另外，构建生成 <a href="https://devcodex-labs.github.io/vextjs/spec-rules.json" target="_blank" rel="noopener noreferrer" class="rp-link"><code>spec-rules.json</code></a>，schemaVersion 为 vext.spec-rules/v1，由 Specification 正文投影规则身份、等级和链接。</p>
 <p>manifest、rules 与 llms 索引在站点构建后生成，不含构建时间戳；固定文档源、构建合同、导航、问题集、依赖锁及站点配置时输出可重复。capabilities、问题集与度量合同是公开源资产，不应将它们误认为全部从正文自动提取。</p>
@@ -96,43 +51,6 @@ locale 的精确覆盖。</p>
 塞入模型上下文。</p>
 <h2 class="rp-toc-include" id="文档身份与角色"><a href="#文档身份与角色" class="rp-header-anchor rp-link" aria-hidden="true">#</a>文档身份与角色</h2>
 <p>manifest.entries 的核心字段：</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>字段</th><th>含义与消费方式</th></tr></thead><tbody><tr><td>docId + locale</td><td>精确唯一键；如 guide.routing + zh，不按标题猜测</td></tr><tr><td>role</td><td>specification / guide / reference / example / troubleshooting / resource</td></tr><tr><td>route / canonicalUrl</td><td>路由与该构建的权威公开地址，消费者直接读取</td></tr><tr><td>sourcePath / contentHash</td><td>源路径及原始文档内容 SHA-256，标识本次读到的版本</td></tr><tr><td>title / summary</td><td>检索展示信息；摘要不是完整操作要求</td></tr><tr><td>relatedDocuments</td><td>{ docId, locale, canonicalUrl } 数组，表达内部出链与入链的并集</td></tr><tr><td>audience / appliesTo / stability</td><td>文档元数据，当前含路径/版本通道推导；不表示某功能已实测或项目符合规范</td></tr></tbody></table></div>
 <p>默认 docId 由去 locale 的相对 .md/.mdx 路径生成，例如 api/config.md → api.config；嵌套 index 保留其身份，首页为 index。页面移动时可用 Frontmatter docId 保留身份，不能复用旧 ID 表达无关内容。role 默认按目录分配，首页与 Benchmark 为 resource；前端边界页显式为 specification，排障页可覆盖为 troubleshooting。</p>
 <p>同一逻辑页面的双语记录共享 docId 与 role；语言记录仍须分别取用。相对链接继承源文档位置，绝对 /guide/... 指向英文，中文应使用 /zh/guide/...。relatedDocuments 只保留文档关联并集，不保留有向依赖语义；不能据此生成 requires、conflicts、implements 等能力关系。</p>
@@ -147,72 +65,10 @@ locale 的精确覆盖。</p>
 <p>例：需要校验与业务边界时，在 zh locale 中读取 docId=specification.validation-and-contracts，并在同一快照的 rules 中查找 id=VEXT-CONTRACT-001，确认 docId 相同后使用 ruleUrl。正文见<a href="/zh/specification/validation-and-contracts.html#vext-contract-001" class="rp-link">校验与数据契约</a>。</p>
 <h2 class="rp-toc-include" id="同一快照与阶段"><a href="#同一快照与阶段" class="rp-header-anchor rp-link" aria-hidden="true">#</a>同一快照与阶段</h2>
 <p>manifest 和 rules 顶层共享 documentationRevision、rollout、verification、frameworkVersion。documentationRevision 是源路径/内容 hash 及相关构建合同输入的 SHA-256；框架版本号不能代替文档修订号。任何一边的 revision 不同都不能联接，即使 docId 恰好相同。frameworkVersion 来自当前源码树的 package manifest；它和站点通道均不能证明未发布文档快照描述的全部行为已进入公开安装包。将页面作为特定版本的证据前，先核对已安装版本的发布说明或源码身份。</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>项目</th><th>接入要求</th></tr></thead><tbody><tr><td>rollout=zh-routing-pilot</td><td>中文路由试点，只能本地/开发审阅</td></tr><tr><td>rollout=zh-complete</td><td>中文完整阶段，英文仍可待翻译；不能声称完整双语镜像通过</td></tr><tr><td>rollout=final</td><td>双语收口阶段，仍要核对完整验证结果</td></tr><tr><td>verification.scope=page</td><td>单篇检查；带 sourcePath，不等于全站验收</td></tr><tr><td>verification.scope=stage</td><td>整阶段检查；只有 final + stage 且发布门禁通过才可正式发布</td></tr></tbody></table></div>
 <p>两种中文阶段及任何 page 范围均不可发布。开发图谱消费逻辑时可显式使用中文阶段快照，但应保留该限制；不要把 manifest 中存在英文条目理解成英文内容已按本轮复审。</p>
 <p>建议引用顺序：先验证 schema 和阶段/范围 → 确认两份 revision 相等 → 用 (docId, locale) 唯一定位 → 如引用规则，再校验 (id, locale) 与 docId → 读取该版本正文与规则 URL。缺文档、错语言、失效规则或混快照均应显式失败，不静默切换语言或猜测近似页面。</p>
 <h2 class="rp-toc-include" id="未来知识图谱如何接入"><a href="#未来知识图谱如何接入" class="rp-header-anchor rp-link" aria-hidden="true">#</a>未来知识图谱如何接入</h2>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>信息</th><th>责任来源</th></tr></thead><tbody><tr><td>解释、步骤、例子和已知限制</td><td>website/docs 正文</td></tr><tr><td>稳定文档引用</td><td>manifest v2 的 docId/locale 与 URL</td></tr><tr><td>框架规则身份</td><td>Specification Rule ID / spec-rules.json</td></tr><tr><td>能力定义、能力关系、机器 whenToUse</td><td>未来 Capability Definition，当前未实现</td></tr><tr><td>项目实际使用了什么</td><td>未来/对应 Project Inspector 的项目证据，不从官网说明推定</td></tr><tr><td>项目代码是否合规</td><td>Compliance / Diagnostics，不由文档链接直接证明</td></tr></tbody></table></div>
 <p>文档侧准备度要求身份可解析、答案有正文支撑、默认与失败边界明确、规则/链接有效、产物同快照。它不是“框架所有运行缺陷已关闭”或“项目已经具备某能力”的认证。例如配置声明但未接入的前端选项、外部插件 peer 兼容前提和历史 Benchmark 都必须连同限制引用。</p>
 <p>不在 Markdown 增加 capability ID 或维护第二份机器 whenToUse，不将现有 capabilities.json 扩写成图谱，也不通过复制/迁移 Knowledge 来接入。未来消费者应引用本站正文和稳定标识，并拥有自己的能力契约。</p>

@@ -5,12 +5,12 @@
 <title>Built-in HTTP client (app.fetch) - VextJS</title>
 <script>{;var defaultLang = "en", langs = ["en","zh"];if (!/bot|spider|crawl|lighthouse/i.test(window.navigator.userAgent)) {;var firstVisitKey = 'rspress-visited', visited = localStorage.getItem(firstVisitKey);if (!visited) {;localStorage.setItem(firstVisitKey, '1');var targetLang = window.navigator.language.split('-')[0], { pathname, search } = window.location, pathSegments = pathname.split('/').filter(Boolean), currentLang = langs.includes(pathSegments[0]) ? pathSegments[0] : defaultLang;if (langs.includes(targetLang) && targetLang !== currentLang) {;var newPathSegments = pathSegments.slice();if (targetLang === defaultLang) {;newPathSegments.splice(0, 1);} else if (currentLang === defaultLang) {;newPathSegments.splice(0, 0, targetLang);} else {;newPathSegments[0] = targetLang;};;var newPathname = '/' + newPathSegments.join('/'), trailingSlash = newPathname !== '/' && pathname.endsWith('/') ? '/' : '';window.location.replace(newPathname + trailingSlash + search);};};};}</script>
 <link href="/static/css/styles.01601cd307.css" rel="stylesheet">
-<link rel="preload" href="/static/js/async/route-db08816767ce.322e53e019.js" as="script">
+<link rel="preload" href="/static/js/async/route-db08816767ce.0c1e6b27fd.js" as="script">
 <script defer src="/static/js/styles.cd7c6bfd1d.js"></script>
 <script defer src="/static/js/lib-react.a6847cff74.js"></script>
 <script defer src="/static/js/lib-router.c3fe80097a.js"></script>
 <script defer src="/static/js/3618.e6fd1316eb.js"></script>
-<script defer src="/static/js/index.b9dbfec266.js"></script>
+<script defer src="/static/js/index.788c155ca2.js"></script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="generator" content="Rspress v2.0.19">
 <meta name="google-site-verification" content="eYbt9ZyPTFQHdpEJ8Iujlb9ndhmAcMlstxZd6106840">
@@ -37,43 +37,6 @@
 <h2 class="rp-toc-include" id="function-overview"><a href="#function-overview" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Function overview</h2>
 <p>Production and development initialize <code>app.fetch</code> before user-plugin setup, Service constructors and route factories. Plugin setup, Service constructors and <code>onReady</code> callbacks registered on a real app can use <code>app.fetch.create()</code>. The route factory argument has the bound-method limitation described below, so handlers should use <code>req.app.fetch</code>. Later outbound calls also use logger wrappers installed through <code>app.setLogger()</code>.</p>
 <p><code>req.signal</code> is cancelled on an interrupted request, a premature disconnect, or a route timeout. Receiving a complete POST body and completing a normal response do not cancel it; <code>req.onClose()</code> still performs cleanup on completion or disconnect. For ordinary <code>app.fetch()</code>, <code>timeout</code> covers obtaining response headers, not the subsequent <code>response.text()</code> or <code>response.json()</code> call. Proxy and streaming calls follow their own cancellation and timeout contracts.</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Capabilities</th><th>Description</th></tr></thead><tbody><tr><td><strong>requestId propagation</strong></td><td>Automatically read <code>requestId</code> from <code>requestContext</code> and inject it into the <code>x-request-id</code> header of outbound requests to achieve cross-service request tracking</td></tr><tr><td><strong>Timeout Control</strong></td><td>Based on <code>AbortController</code> + <code>setTimeout</code>, supports global default + single request override</td></tr><tr><td><strong>AUTO-RETRY</strong></td><td>Automatically retry on 5xx or network error only for idempotent methods (GET/HEAD/OPTIONS/PUT/DELETE)</td></tr><tr><td><strong>Structured Log</strong></td><td>Automatically record outbound requests to method/url/status/duration/requestId, unified with <code>app.logger</code></td></tr><tr><td><strong>Shortcut methods</strong></td><td><code>get</code> / <code>post</code> / <code>put</code> / <code>patch</code> / <code>delete</code> shortcut calls</td></tr><tr><td><strong>create() factory</strong></td><td>Create a preconfigured sub-client (fixed baseURL + default headers), suitable for docking multiple microservices</td></tr><tr><td><strong>proxy proxy</strong></td><td>Configure the upstream target through <code>config.fetch.proxy[]</code>, and directly transparently transmit the response through <code>app.fetch.proxy.userService(req, res, options)</code> in routing</td></tr></tbody></table></div>
 <h2 class="rp-toc-include" id="basic-usage"><a href="#basic-usage" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Basic usage</h2>
 <p>Start with the TypeScript API-only project from <a href="/guide/quick-start.html" class="rp-link">Quick Start</a>. Keep its package.json, tsconfig.json and scripts, merge this config and add the route. A separate route in the same process simulates an upstream without an external test API. For deployment, replace <code>fetchDemoBaseURL</code> with the internal service URL.</p>
@@ -174,56 +137,6 @@ The factory argument of <code>defineRoutes((app) =&gt; ...)</code> binds functio
 <h3 class="rp-toc-include" id="delete"><a href="#delete" class="rp-header-anchor rp-link" aria-hidden="true">#</a>DELETE</h3>
 <div class="rp-codeblock language-typescript"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="typescript"><code><span class="line"><span style="color:var(--shiki-token-keyword)">const</span><span style="color:var(--shiki-token-constant)"> response</span><span style="color:var(--shiki-token-keyword)"> =</span><span style="color:var(--shiki-token-keyword)"> await</span><span style="color:var(--shiki-token-constant)"> app</span><span style="color:var(--shiki-token-function)">.</span><span style="color:var(--shiki-token-constant)">fetch</span><span style="color:var(--shiki-token-function)">.delete</span><span style="color:var(--shiki-foreground)">(</span><span style="color:var(--shiki-token-string-expression)">`https://api.example.com/users/</span><span style="color:var(--shiki-token-keyword)">${</span><span style="color:var(--shiki-foreground)">id</span><span style="color:var(--shiki-token-keyword)">}</span><span style="color:var(--shiki-token-string-expression)">`</span><span style="color:var(--shiki-foreground)">);</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <h3 class="rp-toc-include" id="list-of-method-signatures"><a href="#list-of-method-signatures" class="rp-header-anchor rp-link" aria-hidden="true">#</a>List of method signatures</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Method</th><th>Signature</th><th>Description</th></tr></thead><tbody><tr><td><code>app.fetch(input, init?)</code></td><td><code>(input: string | URL | Request, init?: VextFetchInit) =&gt; Promise&lt;Response&gt;</code></td><td>Universal call (compatible with native fetch)</td></tr><tr><td><code>app.fetch.get(url, init?)</code></td><td><code>(url: string, init?: VextFetchInit) =&gt; Promise&lt;Response&gt;</code></td><td>GET request</td></tr><tr><td><code>app.fetch.post(url, body?, init?)</code></td><td><code>(url: string, body?: unknown, init?: VextFetchInit) =&gt; Promise&lt;Response&gt;</code></td><td>POST request, body automatically serialized</td></tr><tr><td><code>app.fetch.put(url, body?, init?)</code></td><td><code>(url: string, body?: unknown, init?: VextFetchInit) =&gt; Promise&lt;Response&gt;</code></td><td>PUT request, body is automatically serialized</td></tr><tr><td><code>app.fetch.patch(url, body?, init?)</code></td><td><code>(url: string, body?: unknown, init?: VextFetchInit) =&gt; Promise&lt;Response&gt;</code></td><td>PATCH request, body automatically serialized</td></tr><tr><td><code>app.fetch.delete(url, init?)</code></td><td><code>(url: string, init?: VextFetchInit) =&gt; Promise&lt;Response&gt;</code></td><td>DELETE request</td></tr><tr><td><code>app.fetch.create(options)</code></td><td><code>(options: VextFetchClientOptions) =&gt; VextFetchClient</code></td><td>Create subclient (without proxy)</td></tr><tr><td><code>app.fetch.proxy.&lt;name&gt;(req,res,options)</code></td><td><code>(req, res, options) =&gt; Promise&lt;void&gt;</code></td><td>Configure the request proxy and transparently transmit the response</td></tr></tbody></table></div>
 <h2 class="rp-toc-include" id="configuration"><a href="#configuration" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Configuration</h2>
 <h3 class="rp-toc-include" id="global-configuration-configfetch"><a href="#global-configuration-configfetch" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Global configuration (config.fetch)</h3>
@@ -253,47 +166,6 @@ The factory argument of <code>defineRoutes((app) =&gt; ...)</code> binds functio
 <span class="line"><span style="color:var(--shiki-foreground)">    ]</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">  }</span><span style="color:var(--shiki-token-punctuation)">,</span></span>
 <span class="line"><span style="color:var(--shiki-foreground)">};</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Configuration item</th><th>Type</th><th>Default value</th><th>Description</th></tr></thead><tbody><tr><td><code>timeout</code></td><td><code>number</code></td><td><code>10000</code></td><td>Global default request timeout (milliseconds)</td></tr><tr><td><code>retry</code></td><td><code>number</code></td><td><code>0</code></td><td>Default number of retries (only idempotent methods take effect)</td></tr><tr><td><code>retryDelay</code></td><td><code>number | (attempt) =&gt; number</code></td><td><code>1000</code></td><td>Default retry interval (milliseconds), supports function form</td></tr><tr><td><code>propagateHeaders</code></td><td><code>string[]</code></td><td><code>[]</code></td><td>A list of header names that need to be automatically passed through from inbound requests to outbound requests</td></tr><tr><td><code>proxy</code></td><td><code>VextFetchProxyTargetConfig[]</code></td><td><code>[]</code></td><td>List of upstream targets for <code>app.fetch.proxy.&lt;name&gt;()</code></td></tr></tbody></table></div>
 <div class="rp-callout rp-callout--warning"><div class="rp-callout__title">Timer bounds</div><div class="rp-callout__content"><p>
 <code>retry</code> must be a non-negative integer counting extra attempts. <code>timeout</code> must be a finite positive number no greater than <code>2147483647</code> milliseconds. <code>retryDelay</code> must be finite and non-negative, also no greater than <code>2147483647</code> milliseconds. Function-form return values are checked before each native timer is created; invalid values fail fast.</p></div></div>
@@ -309,47 +181,6 @@ The independent request metadata middleware reads configured names from inbound 
 <span class="line"><span style="color:var(--shiki-foreground)">});</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <h4 class="rp-toc-include" id="all-vextfetchinit-fields"><a href="#all-vextfetchinit-fields" class="rp-header-anchor rp-link" aria-hidden="true">#</a>All VextFetchInit fields</h4>
 <p><code>VextFetchInit</code> inherits from the standard <code>RequestInit</code> and adds:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Field</th><th>Type</th><th>Default Value</th><th>Description</th></tr></thead><tbody><tr><td><code>timeout</code></td><td><code>number</code></td><td>Global <code>config.fetch.timeout</code></td><td>Request timeout in milliseconds</td></tr><tr><td><code>retry</code></td><td><code>number</code></td><td>Global <code>config.fetch.retry</code></td><td>Number of retries for idempotent methods</td></tr><tr><td><code>retryDelay</code></td><td><code>number | (attempt: number) =&gt; number</code></td><td>Global <code>config.fetch.retryDelay</code></td><td>Retry interval; a function can implement exponential backoff</td></tr><tr><td><code>propagateRequestId</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Whether to inject <code>x-request-id</code> automatically; configured <code>propagatedHeaders</code> are still forwarded when this is disabled</td></tr><tr><td><code>propagateHeaders</code></td><td><code>string[]</code></td><td>—</td><td>Type-only field; the current implementation does not read this per-request option, so it cannot add or filter propagated headers</td></tr></tbody></table></div>
 <div class="rp-callout rp-callout--tip"><div class="rp-callout__title">priority</div><div class="rp-callout__content"><p>
 Single request <code>init.timeout</code> &gt; <code>options.timeout</code> of <code>create()</code> &gt; Global <code>config.fetch.timeout</code></p></div></div>
@@ -442,47 +273,6 @@ Single request <code>init.timeout</code> &gt; <code>options.timeout</code> of <c
 <span class="line"><span style="color:var(--shiki-foreground)">});</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <p>These upstream examples read unwrapped JSON such as <code>{ id }</code>. If an upstream enables VextJS response wrapping, read its <code>data</code>. Supply <code>serviceToken</code> in your application config; see <a href="/guide/plugins.html" class="rp-link">Plugins</a> for <code>app.extend()</code> typing.</p>
 <h3 class="rp-toc-include" id="vextfetchclientoptions"><a href="#vextfetchclientoptions" class="rp-header-anchor rp-link" aria-hidden="true">#</a>VextFetchClientOptions</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td><code>baseURL</code></td><td><code>string</code></td><td>✅</td><td>Base URL joined with request paths</td></tr><tr><td><code>headers</code></td><td><code>Record&lt;string, string&gt;</code></td><td>❌</td><td>Default headers merged with per-request headers</td></tr><tr><td><code>timeout</code></td><td><code>number</code></td><td>❌</td><td>Subclient default timeout</td></tr><tr><td><code>retry</code></td><td><code>number</code></td><td>❌</td><td>Subclient default retry count</td></tr><tr><td><code>retryDelay</code></td><td><code>number | (attempt: number) =&gt; number</code></td><td>❌</td><td>Subclient default retry delay</td></tr></tbody></table></div>
 <div class="rp-callout rp-callout--info"><div class="rp-callout__title">Nested create</div><div class="rp-callout__content"><p>
 A subclient can call <code>create()</code> again, but the current implementation reuses its parent factory. Do not assume it inherits that subclient&#x27;s headers, timeout, retry or baseURL. Pass values that must be retained explicitly:</p><div class="rp-codeblock language-typescript"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="typescript"><code><span class="line"><span style="color:var(--shiki-token-keyword)">const</span><span style="color:var(--shiki-token-constant)"> apiClient</span><span style="color:var(--shiki-token-keyword)"> =</span><span style="color:var(--shiki-token-constant)"> app</span><span style="color:var(--shiki-token-function)">.</span><span style="color:var(--shiki-token-constant)">fetch</span><span style="color:var(--shiki-token-function)">.create</span><span style="color:var(--shiki-foreground)">({ baseURL</span><span style="color:var(--shiki-token-keyword)">:</span><span style="color:var(--shiki-token-string-expression)"> &quot;https://api.example.com&quot;</span><span style="color:var(--shiki-foreground)"> });</span></span>
@@ -592,88 +382,8 @@ A subclient can call <code>create()</code> again, but the current implementation
 <p>Retry requires an idempotent method (GET / HEAD / OPTIONS / PUT / DELETE), a replayable body and remaining attempts. POST / PATCH do not retry. A Request with an original body not replaced by replayable <code>init.body</code>, or a streaming body, does not retry. The upstream service still determines whether the business operation is truly idempotent.</p>
 <h3 class="rp-toc-include" id="list-of-idempotent-methods"><a href="#list-of-idempotent-methods" class="rp-header-anchor rp-link" aria-hidden="true">#</a>List of idempotent methods</h3>
 <p>The following methods are considered idempotent and allow automatic retries:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Method</th><th style="text-align:center">Idempotent</th><th style="text-align:center">Retryable</th></tr></thead><tbody><tr><td>GET</td><td style="text-align:center">✅</td><td style="text-align:center">✅</td></tr><tr><td>HEAD</td><td style="text-align:center">✅</td><td style="text-align:center">✅</td></tr><tr><td>OPTIONS</td><td style="text-align:center">✅</td><td style="text-align:center">✅</td></tr><tr><td>PUT</td><td style="text-align:center">✅</td><td style="text-align:center">✅</td></tr><tr><td>DELETE</td><td style="text-align:center">✅</td><td style="text-align:center">✅</td></tr><tr><td>POST</td><td style="text-align:center">❌</td><td style="text-align:center">❌</td></tr><tr><td>PATCH</td><td style="text-align:center">❌</td><td style="text-align:center">❌</td></tr></tbody></table></div>
 <h3 class="rp-toc-include" id="trigger-conditions"><a href="#trigger-conditions" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Trigger conditions</h3>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Condition</th><th style="text-align:center">Whether to retry</th><th>Description</th></tr></thead><tbody><tr><td>HTTP 5xx response</td><td style="text-align:center">✅</td><td>Server error, retry may restore</td></tr><tr><td>Network error (connection failure, DNS resolution failure, etc.)</td><td style="text-align:center">✅</td><td>Transient network problem, retry may succeed</td></tr><tr><td>HTTP 4xx response</td><td style="text-align:center">❌</td><td>Client error, retrying is meaningless</td></tr><tr><td>Internal timeout (<code>TimeoutError</code>)</td><td style="text-align:center">❌</td><td>Throw <code>Error</code> directly without retrying</td></tr><tr><td>Non-idempotent method (POST / PATCH)</td><td style="text-align:center">❌</td><td>Do not retry any errors to avoid repeated side effects</td></tr></tbody></table></div>
 <h3 class="rp-toc-include" id="retry-decision-process"><a href="#retry-decision-process" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Retry decision process</h3>
 <div class="rp-codeblock language-txt"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="txt"><code><span class="line"><span>request issued</span></span>
@@ -696,31 +406,6 @@ A subclient can call <code>create()</code> again, but the current implementation
 <span class="line"><span>        └── Throw Error directly ❌ (without retrying)</span></span></code></pre></div><div class="rp-code-button-group"><button class="rp-code-button-group__button rp-code-wrap-button" title="Toggle code wrap" aria-label="Toggle code wrap"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrapped"><path fill="currentColor" d="M21 5H3v2h18zM3 19h7v-2H3zm0-6h15c1 0 2 .43 2 2s-1 2-2 2h-2v-2l-4 3 4 3v-2h2c2.95 0 4-1.27 4-4 0-2.72-1-4-4-4H3z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-button-group__icon--wrap"><path fill="currentColor" d="M16 7H3V5h13zM3 19h13v-2H3zm19-7-4-3v2H3v2h15v2z"></path></svg></button><button class="rp-code-button-group__button rp-code-copy-button" title="Copy code"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--copy"><path fill="currentColor" d="M20 8v12H8V8zm0-2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"></path><path fill="currentColor" d="M4 16H2V4a2 2 0 0 1 2-2h12v2H4Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="rp-code-button-group__icon rp-code-copy-button__icon rp-code-copy-button__icon--success"><path fill="currentColor" d="m9.55 18-5.7-5.7 1.425-1.425L9.55 15.15l9.175-9.175L20.15 7.4z"></path></svg></button></div></div></div>
 <h3 class="rp-toc-include" id="behavior-when-the-final-retry-fails"><a href="#behavior-when-the-final-retry-fails" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Behavior when the final retry fails</h3>
 <p>This is the most important detail - the final behavior of 5xx and network errors is different:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Scenario</th><th>Final Action</th><th>Description</th></tr></thead><tbody><tr><td>5xx + all retries are exhausted</td><td><strong>Return Response</strong></td><td>The caller needs to check <code>response.ok</code> or <code>response.status</code> to handle errors by itself</td></tr><tr><td>Network error + all retries exhausted</td><td><strong>Throw Error</strong></td><td>The caller needs to try/catch to capture</td></tr><tr><td>Timeout</td><td><strong>Throws Error</strong></td><td><code>[app.fetch] GET /api/xxx timed out after 10000ms</code></td></tr></tbody></table></div>
 <div class="rp-codeblock language-typescript"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="typescript"><code><span class="line"><span style="color:var(--shiki-token-comment)">// 5xx ultimately fails → returns Response (does not throw)</span></span>
 <span class="line"><span style="color:var(--shiki-token-keyword)">const</span><span style="color:var(--shiki-token-constant)"> response</span><span style="color:var(--shiki-token-keyword)"> =</span><span style="color:var(--shiki-token-keyword)"> await</span><span style="color:var(--shiki-token-constant)"> app</span><span style="color:var(--shiki-token-function)">.</span><span style="color:var(--shiki-token-constant)">fetch</span><span style="color:var(--shiki-token-function)">.get</span><span style="color:var(--shiki-foreground)">(</span><span style="color:var(--shiki-token-string-expression)">&quot;https://api.example.com/data&quot;</span><span style="color:var(--shiki-token-punctuation)">,</span><span style="color:var(--shiki-foreground)"> {</span></span>
@@ -758,78 +443,8 @@ A subclient can call <code>create()</code> again, but the current implementation
 <p>The default <code>retryDelay</code> is fixed <code>1000ms</code> (1 second).</p>
 <h2 class="rp-toc-include" id="structured-log"><a href="#structured-log" class="rp-header-anchor rp-link" aria-hidden="true">#</a>Structured log</h2>
 <p>Each actual outbound attempt records a structured log; retry waits produce separate debug logs. Argument validation and a failing before-hook may happen before any attempt, so those paths do not guarantee this log. Fields include:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Field</th><th>Description</th></tr></thead><tbody><tr><td><code>type</code></td><td>Fixed to <code>&quot;outbound&quot;</code></td></tr><tr><td><code>method</code></td><td>HTTP method</td></tr><tr><td><code>url</code></td><td>Request URL</td></tr><tr><td><code>status</code></td><td>Response status code (when successful)</td></tr><tr><td><code>duration</code></td><td>Time taken (milliseconds)</td></tr><tr><td><code>requestId</code></td><td>requestId of the current request</td></tr><tr><td><code>error</code></td><td>Error message (on failure)</td></tr><tr><td><code>attempt</code></td><td>Current number of retries (when retrying)</td></tr></tbody></table></div>
 <p>Log levels automatically adjust based on response status:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="rp-table-scroll-container rp-scrollbar"><table><thead><tr><th>Conditions</th><th>Log Level</th></tr></thead><tbody><tr><td>2xx (<code>response.ok</code>)</td><td><code>debug</code></td></tr><tr><td>3xx / 4xx</td><td><code>warn</code></td></tr><tr><td>5xx</td><td><code>error</code></td></tr><tr><td>Network error / internal timeout</td><td><code>error</code></td></tr><tr><td>Caller cancellation during request</td><td><code>debug</code></td></tr></tbody></table></div>
 <p>Example of log output:</p>
 <div class="rp-codeblock language-txt"><div class="rp-codeblock__content"><div class="rp-codeblock__content__scroll-container rp-scrollbar rp-scrollbar--always"><pre class="shiki css-variables" style="background-color:var(--shiki-background);color:var(--shiki-foreground)" tabindex="0" data-lang="txt"><code><span class="line"><span>[14:23:05.123] DEBUG → GET https://api.example.com/users 200 45ms</span></span>
