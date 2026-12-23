@@ -4,7 +4,7 @@
   "verification": {
     "scope": "stage"
   },
-  "documentationRevision": "6eb913c15bb70e7b2e5dc160d377b227b62db3abd2ed8d616bfb65c9628c2718",
+  "documentationRevision": "3372faa93e2c07357e69faa8540a9f160f3fa77ad65b442a3a40acd90eac27fa",
   "frameworkVersion": "2.2.0",
   "channel": "stable",
   "stableVersion": "2.2.0",
@@ -101,11 +101,6 @@
       "sourcePath": "website/docs/en/api/access-log.md",
       "contentHash": "70acdd2d8cdf032193b69ec0a6dd53b62af2b79eecba6e069a999e18eff49eae",
       "relatedDocuments": [
-        {
-          "docId": "examples.opentelemetry",
-          "locale": "en",
-          "canonicalUrl": "https://vextjs.github.io/examples/opentelemetry"
-        },
         {
           "docId": "guide.configuration",
           "locale": "en",
@@ -1035,7 +1030,7 @@
       "route": "/examples/opentelemetry",
       "canonicalUrl": "https://vextjs.github.io/examples/opentelemetry",
       "title": "OpenTelemetry Observability",
-      "summary": "This page covers VextJS OpenTelemetry integration: confirm the plugin works,",
+      "summary": "@devcodex/opentelemetry exports VextJS traces, metrics, and logs to local JSONL files or an OTLP receiver. This guide uses plugin 2.2.0. The plugin declares Node.js ^18.19.0 || >=20.6.0 and a VextJS peer range of >=0.2.5. Also meet the Node.js requirement o...",
       "audience": [
         "developers"
       ],
@@ -1044,17 +1039,17 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/examples/opentelemetry.md",
-      "contentHash": "70dc2acba2e8b4a0f54c0077dfa594a3bebd4d7a7db29c8d16b1834ea491fe05",
+      "contentHash": "14367c56da090a0aa2b968e7ce3c57cd3a2fd67609b6283c660685e7a3869d5a",
       "relatedDocuments": [
-        {
-          "docId": "api.access-log",
-          "locale": "en",
-          "canonicalUrl": "https://vextjs.github.io/api/access-log"
-        },
         {
           "docId": "api.config",
           "locale": "en",
           "canonicalUrl": "https://vextjs.github.io/api/config"
+        },
+        {
+          "docId": "guide.cluster",
+          "locale": "en",
+          "canonicalUrl": "https://vextjs.github.io/guide/cluster"
         },
         {
           "docId": "guide.deployment",
@@ -1065,16 +1060,6 @@
           "docId": "guide.logger",
           "locale": "en",
           "canonicalUrl": "https://vextjs.github.io/guide/logger"
-        },
-        {
-          "docId": "guide.middleware",
-          "locale": "en",
-          "canonicalUrl": "https://vextjs.github.io/guide/middleware"
-        },
-        {
-          "docId": "guide.plugins",
-          "locale": "en",
-          "canonicalUrl": "https://vextjs.github.io/guide/plugins"
         },
         {
           "docId": "guide.preload",
@@ -3737,6 +3722,11 @@
           "canonicalUrl": "https://vextjs.github.io/api/config"
         },
         {
+          "docId": "examples.opentelemetry",
+          "locale": "en",
+          "canonicalUrl": "https://vextjs.github.io/examples/opentelemetry"
+        },
+        {
           "docId": "guide.adapters",
           "locale": "en",
           "canonicalUrl": "https://vextjs.github.io/guide/adapters"
@@ -5052,11 +5042,6 @@
           "canonicalUrl": "https://vextjs.github.io/api/route-definition"
         },
         {
-          "docId": "examples.opentelemetry",
-          "locale": "en",
-          "canonicalUrl": "https://vextjs.github.io/examples/opentelemetry"
-        },
-        {
           "docId": "examples.permission-core-auth",
           "locale": "en",
           "canonicalUrl": "https://vextjs.github.io/examples/permission-core-auth"
@@ -5250,11 +5235,6 @@
           "docId": "api.testing-api",
           "locale": "en",
           "canonicalUrl": "https://vextjs.github.io/api/testing-api"
-        },
-        {
-          "docId": "examples.opentelemetry",
-          "locale": "en",
-          "canonicalUrl": "https://vextjs.github.io/examples/opentelemetry"
         },
         {
           "docId": "examples.permission-core-auth",
@@ -7188,11 +7168,6 @@
           "canonicalUrl": "https://vextjs.github.io/zh/api/config"
         },
         {
-          "docId": "examples.opentelemetry",
-          "locale": "zh",
-          "canonicalUrl": "https://vextjs.github.io/zh/examples/opentelemetry"
-        },
-        {
           "docId": "guide.configuration",
           "locale": "zh",
           "canonicalUrl": "https://vextjs.github.io/zh/guide/configuration"
@@ -8146,7 +8121,7 @@
       "route": "/zh/examples/opentelemetry",
       "canonicalUrl": "https://vextjs.github.io/zh/examples/opentelemetry",
       "title": "OpenTelemetry 可观测性",
-      "summary": "本页介绍 VextJS 的 OpenTelemetry 接入：先确认插件可用，再用本地文件验证 Traces / Metrics / Logs，最后连接 Collector。前置条件是已按快速开始创建 TypeScript API 项目。2026-09-25 核对的发布包为 @devcodex/opentelemetry@2.1.17，Vext peer 范围 >=0.2.5；版本信息用于说明验证范围，安装命令不固定框架版本。",
+      "summary": "@devcodex/opentelemetry 将 VextJS 应用的链路（Traces）、指标（Metrics）和日志（Logs）送到本地 JSONL 文件或 OTLP 接收端。本文使用插件 2.2.0。插件声明支持 Node.js ^18.19.0 || >=20.6.0，VextJS peer 为 >=0.2.5。同时满足应用所用 VextJS 版本的 Node.js 要求。本文示例的验证基线是 VextJS 2.2.1 / Node.js 24，官网构建使用 Node.js 22。声明范围内的其他组...",
       "audience": [
         "developers"
       ],
@@ -8155,17 +8130,17 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/examples/opentelemetry.md",
-      "contentHash": "ab667919f45090273b6433ea1b5fb39491392aa52ab2633e2489abddd07445d0",
+      "contentHash": "37eb9f2f3dc70d38f136ad7b0e662dea2374542ba7f5e1a7de69cfd8bf9bf8d7",
       "relatedDocuments": [
-        {
-          "docId": "api.access-log",
-          "locale": "zh",
-          "canonicalUrl": "https://vextjs.github.io/zh/api/access-log"
-        },
         {
           "docId": "api.config",
           "locale": "zh",
           "canonicalUrl": "https://vextjs.github.io/zh/api/config"
+        },
+        {
+          "docId": "guide.cluster",
+          "locale": "zh",
+          "canonicalUrl": "https://vextjs.github.io/zh/guide/cluster"
         },
         {
           "docId": "guide.deployment",
@@ -8176,16 +8151,6 @@
           "docId": "guide.logger",
           "locale": "zh",
           "canonicalUrl": "https://vextjs.github.io/zh/guide/logger"
-        },
-        {
-          "docId": "guide.middleware",
-          "locale": "zh",
-          "canonicalUrl": "https://vextjs.github.io/zh/guide/middleware"
-        },
-        {
-          "docId": "guide.plugins",
-          "locale": "zh",
-          "canonicalUrl": "https://vextjs.github.io/zh/guide/plugins"
         },
         {
           "docId": "guide.preload",
@@ -10858,6 +10823,11 @@
           "canonicalUrl": "https://vextjs.github.io/zh/api/config"
         },
         {
+          "docId": "examples.opentelemetry",
+          "locale": "zh",
+          "canonicalUrl": "https://vextjs.github.io/zh/examples/opentelemetry"
+        },
+        {
           "docId": "guide.adapters",
           "locale": "zh",
           "canonicalUrl": "https://vextjs.github.io/zh/guide/adapters"
@@ -12188,11 +12158,6 @@
           "canonicalUrl": "https://vextjs.github.io/zh/api/route-definition"
         },
         {
-          "docId": "examples.opentelemetry",
-          "locale": "zh",
-          "canonicalUrl": "https://vextjs.github.io/zh/examples/opentelemetry"
-        },
-        {
           "docId": "examples.permission-core-auth",
           "locale": "zh",
           "canonicalUrl": "https://vextjs.github.io/zh/examples/permission-core-auth"
@@ -12386,11 +12351,6 @@
           "docId": "api.testing-api",
           "locale": "zh",
           "canonicalUrl": "https://vextjs.github.io/zh/api/testing-api"
-        },
-        {
-          "docId": "examples.opentelemetry",
-          "locale": "zh",
-          "canonicalUrl": "https://vextjs.github.io/zh/examples/opentelemetry"
         },
         {
           "docId": "examples.permission-core-auth",

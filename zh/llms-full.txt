@@ -18,7 +18,7 @@
 - [CRUD API](https://vextjs.github.io/zh/examples/crud-api): 本页的发布合同是仓库中的
 - [Hello World](https://vextjs.github.io/zh/examples/hello-world): 先运行下面的仓库最小示例，确认服务、HTTP 与文档入口，再按需要阅读 TypeScript 扩展示例。两部分属于不同项目，不要把两套文件混放。
 - [Nacos 接入示例](https://vextjs.github.io/zh/examples/nacos-integration): @devcodex/nacos 支持在 VextJS 中按需使用启动配置、运行期动态配置、服务注册与发现。本页使用插件 v0.3.0，验收基线为 vextjs@2.2.1。已有 v0.2.12 项目可以继续使用显式 Provider、显式实例端口和默认 setup 注册。
-- [OpenTelemetry 可观测性](https://vextjs.github.io/zh/examples/opentelemetry): 本页介绍 VextJS 的 OpenTelemetry 接入：先确认插件可用，再用本地文件验证 Traces / Metrics / Logs，最后连接 Collector。前置条件是已按快速开始创建 TypeScript API 项目。2026-09-25 核对的发布包为 @devcodex/opentelemetry@2.1.17，Vext peer 范围 >=0.2.5；版本信息用于说明验证范围，安装命令不固定框架版本。
+- [OpenTelemetry 可观测性](https://vextjs.github.io/zh/examples/opentelemetry): @devcodex/opentelemetry 将 VextJS 应用的链路（Traces）、指标（Metrics）和日志（Logs）送到本地 JSONL 文件或 OTLP 接收端。本文使用插件 2.2.0。插件声明支持 Node.js ^18.19.0 || >=20.6.0，VextJS peer 为 >=0.2.5。同时满足应用所用 VextJS 版本的 Node.js 要求。本文示例的验证基线是 VextJS 2.2.1 / Node.js 24，官网构建使用 Node.js 22。声明范围内的其他组...
 - [permission-core Auth 接入](https://vextjs.github.io/zh/examples/permission-core-auth): 本页说明 permission-core 与 VextJS Auth 的桥接方式和接入前提。外部包片段属于兼容版本确认后的接入参考，不能直接作为当前框架的已验证安装教程。首次验证认证流程，请运行认证与安全中的完整示例。
 - [API Client 与契约](https://vextjs.github.io/zh/frontend/api-client-and-contracts): Vext 页面首屏数据不需要生成 API client。首屏数据应优先使用 route handler 和 res.render()。
 - [边界与路线图](https://vextjs.github.io/zh/frontend/boundaries-and-roadmap): 本页规定当前前端的能力边界，并区分已实现、显式开启和待评估方向。适用于前端页面、服务端路由、构建和部署的维护者；操作步骤见前端快速开始，问题定位见排错。规则等级沿用规范说明。
