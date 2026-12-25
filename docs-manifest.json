@@ -4,7 +4,7 @@
   "verification": {
     "scope": "stage"
   },
-  "documentationRevision": "a52427b85e695480c4ee337decea1c732c1568c0612c7c33cc64463a6289d2d6",
+  "documentationRevision": "0f4af7d9798801158f60b2ebbe704025572b3e014e724d7bfd6e13d955e375bb",
   "frameworkVersion": "2.2.2",
   "channel": "stable",
   "stableVersion": "2.2.2",
@@ -3714,7 +3714,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/guide/cluster.md",
-      "contentHash": "680e1ca3dd8ca98560a74a221a13696151bc2b59a730c774bac2ff9bdeb11284",
+      "contentHash": "474a213b76f138b1fe4b095f9725e77a8b6c12fc2500a5e4cd1cd4b13c7cd0c7",
       "relatedDocuments": [
         {
           "docId": "api.config",
@@ -10815,7 +10815,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/guide/cluster.md",
-      "contentHash": "cecf23b8aafd6daae7ef477af316b98239d07979e546392219bb021ee68307dd",
+      "contentHash": "1194032ba89496e66aa5f4ac385b9c4bd8862c715e66eef6b363349d31ab3dba",
       "relatedDocuments": [
         {
           "docId": "api.config",
