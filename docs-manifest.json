@@ -4,7 +4,7 @@
   "verification": {
     "scope": "stage"
   },
-  "documentationRevision": "0f4af7d9798801158f60b2ebbe704025572b3e014e724d7bfd6e13d955e375bb",
+  "documentationRevision": "5ecba88a2e09ee6d1acde049248bfd5a42c78c5e9840e9ac9d0517613afbf5ff",
   "frameworkVersion": "2.2.2",
   "channel": "stable",
   "stableVersion": "2.2.2",
@@ -3614,7 +3614,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/guide/cli.md",
-      "contentHash": "f4e5d120a6ecaa48766bab36e8acfe2fa901c8a1b606c94f6313ae3b486d8e7f",
+      "contentHash": "a252f713aa510127e2c1293aa54ff71d9668877f494a744d6cc6277c72ef44f9",
       "relatedDocuments": [
         {
           "docId": "frontend.dev-workflow",
@@ -4579,7 +4579,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/guide/hot-reload.md",
-      "contentHash": "d792c97a838101dd04923248f18144f57091b320e09928dedd6bf3bfcc27da98",
+      "contentHash": "b415c573da84b8b539ed4df5e80187beabb4d5c70d4cf42fbf8b8de1b97b8dd1",
       "relatedDocuments": [
         {
           "docId": "examples.hello-world",
@@ -10715,7 +10715,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/guide/cli.md",
-      "contentHash": "b50e2250bf8b16ca13888e1ec5619a7b22fe69baa8999f25cc2c75c76899ad16",
+      "contentHash": "ad229458cce5d044fed7abf279f15c7a9d1547e56ab1ca7b6d3af68ffb7035f6",
       "relatedDocuments": [
         {
           "docId": "frontend.dev-workflow",
@@ -11690,7 +11690,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/guide/hot-reload.md",
-      "contentHash": "d3a3eb8379e0a76dc5c25a3934891fd9e058bd76ee7f14e0b0e672a6bbe15e22",
+      "contentHash": "f3bd75b85e61dad30740e2365770b34a5724451dc1f9602d1465c7824d4019c3",
       "relatedDocuments": [
         {
           "docId": "examples.hello-world",
