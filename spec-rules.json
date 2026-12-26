@@ -4,7 +4,7 @@
   "verification": {
     "scope": "stage"
   },
-  "documentationRevision": "ae1ce9f7414babf187569a632e03d2cdf415bfe870705ef3a6e9983c5cb33263",
+  "documentationRevision": "875b9c9a12928910bc14bfbbff464b510143792b451840f41146af08d035f174",
   "frameworkVersion": "2.2.3",
   "rules": [
     {
