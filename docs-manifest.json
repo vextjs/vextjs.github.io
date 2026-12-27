@@ -4,11 +4,11 @@
   "verification": {
     "scope": "stage"
   },
-  "documentationRevision": "c7d19d2c5c8db36f8155526f8c0e522ca95c7b8fb9d56b44d6e4aacd80061ed5",
-  "frameworkVersion": "2.2.4",
+  "documentationRevision": "6974bf08dea68c1efb06796527135f4cdc0c311810a88758821998631af80584",
+  "frameworkVersion": "2.2.5",
   "channel": "stable",
-  "stableVersion": "2.2.4",
-  "nextVersion": "2.2.4",
+  "stableVersion": "2.2.5",
+  "nextVersion": "2.2.5",
   "defaultLocale": "en",
   "siteUrl": "https://vextjs.github.io/",
   "entries": [
@@ -3614,7 +3614,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/guide/cli.md",
-      "contentHash": "c8cf9e556161ab9ec2fb952e343ca3e6d02dc0c95fce8786c71831d00cbabe89",
+      "contentHash": "ef0d27013fbee22c0f23e07419e2ceaa3e842a9e8c27bc5427e7c9ce84d438c1",
       "relatedDocuments": [
         {
           "docId": "frontend.dev-workflow",
@@ -10715,7 +10715,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/guide/cli.md",
-      "contentHash": "8e3e45992e80703eb285cc6a34ae68a6e817071f9bda205d2acb8e7fc92d166d",
+      "contentHash": "2fa31099181832098d1d917b36c7dc5e0552091e5545f9b1212ec4d4267694e1",
       "relatedDocuments": [
         {
           "docId": "frontend.dev-workflow",
