@@ -4,11 +4,11 @@
   "verification": {
     "scope": "stage"
   },
-  "documentationRevision": "875b9c9a12928910bc14bfbbff464b510143792b451840f41146af08d035f174",
-  "frameworkVersion": "2.2.3",
+  "documentationRevision": "c7d19d2c5c8db36f8155526f8c0e522ca95c7b8fb9d56b44d6e4aacd80061ed5",
+  "frameworkVersion": "2.2.4",
   "channel": "stable",
-  "stableVersion": "2.2.3",
-  "nextVersion": "2.2.3",
+  "stableVersion": "2.2.4",
+  "nextVersion": "2.2.4",
   "defaultLocale": "en",
   "siteUrl": "https://vextjs.github.io/",
   "entries": [
@@ -259,7 +259,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/api/config.md",
-      "contentHash": "8ad4b388eb9c2cfbcbdc1ab83652264f87980c6f9d548cbad0b2fc44c8aaece1",
+      "contentHash": "638df181ac64f733e9d93c7647eb6a26a5b06aa21a803ff08bede69815c5c04e",
       "relatedDocuments": [
         {
           "docId": "api.app",
@@ -3614,7 +3614,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/guide/cli.md",
-      "contentHash": "5cbcc7feafb0913f93e381a154fc403d3fc95fe7ec54407783d198e4b40c893c",
+      "contentHash": "c8cf9e556161ab9ec2fb952e343ca3e6d02dc0c95fce8786c71831d00cbabe89",
       "relatedDocuments": [
         {
           "docId": "frontend.dev-workflow",
@@ -7325,7 +7325,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/api/config.md",
-      "contentHash": "7edf1377f08cce661b765e539d5e1a6f290c9289642baf942ede927fe67d8fc8",
+      "contentHash": "d4e39b215c3dc8fd3aab9590331f64cee175a1a7f335a59d8eaec175e8d6f383",
       "relatedDocuments": [
         {
           "docId": "api.access-log",
@@ -10715,7 +10715,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/guide/cli.md",
-      "contentHash": "3e55de96060d4b0993268c9cb64ea021344f653c97a790bfaac24e9e0382bfab",
+      "contentHash": "8e3e45992e80703eb285cc6a34ae68a6e817071f9bda205d2acb8e7fc92d166d",
       "relatedDocuments": [
         {
           "docId": "frontend.dev-workflow",
