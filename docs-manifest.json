@@ -4,11 +4,11 @@
   "verification": {
     "scope": "stage"
   },
-  "documentationRevision": "13d1bcf10d6b2691b184afffcd0bfa9b8cccfe99f14324a8fee24a0cafeb68b7",
-  "frameworkVersion": "2.2.6",
+  "documentationRevision": "28e007bff4a94c75d1f55b23173feab2ab7d7c76dd8ab71e92b60ffc7e9466fa",
+  "frameworkVersion": "2.3.0",
   "channel": "stable",
-  "stableVersion": "2.2.6",
-  "nextVersion": "2.2.6",
+  "stableVersion": "2.3.0",
+  "nextVersion": "2.3.0",
   "defaultLocale": "en",
   "siteUrl": "https://vextjs.github.io/",
   "entries": [
@@ -259,7 +259,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/api/config.md",
-      "contentHash": "638df181ac64f733e9d93c7647eb6a26a5b06aa21a803ff08bede69815c5c04e",
+      "contentHash": "831dcecbf0902bfa8e4c3bca91004f505d01166a681aed2d9ef14dbad0ae93cd",
       "relatedDocuments": [
         {
           "docId": "api.app",
@@ -280,6 +280,11 @@
           "docId": "api.plugin-api",
           "locale": "en",
           "canonicalUrl": "https://vextjs.github.io/api/plugin-api"
+        },
+        {
+          "docId": "api.route-definition",
+          "locale": "en",
+          "canonicalUrl": "https://vextjs.github.io/api/route-definition"
         },
         {
           "docId": "benchmark",
@@ -310,6 +315,11 @@
           "docId": "frontend.rendering-modes",
           "locale": "en",
           "canonicalUrl": "https://vextjs.github.io/frontend/rendering-modes"
+        },
+        {
+          "docId": "frontend.routing-and-pages",
+          "locale": "en",
+          "canonicalUrl": "https://vextjs.github.io/frontend/routing-and-pages"
         },
         {
           "docId": "frontend.seo-sitemap",
@@ -350,6 +360,11 @@
           "docId": "guide.database",
           "locale": "en",
           "canonicalUrl": "https://vextjs.github.io/guide/database"
+        },
+        {
+          "docId": "guide.hot-reload",
+          "locale": "en",
+          "canonicalUrl": "https://vextjs.github.io/guide/hot-reload"
         },
         {
           "docId": "guide.i18n",
@@ -669,12 +684,17 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/api/route-definition.md",
-      "contentHash": "db7ed1b81fc913d4e6f49853bf7dbcdc9820e6752dedadb5a152ba22eec6fead",
+      "contentHash": "7312ae02881f49f4f6f9a4b669db23011a114b97d5edde1b9628bbb1ba475b27",
       "relatedDocuments": [
         {
           "docId": "api.app",
           "locale": "en",
           "canonicalUrl": "https://vextjs.github.io/api/app"
+        },
+        {
+          "docId": "api.config",
+          "locale": "en",
+          "canonicalUrl": "https://vextjs.github.io/api/config"
         },
         {
           "docId": "api.context",
@@ -2964,8 +2984,13 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/frontend/routing-and-pages.md",
-      "contentHash": "5b3ede99712e07b7c7dfaea3a3dfdadc0570c3a59656bfa2b4d6150fce664b2a",
+      "contentHash": "5a90c1032adde896b455a307525868b1faa6e2ff8c4013be9c1d56d54f9b2ced",
       "relatedDocuments": [
+        {
+          "docId": "api.config",
+          "locale": "en",
+          "canonicalUrl": "https://vextjs.github.io/api/config"
+        },
         {
           "docId": "api.context",
           "locale": "en",
@@ -3035,6 +3060,11 @@
           "docId": "guide.frontend",
           "locale": "en",
           "canonicalUrl": "https://vextjs.github.io/guide/frontend"
+        },
+        {
+          "docId": "guide.security",
+          "locale": "en",
+          "canonicalUrl": "https://vextjs.github.io/guide/security"
         },
         {
           "docId": "specification.architecture",
@@ -3529,7 +3559,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/guide/cache.md",
-      "contentHash": "a916bfe0f780e58d5ff6e67b67432a33eb7c2cdb02477bf4dc732b7cd3e3b9e2",
+      "contentHash": "bd2495c8ad8fdd914528eda983f0f9c1fab3b6c0dac89fdb6c5b97d96001ab52",
       "relatedDocuments": [
         {
           "docId": "api.app",
@@ -3614,7 +3644,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/guide/cli.md",
-      "contentHash": "cc6df42c1527696af79fb477665478dc3741d9a37502ebb66f878f635bfced78",
+      "contentHash": "0aeedb51cff0d3d13caad47802747faa5d41311d9e5d9ba5563e728652c7c1a6",
       "relatedDocuments": [
         {
           "docId": "frontend.dev-workflow",
@@ -4579,8 +4609,13 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/guide/hot-reload.md",
-      "contentHash": "5f3bc21966bdc4813056dd82f16fba928d7e82d5465c801d9849373962e8b7b2",
+      "contentHash": "b9555982f0f2af1711dd36abc98ad5c127d5edd4450004e81fb5ed9b0b2a2cf6",
       "relatedDocuments": [
+        {
+          "docId": "api.config",
+          "locale": "en",
+          "canonicalUrl": "https://vextjs.github.io/api/config"
+        },
         {
           "docId": "examples.hello-world",
           "locale": "en",
@@ -5129,7 +5164,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/guide/openapi.md",
-      "contentHash": "65a1764a112a1f1aabf546266d0e61d7cd8ecb5818506e032ef9c63f15ac5913",
+      "contentHash": "808c10ee2dcdec5c184be68db3fafd7aa20cf0daba301604804e0ddcad730700",
       "relatedDocuments": [
         {
           "docId": "api.config",
@@ -5994,7 +6029,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/guide/security.md",
-      "contentHash": "28b2b2326373109df5d6e2a2f49fa11078243044e3db66e1b59028a54b438741",
+      "contentHash": "315b77eab2311d5ce6c5ed2507a91e7f64ae0d3d65c15e69b2f6bd2e922039be",
       "relatedDocuments": [
         {
           "docId": "api.app",
@@ -6025,6 +6060,11 @@
           "docId": "frontend.data-flow",
           "locale": "en",
           "canonicalUrl": "https://vextjs.github.io/frontend/data-flow"
+        },
+        {
+          "docId": "frontend.routing-and-pages",
+          "locale": "en",
+          "canonicalUrl": "https://vextjs.github.io/frontend/routing-and-pages"
         },
         {
           "docId": "guide.cache",
@@ -6935,7 +6975,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/specification/security-and-resources.md",
-      "contentHash": "d198bf809a9de4c131dd3689c5e497b5dcaf14d8af172d287669ed7a6a6929d2",
+      "contentHash": "a982f9fe95bf71366e3baf9fdd55d1452694e1d5d5aeb7a8368201be5d6280ee",
       "relatedDocuments": [
         {
           "docId": "api.config",
@@ -7325,7 +7365,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/api/config.md",
-      "contentHash": "d4e39b215c3dc8fd3aab9590331f64cee175a1a7f335a59d8eaec175e8d6f383",
+      "contentHash": "b1897675b6173d6a48e5a7dbdfd350ca63b9f884b94da79f3e68e3b2d6d481a6",
       "relatedDocuments": [
         {
           "docId": "api.access-log",
@@ -7351,6 +7391,11 @@
           "docId": "api.plugin-api",
           "locale": "zh",
           "canonicalUrl": "https://vextjs.github.io/zh/api/plugin-api"
+        },
+        {
+          "docId": "api.route-definition",
+          "locale": "zh",
+          "canonicalUrl": "https://vextjs.github.io/zh/api/route-definition"
         },
         {
           "docId": "benchmark",
@@ -7381,6 +7426,11 @@
           "docId": "frontend.rendering-modes",
           "locale": "zh",
           "canonicalUrl": "https://vextjs.github.io/zh/frontend/rendering-modes"
+        },
+        {
+          "docId": "frontend.routing-and-pages",
+          "locale": "zh",
+          "canonicalUrl": "https://vextjs.github.io/zh/frontend/routing-and-pages"
         },
         {
           "docId": "frontend.seo-sitemap",
@@ -7421,6 +7471,11 @@
           "docId": "guide.database",
           "locale": "zh",
           "canonicalUrl": "https://vextjs.github.io/zh/guide/database"
+        },
+        {
+          "docId": "guide.hot-reload",
+          "locale": "zh",
+          "canonicalUrl": "https://vextjs.github.io/zh/guide/hot-reload"
         },
         {
           "docId": "guide.i18n",
@@ -7755,12 +7810,17 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/api/route-definition.md",
-      "contentHash": "8efb97bceacb86895a2e9cdb37802d457636800397c6bdd43cc4f64c5134e88e",
+      "contentHash": "618f2d80789987ea0399c90257c9dd4b1d8fcdf784d2573abe082ea1f7b4f2c1",
       "relatedDocuments": [
         {
           "docId": "api.app",
           "locale": "zh",
           "canonicalUrl": "https://vextjs.github.io/zh/api/app"
+        },
+        {
+          "docId": "api.config",
+          "locale": "zh",
+          "canonicalUrl": "https://vextjs.github.io/zh/api/config"
         },
         {
           "docId": "api.context",
@@ -10060,8 +10120,13 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/frontend/routing-and-pages.md",
-      "contentHash": "8068833d6fc589c68d05acab309e5dbeadaec7d3a24d2d8711a038d05999e832",
+      "contentHash": "5dcddaab2de22b4a47947261c51b694300c7eebd947dbe4588a025f48d7bb5f4",
       "relatedDocuments": [
+        {
+          "docId": "api.config",
+          "locale": "zh",
+          "canonicalUrl": "https://vextjs.github.io/zh/api/config"
+        },
         {
           "docId": "api.context",
           "locale": "zh",
@@ -10131,6 +10196,11 @@
           "docId": "guide.frontend",
           "locale": "zh",
           "canonicalUrl": "https://vextjs.github.io/zh/guide/frontend"
+        },
+        {
+          "docId": "guide.security",
+          "locale": "zh",
+          "canonicalUrl": "https://vextjs.github.io/zh/guide/security"
         },
         {
           "docId": "specification.architecture",
@@ -10630,7 +10700,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/guide/cache.md",
-      "contentHash": "d9d4dc2c1b9c97eba366f845794c569ee11e3bd188e3edf635f5044790fef3c4",
+      "contentHash": "e336eb7226e0d96149ee00dbf33ac9358199116f3a010eedbaef44c4b3521390",
       "relatedDocuments": [
         {
           "docId": "api.app",
@@ -10715,7 +10785,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/guide/cli.md",
-      "contentHash": "0b6217ab7c0e9bfc5eb231c87ca03942bfaf96ee16385bd6cbbbc25c12ad586a",
+      "contentHash": "7219ea692f8a73aa4689d6424b0fd2eceb9e48a5507afcd4f82310ee70b56a6f",
       "relatedDocuments": [
         {
           "docId": "frontend.dev-workflow",
@@ -11690,8 +11760,13 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/guide/hot-reload.md",
-      "contentHash": "853333f8a7f6fe0e191eeb4b6186c252ea033aa83b2b774eec21aa1f5e2e461e",
+      "contentHash": "0e97033d918de6287706c4dc0cd23d41d7e3081786a12a962e70e6d4bdb59b2f",
       "relatedDocuments": [
+        {
+          "docId": "api.config",
+          "locale": "zh",
+          "canonicalUrl": "https://vextjs.github.io/zh/api/config"
+        },
         {
           "docId": "examples.hello-world",
           "locale": "zh",
@@ -12245,7 +12320,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/guide/openapi.md",
-      "contentHash": "4d777b25138809c094e0463c09cbc66c9b9896060839e101d6db1d8fa20109a3",
+      "contentHash": "2c8dd2e81131768a409c46d4330326423b51aeca6eb35b4487d0675a2045b782",
       "relatedDocuments": [
         {
           "docId": "api.config",
@@ -13110,7 +13185,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/guide/security.md",
-      "contentHash": "4d8d423523490a9d5fccb56f2ba0b3e63e36641a779d45221488dce957e8cc86",
+      "contentHash": "09408baff6656655ca84ee704141a11797fa5ad277cbc48cbd4134269dbeb54b",
       "relatedDocuments": [
         {
           "docId": "api.app",
@@ -13141,6 +13216,11 @@
           "docId": "frontend.data-flow",
           "locale": "zh",
           "canonicalUrl": "https://vextjs.github.io/zh/frontend/data-flow"
+        },
+        {
+          "docId": "frontend.routing-and-pages",
+          "locale": "zh",
+          "canonicalUrl": "https://vextjs.github.io/zh/frontend/routing-and-pages"
         },
         {
           "docId": "guide.cache",
@@ -14056,7 +14136,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/specification/security-and-resources.md",
-      "contentHash": "f712ca72332e7f582daf770aa96a6b3d7c9172f9cfddc5c229278c275263040e",
+      "contentHash": "a5f38f99b78c66caf9c5021eec439f6d21fc4143bf2821aaf6038d56f26ca2d8",
       "relatedDocuments": [
         {
           "docId": "api.config",

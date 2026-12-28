@@ -4,8 +4,8 @@
   "verification": {
     "scope": "stage"
   },
-  "documentationRevision": "13d1bcf10d6b2691b184afffcd0bfa9b8cccfe99f14324a8fee24a0cafeb68b7",
-  "frameworkVersion": "2.2.6",
+  "documentationRevision": "28e007bff4a94c75d1f55b23173feab2ab7d7c76dd8ab71e92b60ffc7e9466fa",
+  "frameworkVersion": "2.3.0",
   "rules": [
     {
       "id": "VEXT-ARCH-001",
@@ -1200,7 +1200,7 @@
       "level": "must",
       "title": "Connect identity verification to route authorization explicitly",
       "anchor": "vext-sec-001",
-      "contentHash": "67753a787e6faee325f8b68c3abcdd51d3f85e7a97866cd3a8faa229ec53f134",
+      "contentHash": "714e43f145e9dec3fe8c976c8edadd3197ecef6155db06d30e35f5a3dc9d5c54",
       "docId": "specification.security-and-resources",
       "locale": "en",
       "canonicalUrl": "https://vextjs.github.io/specification/security-and-resources",
@@ -1211,7 +1211,7 @@
       "level": "must",
       "title": "将身份识别和路由授权显式连接",
       "anchor": "vext-sec-001",
-      "contentHash": "0794457a696401b0e251f5ca6b49b97c8fd4f19b8f8309eac32aac2741ca67ee",
+      "contentHash": "8841744f71ea425015518577549b553c05cdcca1c84b60942fc516c0c9d9529f",
       "docId": "specification.security-and-resources",
       "locale": "zh",
       "canonicalUrl": "https://vextjs.github.io/zh/specification/security-and-resources",
