@@ -4,11 +4,11 @@
   "verification": {
     "scope": "stage"
   },
-  "documentationRevision": "28e007bff4a94c75d1f55b23173feab2ab7d7c76dd8ab71e92b60ffc7e9466fa",
-  "frameworkVersion": "2.3.0",
+  "documentationRevision": "2625a2d161a5e4be727f81ce5872ff4622fd649f5a25aa4719090334dfeb21d2",
+  "frameworkVersion": "2.4.0",
   "channel": "stable",
-  "stableVersion": "2.3.0",
-  "nextVersion": "2.3.0",
+  "stableVersion": "2.4.0",
+  "nextVersion": "2.4.0",
   "defaultLocale": "en",
   "siteUrl": "https://vextjs.github.io/",
   "entries": [
@@ -154,7 +154,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/api/app.md",
-      "contentHash": "7c11c42bc2a4dab63a85447c2d37233bdba33ac586799f276b74dd4280086f58",
+      "contentHash": "823f8fffff5d7e46ad74ebcd410b3c8073f0e66509c6d31ac47f9121e1a6e214",
       "relatedDocuments": [
         {
           "docId": "api.config",
@@ -259,7 +259,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/api/config.md",
-      "contentHash": "831dcecbf0902bfa8e4c3bca91004f505d01166a681aed2d9ef14dbad0ae93cd",
+      "contentHash": "329bd6ba923ebfe29599d2593bacc4c8d4a0705a9e1f70581952b0384a0b62ae",
       "relatedDocuments": [
         {
           "docId": "api.app",
@@ -634,7 +634,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/api/plugin-api.md",
-      "contentHash": "0c720d9640362496f5fc836b2aea862df6e679c9bdd11b145e038b488966d07e",
+      "contentHash": "7066b357b635691d8469c3ca3f1f48abe312c26edd5763e7722831e19e46f5b2",
       "relatedDocuments": [
         {
           "docId": "api.app",
@@ -1034,12 +1034,17 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/examples/nacos-integration.md",
-      "contentHash": "1e01556928e24f4c84c8dde7e5a1ca198248524325307295547181aa07fc3093",
+      "contentHash": "f72998d4afd5dde4148457fec766e449c565e6094e970f92d4244cb2f4c07c9b",
       "relatedDocuments": [
         {
           "docId": "guide.deployment",
           "locale": "en",
           "canonicalUrl": "https://vextjs.github.io/guide/deployment"
+        },
+        {
+          "docId": "guide.plugins",
+          "locale": "en",
+          "canonicalUrl": "https://vextjs.github.io/guide/plugins"
         }
       ]
     },
@@ -3479,7 +3484,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/guide/build.md",
-      "contentHash": "54bcf8d0b241a3cfd7f058f33893ecb663e149d32deb2142ff8039fe5bfcb72d",
+      "contentHash": "1fa9f4feeb622fd8c245e2bb587cd397491477d181216eb68bf535a6e8e0ddeb",
       "relatedDocuments": [
         {
           "docId": "frontend.build-and-deploy",
@@ -3559,7 +3564,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/guide/cache.md",
-      "contentHash": "bd2495c8ad8fdd914528eda983f0f9c1fab3b6c0dac89fdb6c5b97d96001ab52",
+      "contentHash": "8dfcd079f3f79ca945aa73f32560add548c4ef649917b2d1fdaa9f090e3f2fb7",
       "relatedDocuments": [
         {
           "docId": "api.app",
@@ -3600,6 +3605,11 @@
           "docId": "guide.middleware",
           "locale": "en",
           "canonicalUrl": "https://vextjs.github.io/guide/middleware"
+        },
+        {
+          "docId": "guide.plugins",
+          "locale": "en",
+          "canonicalUrl": "https://vextjs.github.io/guide/plugins"
         },
         {
           "docId": "guide.quick-start",
@@ -3644,7 +3654,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/guide/cli.md",
-      "contentHash": "0aeedb51cff0d3d13caad47802747faa5d41311d9e5d9ba5563e728652c7c1a6",
+      "contentHash": "e115dd719c2a4b964f643af19559702eb2455c62de65d060eec8b070a1651858",
       "relatedDocuments": [
         {
           "docId": "frontend.dev-workflow",
@@ -3834,7 +3844,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/guide/configuration.md",
-      "contentHash": "dffbaa50eabb9350a2bf988ca5ebb1650350cdb6a051768e7832ebe0c05e54f2",
+      "contentHash": "f482d4f9756db44dabc44efb105b8f72f383570f23dc08e98392f8a7eaa94bd2",
       "relatedDocuments": [
         {
           "docId": "api.access-log",
@@ -4184,7 +4194,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/guide/deployment.md",
-      "contentHash": "c0cfc1f625eef1141c85f5057136640146bcd0790b687b747a232d43e3e00f9c",
+      "contentHash": "3ddec71dc3fdf99ccec7ee14463154e38892d7deb63630c69d098ec6233e7f38",
       "relatedDocuments": [
         {
           "docId": "api.access-log",
@@ -4265,6 +4275,11 @@
           "docId": "guide.logger",
           "locale": "en",
           "canonicalUrl": "https://vextjs.github.io/guide/logger"
+        },
+        {
+          "docId": "guide.plugins",
+          "locale": "en",
+          "canonicalUrl": "https://vextjs.github.io/guide/plugins"
         },
         {
           "docId": "guide.project-structure",
@@ -4884,7 +4899,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/guide/jobs.md",
-      "contentHash": "3cd722608954cafb8d478c87e515104572a74edba71c3657094d91ee94ff3c85",
+      "contentHash": "9f43f427965a452d8a7d782df3dbf6b2efb30be5e50ebd3a2d8b0315834befb6",
       "relatedDocuments": [
         {
           "docId": "api.jobs",
@@ -5249,7 +5264,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/guide/plugins.md",
-      "contentHash": "4057ce7cf2a7e472b11f538a5d5e9c1e9909cfca77566606e8b512f14d334eb7",
+      "contentHash": "0d3bd52b964183de515851b8daf76e00b9e1e80e1b7be53175af20e285ee198f",
       "relatedDocuments": [
         {
           "docId": "api.app",
@@ -5272,9 +5287,19 @@
           "canonicalUrl": "https://vextjs.github.io/api/testing-api"
         },
         {
+          "docId": "examples.nacos-integration",
+          "locale": "en",
+          "canonicalUrl": "https://vextjs.github.io/examples/nacos-integration"
+        },
+        {
           "docId": "examples.permission-core-auth",
           "locale": "en",
           "canonicalUrl": "https://vextjs.github.io/examples/permission-core-auth"
+        },
+        {
+          "docId": "guide.cache",
+          "locale": "en",
+          "canonicalUrl": "https://vextjs.github.io/guide/cache"
         },
         {
           "docId": "guide.cli",
@@ -5290,6 +5315,11 @@
           "docId": "guide.database",
           "locale": "en",
           "canonicalUrl": "https://vextjs.github.io/guide/database"
+        },
+        {
+          "docId": "guide.deployment",
+          "locale": "en",
+          "canonicalUrl": "https://vextjs.github.io/guide/deployment"
         },
         {
           "docId": "guide.fetch",
@@ -5444,7 +5474,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/guide/project-structure.md",
-      "contentHash": "e968beeb2b9060fbeddf9a4f7d1c77ef4010d08d8b9b925a47b89b94332b0254",
+      "contentHash": "0f93bef0613fc18c33c57a78603673ebc5c348b48516bda367ff81da3cd8e3c1",
       "relatedDocuments": [
         {
           "docId": "api.context",
@@ -6139,7 +6169,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/guide/services.md",
-      "contentHash": "1ed41f61a558527fc2e374cc1f8421ba24af84ab70f05fa185a802e9e1eb1b46",
+      "contentHash": "23dbc264d464ce380f9bc733dbffa2b9bddf4d66e39c34ec510b742cb464e063",
       "relatedDocuments": [
         {
           "docId": "api.app",
@@ -6244,7 +6274,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/guide/testing.md",
-      "contentHash": "46f7e6fbeeee85b8584deb16bceb7b7040da5f48c30b45d0c64f255bd7ce88d9",
+      "contentHash": "0bf04c34388e53ae0d3a8242b61b923ccd242807d693cec825a8178fab4ed0b8",
       "relatedDocuments": [
         {
           "docId": "api.plugin-api",
@@ -7260,7 +7290,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/api/app.md",
-      "contentHash": "4307caaa3f236dfbe02d65e4de4982755269306f426cbb0c1926ad00cc0e8e1c",
+      "contentHash": "679338281a38680eac567b48436498f85a1ccd2567dce5a3f4b899c34d81d99e",
       "relatedDocuments": [
         {
           "docId": "api.config",
@@ -7365,7 +7395,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/api/config.md",
-      "contentHash": "b1897675b6173d6a48e5a7dbdfd350ca63b9f884b94da79f3e68e3b2d6d481a6",
+      "contentHash": "e6efac9de95c5f5e8a818e84c732bbd58835c5f2740f3a2858a1c6c1dbef2fb9",
       "relatedDocuments": [
         {
           "docId": "api.access-log",
@@ -7745,7 +7775,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/api/plugin-api.md",
-      "contentHash": "1531d40ca913fc501b4586f3385737ab657b26b712e5cda476ed401bce39a0d8",
+      "contentHash": "30f2f3fe52db6ad3c499350cc116c1ad447baf0b335c62bb09e0b2da0990ba30",
       "relatedDocuments": [
         {
           "docId": "api.app",
@@ -8165,12 +8195,17 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/examples/nacos-integration.md",
-      "contentHash": "02266cb8a7414bb798e322c92903d9ee463384a4277b6606f420edb4fe799a27",
+      "contentHash": "81db2d165f3a8b0a2a321a7e9930228b51fab304b219cc82dc0d3fee4a6044a6",
       "relatedDocuments": [
         {
           "docId": "guide.deployment",
           "locale": "zh",
           "canonicalUrl": "https://vextjs.github.io/zh/guide/deployment"
+        },
+        {
+          "docId": "guide.plugins",
+          "locale": "zh",
+          "canonicalUrl": "https://vextjs.github.io/zh/guide/plugins"
         }
       ]
     },
@@ -10615,7 +10650,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/guide/build.md",
-      "contentHash": "0b45d769cf1e89adec383b61794290082dddf695d5b77c5383cbea2f2f726dcd",
+      "contentHash": "c2f18576785879429395a12848519e9e7837339181a19066e0aacde149a2e35d",
       "relatedDocuments": [
         {
           "docId": "frontend.build-and-deploy",
@@ -10700,7 +10735,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/guide/cache.md",
-      "contentHash": "e336eb7226e0d96149ee00dbf33ac9358199116f3a010eedbaef44c4b3521390",
+      "contentHash": "b4d51ba1dcfef9d6827624c52bba1969d893c767cc7f95a4600551f9a5d864b8",
       "relatedDocuments": [
         {
           "docId": "api.app",
@@ -10741,6 +10776,11 @@
           "docId": "guide.middleware",
           "locale": "zh",
           "canonicalUrl": "https://vextjs.github.io/zh/guide/middleware"
+        },
+        {
+          "docId": "guide.plugins",
+          "locale": "zh",
+          "canonicalUrl": "https://vextjs.github.io/zh/guide/plugins"
         },
         {
           "docId": "guide.quick-start",
@@ -10785,7 +10825,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/guide/cli.md",
-      "contentHash": "7219ea692f8a73aa4689d6424b0fd2eceb9e48a5507afcd4f82310ee70b56a6f",
+      "contentHash": "ecde26b8d3ebaae09cb1858993c378b1979c18a48d44a20b7e906ed325114285",
       "relatedDocuments": [
         {
           "docId": "frontend.dev-workflow",
@@ -10975,7 +11015,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/guide/configuration.md",
-      "contentHash": "a9452425422d1a0049737652a7a9e7054cbaeebbe67b91a9d41d170aa6a9330b",
+      "contentHash": "f45d8503700532ff2dd2c01e9dbb2e3f90408449ea20287d1a7888c7b7f08de1",
       "relatedDocuments": [
         {
           "docId": "api.access-log",
@@ -11330,7 +11370,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/guide/deployment.md",
-      "contentHash": "084ea078d95d2256824ff1651ce5a8d8437e99ac05fcccfaaa6f98f811153fa9",
+      "contentHash": "aaf8da35e9bbc31126413faebebb79039f8dfaa4c63314a050fe5936f9393b60",
       "relatedDocuments": [
         {
           "docId": "api.access-log",
@@ -11411,6 +11451,11 @@
           "docId": "guide.logger",
           "locale": "zh",
           "canonicalUrl": "https://vextjs.github.io/zh/guide/logger"
+        },
+        {
+          "docId": "guide.plugins",
+          "locale": "zh",
+          "canonicalUrl": "https://vextjs.github.io/zh/guide/plugins"
         },
         {
           "docId": "guide.project-structure",
@@ -12035,7 +12080,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/guide/jobs.md",
-      "contentHash": "01fe5bfd46f82952b25d8758ad73eb42674df420642e8bf78b109daa89a41448",
+      "contentHash": "d6f692af6ad80c6b19aa999f2cd59a5b2084701f26807d9d6436580a3496dd1a",
       "relatedDocuments": [
         {
           "docId": "api.jobs",
@@ -12405,7 +12450,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/guide/plugins.md",
-      "contentHash": "96bcb583f270a5e0a3bed4ef3554b660296c3322e094909b3988615675017516",
+      "contentHash": "7526c78856f2a3a3e895dbf0a4ae3bbef6cf989df53a5a5de4ebdfc5bd3712f0",
       "relatedDocuments": [
         {
           "docId": "api.app",
@@ -12428,9 +12473,19 @@
           "canonicalUrl": "https://vextjs.github.io/zh/api/testing-api"
         },
         {
+          "docId": "examples.nacos-integration",
+          "locale": "zh",
+          "canonicalUrl": "https://vextjs.github.io/zh/examples/nacos-integration"
+        },
+        {
           "docId": "examples.permission-core-auth",
           "locale": "zh",
           "canonicalUrl": "https://vextjs.github.io/zh/examples/permission-core-auth"
+        },
+        {
+          "docId": "guide.cache",
+          "locale": "zh",
+          "canonicalUrl": "https://vextjs.github.io/zh/guide/cache"
         },
         {
           "docId": "guide.cli",
@@ -12446,6 +12501,11 @@
           "docId": "guide.database",
           "locale": "zh",
           "canonicalUrl": "https://vextjs.github.io/zh/guide/database"
+        },
+        {
+          "docId": "guide.deployment",
+          "locale": "zh",
+          "canonicalUrl": "https://vextjs.github.io/zh/guide/deployment"
         },
         {
           "docId": "guide.fetch",
@@ -12600,7 +12660,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/guide/project-structure.md",
-      "contentHash": "404fc6140c0e7227a61a9ac21e33910476b1740af6ec575e343e5f897e4e75d4",
+      "contentHash": "ac963b4596aaa9389e52391bb7cb2e5f33b716f3dedd8859bdfbbdf8c439d75e",
       "relatedDocuments": [
         {
           "docId": "api.context",
@@ -13295,7 +13355,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/guide/services.md",
-      "contentHash": "ac24487ddc59a8973fce6c5dfd595dcc2d305b7a6da137987241d9287e9552d6",
+      "contentHash": "918bd9845118bc95e2f544d6de517ed1c8bce04ef1eb1472c94175bd8a4e20ab",
       "relatedDocuments": [
         {
           "docId": "api.app",
@@ -13400,7 +13460,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/guide/testing.md",
-      "contentHash": "92785b6320a3afd1044bc4796b3453ba55833fb73975592875b5644f6a39cefe",
+      "contentHash": "adfbfad8c28e2185690c551b85eb5d690140e376bdf48d7a043e144b28ccbeed",
       "relatedDocuments": [
         {
           "docId": "api.plugin-api",
