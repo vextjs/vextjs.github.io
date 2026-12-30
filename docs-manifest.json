@@ -4,11 +4,11 @@
   "verification": {
     "scope": "stage"
   },
-  "documentationRevision": "d29f934c6d6bd9ab6f016b80a80d6be5302b3042b30d55fb44d5811ea4badc14",
-  "frameworkVersion": "2.5.0",
+  "documentationRevision": "7622b0e1f9079c733cb2aa3431460ccdb11e18efc1a9104a9e4bc59d448eac4b",
+  "frameworkVersion": "2.5.1",
   "channel": "stable",
-  "stableVersion": "2.5.0",
-  "nextVersion": "2.5.0",
+  "stableVersion": "2.5.1",
+  "nextVersion": "2.5.1",
   "defaultLocale": "en",
   "siteUrl": "https://vextjs.github.io/",
   "entries": [
@@ -3654,7 +3654,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/guide/cli.md",
-      "contentHash": "ec9afdf4af055c0e0c544ca0eb3b0315d0db60dd92e4b4dff3ea6174a38eb388",
+      "contentHash": "155119c80d462ee3dc4ec8a317bf1c2a7098caa06e80a3f75499f3f95c408d0c",
       "relatedDocuments": [
         {
           "docId": "frontend.dev-workflow",
@@ -5179,7 +5179,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/guide/openapi.md",
-      "contentHash": "808c10ee2dcdec5c184be68db3fafd7aa20cf0daba301604804e0ddcad730700",
+      "contentHash": "2db7b9b74c7f45dc738ada706fa9425eb2a140dc9d564fb8ac2666728ac7b8db",
       "relatedDocuments": [
         {
           "docId": "api.config",
@@ -6169,7 +6169,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/guide/services.md",
-      "contentHash": "23dbc264d464ce380f9bc733dbffa2b9bddf4d66e39c34ec510b742cb464e063",
+      "contentHash": "b0620949b1934e324609d8748875d5b7961cf9e935d9f1c2e17acd043db9d623",
       "relatedDocuments": [
         {
           "docId": "api.app",
@@ -10825,7 +10825,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/guide/cli.md",
-      "contentHash": "502421bdeac346475e3bc42d0e7afd56dc6e3ac99509cbf3a8870a8f680196d3",
+      "contentHash": "c3cb4b441e986cc57f37cd03e972bf05345517be8b025cf38c160bb9282f2ab2",
       "relatedDocuments": [
         {
           "docId": "frontend.dev-workflow",
@@ -12365,7 +12365,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/guide/openapi.md",
-      "contentHash": "2c8dd2e81131768a409c46d4330326423b51aeca6eb35b4487d0675a2045b782",
+      "contentHash": "893271b1208d094e226c83afba5753befd8b629883957f5bebcdbe1bb7dcc24c",
       "relatedDocuments": [
         {
           "docId": "api.config",
@@ -13355,7 +13355,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/guide/services.md",
-      "contentHash": "918bd9845118bc95e2f544d6de517ed1c8bce04ef1eb1472c94175bd8a4e20ab",
+      "contentHash": "b27b7519c19c629ebb2f4c64d2c394207743cd720a166e19187f52e784dd942e",
       "relatedDocuments": [
         {
           "docId": "api.app",

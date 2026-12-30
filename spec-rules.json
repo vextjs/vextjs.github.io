@@ -4,8 +4,8 @@
   "verification": {
     "scope": "stage"
   },
-  "documentationRevision": "d29f934c6d6bd9ab6f016b80a80d6be5302b3042b30d55fb44d5811ea4badc14",
-  "frameworkVersion": "2.5.0",
+  "documentationRevision": "7622b0e1f9079c733cb2aa3431460ccdb11e18efc1a9104a9e4bc59d448eac4b",
+  "frameworkVersion": "2.5.1",
   "rules": [
     {
       "id": "VEXT-ARCH-001",
