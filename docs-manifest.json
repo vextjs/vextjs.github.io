@@ -4,11 +4,11 @@
   "verification": {
     "scope": "stage"
   },
-  "documentationRevision": "2625a2d161a5e4be727f81ce5872ff4622fd649f5a25aa4719090334dfeb21d2",
-  "frameworkVersion": "2.4.0",
+  "documentationRevision": "d29f934c6d6bd9ab6f016b80a80d6be5302b3042b30d55fb44d5811ea4badc14",
+  "frameworkVersion": "2.5.0",
   "channel": "stable",
-  "stableVersion": "2.4.0",
-  "nextVersion": "2.4.0",
+  "stableVersion": "2.5.0",
+  "nextVersion": "2.5.0",
   "defaultLocale": "en",
   "siteUrl": "https://vextjs.github.io/",
   "entries": [
@@ -1794,7 +1794,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/frontend/dev-workflow.md",
-      "contentHash": "ca037f86879f7934a9b251ba6da385dcc339aec95aa2f679a64cf4eb5e38f3d4",
+      "contentHash": "b5cac14d71c7d46a8ed13187b5c1f02e667d20a4f0d238a9457c6be890badb57",
       "relatedDocuments": [
         {
           "docId": "frontend.diagnostics-and-leak-scan",
@@ -3654,7 +3654,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/guide/cli.md",
-      "contentHash": "e115dd719c2a4b964f643af19559702eb2455c62de65d060eec8b070a1651858",
+      "contentHash": "ec9afdf4af055c0e0c544ca0eb3b0315d0db60dd92e4b4dff3ea6174a38eb388",
       "relatedDocuments": [
         {
           "docId": "frontend.dev-workflow",
@@ -8960,7 +8960,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/frontend/dev-workflow.md",
-      "contentHash": "02a7601fe4cf1b9a452d3ccfe10182145ec2fd6500bbe4a67aa727c0661c998a",
+      "contentHash": "2667438c5cb5107ba1422eb5913dbd26799632b975127eb0df9fc8775d658fa3",
       "relatedDocuments": [
         {
           "docId": "frontend.diagnostics-and-leak-scan",
@@ -10825,7 +10825,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/guide/cli.md",
-      "contentHash": "ecde26b8d3ebaae09cb1858993c378b1979c18a48d44a20b7e906ed325114285",
+      "contentHash": "502421bdeac346475e3bc42d0e7afd56dc6e3ac99509cbf3a8870a8f680196d3",
       "relatedDocuments": [
         {
           "docId": "frontend.dev-workflow",
