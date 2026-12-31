@@ -4,11 +4,11 @@
   "verification": {
     "scope": "stage"
   },
-  "documentationRevision": "7622b0e1f9079c733cb2aa3431460ccdb11e18efc1a9104a9e4bc59d448eac4b",
-  "frameworkVersion": "2.5.1",
+  "documentationRevision": "e56a67ef11e3b74127f3b9e7b7e1e464ef273ad885c87c1b0734e82cdcdbe1dd",
+  "frameworkVersion": "2.6.0",
   "channel": "stable",
-  "stableVersion": "2.5.1",
-  "nextVersion": "2.5.1",
+  "stableVersion": "2.6.0",
+  "nextVersion": "2.6.0",
   "defaultLocale": "en",
   "siteUrl": "https://vextjs.github.io/",
   "entries": [
@@ -684,7 +684,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/api/route-definition.md",
-      "contentHash": "7312ae02881f49f4f6f9a4b669db23011a114b97d5edde1b9628bbb1ba475b27",
+      "contentHash": "5fb7b202e99945b4426db9d93d24b4a835699ef881cab836dd3defefbc371311",
       "relatedDocuments": [
         {
           "docId": "api.app",
@@ -3654,7 +3654,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/guide/cli.md",
-      "contentHash": "155119c80d462ee3dc4ec8a317bf1c2a7098caa06e80a3f75499f3f95c408d0c",
+      "contentHash": "8aa20ef592bd0732a3e3d842fe0ab72ef95e4a6751cae38a38c693c27a64e0d5",
       "relatedDocuments": [
         {
           "docId": "frontend.dev-workflow",
@@ -3844,7 +3844,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/guide/configuration.md",
-      "contentHash": "f482d4f9756db44dabc44efb105b8f72f383570f23dc08e98392f8a7eaa94bd2",
+      "contentHash": "81459ec8f00de3a835869fedcd4c209e5997653be3c42fc068e75d22f2df0a75",
       "relatedDocuments": [
         {
           "docId": "api.access-log",
@@ -5179,7 +5179,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/guide/openapi.md",
-      "contentHash": "2db7b9b74c7f45dc738ada706fa9425eb2a140dc9d564fb8ac2666728ac7b8db",
+      "contentHash": "9d8bd5dc25072563fee6abd2d9687d7c64e76caaf4a982b5948487d9b002d8df",
       "relatedDocuments": [
         {
           "docId": "api.config",
@@ -7840,7 +7840,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/api/route-definition.md",
-      "contentHash": "618f2d80789987ea0399c90257c9dd4b1d8fcdf784d2573abe082ea1f7b4f2c1",
+      "contentHash": "7aca25611200546091f8a94d697ebed87212c02035a0567467e46c0ed545bec6",
       "relatedDocuments": [
         {
           "docId": "api.app",
@@ -10825,7 +10825,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/guide/cli.md",
-      "contentHash": "c3cb4b441e986cc57f37cd03e972bf05345517be8b025cf38c160bb9282f2ab2",
+      "contentHash": "60095bcda9ff57c008a9c5d1b384113a0935dfa5863f617a3d02bb336a25a1e1",
       "relatedDocuments": [
         {
           "docId": "frontend.dev-workflow",
@@ -11015,7 +11015,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/guide/configuration.md",
-      "contentHash": "f45d8503700532ff2dd2c01e9dbb2e3f90408449ea20287d1a7888c7b7f08de1",
+      "contentHash": "2eeffa759f3031080277ae17e83f8affdc6b8c89f6364a590dad89ffd97b94bf",
       "relatedDocuments": [
         {
           "docId": "api.access-log",
@@ -12365,7 +12365,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/guide/openapi.md",
-      "contentHash": "893271b1208d094e226c83afba5753befd8b629883957f5bebcdbe1bb7dcc24c",
+      "contentHash": "46ec8786446eb043d93f691258e507bc6eb59e3fb26ed5a8cfe1461ccfa88eec",
       "relatedDocuments": [
         {
           "docId": "api.config",
