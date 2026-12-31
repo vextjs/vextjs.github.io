@@ -4,11 +4,11 @@
   "verification": {
     "scope": "stage"
   },
-  "documentationRevision": "452ef885a11e10ca1163d61fa5c72065a04c9e316684f2c55d11404eff54d8b2",
-  "frameworkVersion": "2.6.1",
+  "documentationRevision": "7f041cbecc7a0004aa9063886f2b293ff7ea6187ef6240c70f28ef5b20dde785",
+  "frameworkVersion": "2.6.2",
   "channel": "stable",
-  "stableVersion": "2.6.1",
-  "nextVersion": "2.6.1",
+  "stableVersion": "2.6.2",
+  "nextVersion": "2.6.2",
   "defaultLocale": "en",
   "siteUrl": "https://vextjs.github.io/",
   "entries": [
@@ -3654,7 +3654,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/guide/cli.md",
-      "contentHash": "2209953db24ce2baff359d605d37edfa49d9803cd64a5324804331352de3e9b6",
+      "contentHash": "7aba93f80d191314b4c2b4edfcf6aa8cc863522fc420e7e0d55537d328acf84e",
       "relatedDocuments": [
         {
           "docId": "frontend.dev-workflow",
@@ -5179,7 +5179,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/en/guide/openapi.md",
-      "contentHash": "9d8bd5dc25072563fee6abd2d9687d7c64e76caaf4a982b5948487d9b002d8df",
+      "contentHash": "0c7ad142d88b28e92c79d84a4a11934241c7a335ab408a3f4da583f9a354f72e",
       "relatedDocuments": [
         {
           "docId": "api.config",
@@ -10825,7 +10825,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/guide/cli.md",
-      "contentHash": "bb8327ac8d69ed98d7d5ad2a023bf85f0cc71594162266273f675e3681a094f4",
+      "contentHash": "87c6c6e6d69f34534e616123a77d8d530d26f2b8303ae544e768fb890da52631",
       "relatedDocuments": [
         {
           "docId": "frontend.dev-workflow",
@@ -12365,7 +12365,7 @@
       ],
       "stability": "stable",
       "sourcePath": "website/docs/zh/guide/openapi.md",
-      "contentHash": "46ec8786446eb043d93f691258e507bc6eb59e3fb26ed5a8cfe1461ccfa88eec",
+      "contentHash": "7a9437dcae1d3adc4163b7c30235c19faec99375eef657bf894bcd828327c702",
       "relatedDocuments": [
         {
           "docId": "api.config",
